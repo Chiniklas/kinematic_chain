@@ -1,0 +1,55 @@
+schema_version: 1
+date: '2026-11-30'
+finger: thumb
+configuration: fixed_ad_three_moving_links
+source:
+  tool: Onshape
+  workspace: 拇指固定AD_三运动件_20261130
+  feature: Fixed AD thumb four-bar
+units:
+  length: mm
+  angle: deg
+
+topology:
+  ground: AD
+  loop: [A, B, C, D, A]
+  moving_links: [AB, BC, CDH]
+  passive_distal_hinge: H
+  distal_interface: DOGlove Thumb distal M3 fork
+
+# Hole center distances. CH is a dimension on the rigid CDH rocker.
+hole_center_distances_mm:
+  AD: 33.067308
+  AB: 8.284355
+  BC: 33.429510
+  CD: 8.262965
+  DH: 40.626605
+  CH: 43.919481
+rocker_angle_from_DH_to_DC_deg: -108.238083
+
+open_pose_pivot_xy_mm:
+  A: [-16.848810732, 12.721404046]
+  B: [-20.239217656, 5.162589390]
+  C: [6.313993930, -15.146500146]
+  D: [9.345896458, -7.459878030]
+  H: [49.905618772, -9.790099756]
+
+# Each interval is in the design stack coordinate.
+# The mirrored Onshape Part Studio uses z_onshape_mm = 3 - z_stack_mm.
+plates:
+  AD:
+    thickness_mm: 3.0
+    z_stack_mm: [10.85, 13.85]
+  AB:
+    thickness_mm: 4.0
+    z_stack_mm: [3.50, 7.50]
+  BC:
+    thickness_mm: 4.0
+    z_stack_mm: [14.70, 18.70]
+  CDH:
+    thickness_mm: 4.0
+    z_stack_mm: [19.60, 23.60]
+
+hinge_bore_diameter_mm: 3.20
+# The M3 fork straddles CDH. Its H datum is on the plate midplane.
+H_fork_datum_z_stack_mm: 21.60
