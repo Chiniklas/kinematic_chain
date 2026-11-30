@@ -13,6 +13,8 @@
 > 使用独立 `--design index/middle/ring/little` 配置；结果、完整尺寸和动态图见 [四指水平优化记录](docs/candidates/_archive/four_finger_offsets_2026_11_17/README.md)。旧长短模板和历史候选保留。
 
 
+[当前拇指固定 AD 三连杆尺寸（YAML）](docs/candidates/_archive/thumb_fixed_ad_2026_11_30/current_dimensions.yaml)
+
 [Thumb non-return candidate: straight F-G-H output with relocated D/E pivots (scheme 3, kinematic preview)](docs/candidates/_archive/thumb_nonreturn_v1/README.md)
 
 [Standalone direct-drive thumb candidate and CAD files](docs/candidates/_archive/thumb_direct/README.md)
