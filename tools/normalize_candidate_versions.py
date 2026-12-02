@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the uniform docs/candidates/V*/ presentation layer from archived results."""
+"""Build the uniform candidates/V*/ presentation layer from archived results."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = ROOT / "docs" / "candidates"
+CANDIDATES = ROOT / "candidates"
 ARCHIVE = CANDIDATES / "_archive"
 
 
@@ -89,7 +89,7 @@ VERSIONS = [
         "version": "V7",
         "date": "2026-11-17",
         "title": "Four-finger independent X-offset optimization",
-        "status": "historical",
+        "status": "current",
         "fingers": {
             finger: (f"four_finger_offsets_2026_11_17/{finger}/mechanism.yaml", "yaml")
             for finger in ("index", "middle", "ring", "little")
@@ -97,31 +97,7 @@ VERSIONS = [
         "preview": "four_finger_offsets_2026_11_17/comparison.png",
         "motion": "four_finger_offsets_2026_11_17/motion.gif",
     },
-    {
-        "version": "V8",
-        "date": "2026-11-18",
-        "title": "Direct H-to-R4 four-finger feasibility study",
-        "status": "historical_feasibility_study",
-        "fingers": {
-            finger: (f"h_direct_2026_11_18/selected/{finger}/result.json", "json")
-            for finger in ("index", "middle", "ring", "little")
-        },
-        "preview": "h_direct_2026_11_18/refined.png",
-        "motion": "h_direct_2026_11_18/motion.gif",
-    },
-    {
-        "version": "V9",
-        "date": "2026-11-18",
-        "title": "Four-finger GH-clearance contour candidate",
-        "status": "current",
-        "current_dimensions": "h_direct_clearance_2026_11_18/current_dimensions.yaml",
-        "fingers": {
-            finger: ("h_direct_clearance_2026_11_18/current_dimensions.yaml", "current")
-            for finger in ("index", "middle", "ring", "little")
-        },
-        "preview": "h_direct_clearance_2026_11_18/clearance_before_after.png",
-        "motion": "h_direct_clearance_2026_11_18/motion.gif",
-    },
+
 ]
 
 
