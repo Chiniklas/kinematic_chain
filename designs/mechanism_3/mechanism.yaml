@@ -1,0 +1,358 @@
+schema_version: 1
+mechanism:
+  id: mechanism_3
+  name: Mechanism 3 — palmar R4 and normal HI
+  model_kind: planar_body_joint_graph
+  status: interface_definition_unoptimized_seed
+  dimension_units: mm
+  notes:
+  - A–H core geometry is inherited unchanged from Mechanism 2.
+  - I is an alias for the existing R4 attachment, not an additional joint.
+  - Only the distal attachment surface changes; H is not relocated.
+  - HI perpendicularity is a required constraint, not a claimed property of the seed.
+provenance:
+  derived_from: ../mechanism_2/nominal/mechanism.yaml
+  baseline: mechanism_2 nominal at b7abdec
+  geometry_reoptimized: false
+nodes:
+- id: a
+  kind: revolute
+  role: actuated base pivot
+  fixed: true
+  layout:
+  - 0.0
+  - 0.0
+  initial_position_mm:
+  - 0.0
+  - 0.0
+- id: b
+  kind: revolute
+  role: input crank endpoint
+  fixed: false
+  layout:
+  - 0.0
+  - 2.466473
+  initial_position_mm:
+  - 0.0
+  - 34.530622
+- id: c
+  kind: revolute
+  role: loop 1 / loop 2 junction
+  fixed: false
+  layout:
+  - 3.75238
+  - 1.515739
+  initial_position_mm:
+  - 52.533314
+  - 21.220346
+- id: d
+  kind: revolute
+  role: ADE-to-CDG revolute connection
+  fixed: true
+  layout:
+  - 4.860607
+  - 0.0
+  initial_position_mm:
+  - 68.0485
+  - 0.0
+- id: e
+  kind: revolute
+  role: lower coupler ground pivot
+  fixed: true
+  layout:
+  - 5.998094
+  - 0.387046
+  initial_position_mm:
+  - 83.973313
+  - 5.418646
+- id: f
+  kind: revolute
+  role: lower coupler / distal-body joint
+  fixed: false
+  layout:
+  - 7.29141
+  - 2.654827
+  initial_position_mm:
+  - 102.079745
+  - 37.167576
+- id: g
+  kind: revolute
+  role: CDG-to-FGH revolute connection
+  fixed: false
+  layout:
+  - 6.466565
+  - 4.396777
+  initial_position_mm:
+  - 90.531916
+  - 61.554872
+- id: h
+  kind: reference
+  role: mechanism output TCP
+  fixed: false
+  layout:
+  - 10.439712
+  - 3.104358
+  initial_position_mm:
+  - 146.155974
+  - 43.46101
+bodies:
+- id: ground
+  kind: ground
+  nodes:
+  - a
+  - d
+  - e
+  role: fixed ADE frame
+  draw_order: 0
+  color: '#64748b'
+- id: input_crank
+  kind: binary_link
+  nodes:
+  - a
+  - b
+  role: actuated crank
+  draw_order: 2
+  color: '#2563eb'
+- id: loop_1_coupler
+  kind: binary_link
+  nodes:
+  - b
+  - c
+  role: first-stage coupler
+  draw_order: 2
+  color: '#2563eb'
+- id: central_body
+  kind: rigid_body
+  nodes:
+  - c
+  - d
+  - g
+  role: rigid CDG body
+  draw_order: 3
+  color: '#059669'
+- id: link_ef
+  kind: binary_link
+  nodes:
+  - e
+  - f
+  role: lower distal coupler
+  draw_order: 4
+  color: '#ea580c'
+- id: distal_body
+  kind: rigid_body
+  nodes:
+  - f
+  - g
+  - h
+  role: rigid FGH distal output body
+  render_shape: l_bracket
+  render_corner_node: g
+  render_arm_nodes:
+  - f
+  - h
+  render_flesh_scale: 1.8
+  draw_order: 1
+  color: '#dc2626'
+joints:
+- node: a
+  type: revolute
+  bodies:
+  - ground
+  - input_crank
+- node: b
+  type: revolute
+  bodies:
+  - input_crank
+  - loop_1_coupler
+- node: c
+  type: revolute
+  bodies:
+  - loop_1_coupler
+  - central_body
+- node: d
+  type: revolute
+  bodies:
+  - ground
+  - central_body
+- node: e
+  type: revolute
+  bodies:
+  - ground
+  - link_ef
+- node: f
+  type: revolute
+  bodies:
+  - link_ef
+  - distal_body
+- node: g
+  type: revolute
+  bodies:
+  - central_body
+  - distal_body
+dimensions:
+- id: L_ab
+  body: input_crank
+  nodes:
+  - a
+  - b
+  value: 34.531
+  units: mm
+- id: L_bc
+  body: loop_1_coupler
+  nodes:
+  - b
+  - c
+  value: 54.193
+  units: mm
+- id: L_cd
+  body: central_body
+  nodes:
+  - c
+  - d
+  value: 26.287
+  units: mm
+- id: L_ad
+  body: ground
+  nodes:
+  - a
+  - d
+  value: 68.049
+  units: mm
+  design_role: fixed_tilted_ground_mount_baseline
+- id: L_ae
+  body: ground
+  nodes:
+  - a
+  - e
+  value: 84.148
+  units: mm
+- id: L_de
+  body: ground
+  nodes:
+  - d
+  - e
+  value: 16.821
+  units: mm
+- id: L_cg
+  body: central_body
+  nodes:
+  - c
+  - g
+  value: 55.415
+  units: mm
+- id: L_dg
+  body: central_body
+  nodes:
+  - d
+  - g
+  value: 65.532
+  units: mm
+- id: L_ef
+  body: link_ef
+  nodes:
+  - e
+  - f
+  value: 36.549
+  units: mm
+- id: L_fg
+  body: distal_body
+  nodes:
+  - f
+  - g
+  value: 26.983
+  units: mm
+- id: L_gh
+  body: distal_body
+  nodes:
+  - g
+  - h
+  value: 58.493
+  units: mm
+- id: L_fh
+  body: distal_body
+  nodes:
+  - f
+  - h
+  value: 44.523
+  units: mm
+loops:
+- id: loop_1
+  nodes:
+  - a
+  - b
+  - c
+  - d
+  bodies:
+  - input_crank
+  - loop_1_coupler
+  - central_body
+  - ground
+- id: loop_2
+  nodes:
+  - d
+  - g
+  - f
+  - e
+  bodies:
+  - central_body
+  - distal_body
+  - link_ef
+  - ground
+actuators:
+- id: input_q
+  type: rotary
+  joint: a
+  body: input_crank
+  reference_body: ground
+  positive_direction: clockwise
+outputs:
+- id: mechanism_tcp
+  node: h
+  body: distal_body
+hand:
+  definition: ../hand.yaml
+  reference_finger: middle
+  mount:
+    mechanism_node: d
+    ad_tilt_deg: 10.7746
+    dorsal_clearance_mm: 7.0
+distal_attachment:
+  id: R4
+  alias: I
+  mechanism_node: h
+  phalanx: distal
+  surface: palmar
+  longitudinal_fraction: 0.5
+  surface_offset_mm: 0.0
+  rod_length_mm: 35.494
+  alignment:
+    type: perpendicular_to_phalanx
+    required: true
+    tolerance_deg: 1.0e-06
+  closure_tolerance_mm: 0.1
+  allowed_contact_radius_mm: 4.0
+  mechanism_endpoint_relocated: false
+  orientation_enforcement: mechanical_joint_or_guide_design_pending
+  joint_at_H: unspecified_pending_interface_design
+  joint_at_R4: attachment_to_distal_actuator_mount_pending_interface_design
+vibration_actuator:
+  mount_attachment: R4
+  envelope_dimensions_mm: null
+  mass_g: null
+  status: dimensions_and_mounting_pending
+  notes:
+  - Only the attachment site is defined; the actuator envelope is not invented.
+analysis:
+  workspace_sweep:
+    q_min_deg: 0.0
+    q_max_deg: 90.0
+    steps: 181
+    solver_tolerance_mm: 1.0e-05
+    max_iterations: 100
+  reference_motion:
+    mapping: linear_progress_over_solved_core_sweep
+    status: diagnostic_reference_only_not_a_passive_hand_solution
+  plot:
+    normal_indicator_length_mm: 12.0
+    pose_fraction: 0.0
+  output_directory: nominal

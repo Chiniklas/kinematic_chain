@@ -11,7 +11,7 @@ default_mechanism="${project_dir}/designs/mechanism_2/nominal/mechanism.yaml"
 usage() {
   printf 'Usage: %s [--finger NAME] [--output-dir DIR] [mechanism.yaml|directory ...]\n' "$0"
   printf '%s\n' 'Analyze one YAML, several YAMLs, or every mechanism.yaml below a directory.'
-  printf '%s\n' 'Default output: <directory-containing-mechanism.yaml>/artifacts/'
+  printf '%s\n' 'Default output: <design>/artifacts/; Mechanism 3 uses its configured baseline directory'
   printf '%s\n' '--output-dir is supported only when exactly one mechanism.yaml is selected.'
 }
 
@@ -109,6 +109,15 @@ fi
 analyze_design() {
   local abstraction="$1"
   local artifacts="$2"
+
+  if python3 -c 'import sys, yaml; sys.exit(0 if yaml.safe_load(open(sys.argv[1]))["mechanism"]["id"] == "mechanism_3" else 1)' "${abstraction}"; then
+    local m3_args=("${abstraction}")
+    if [[ -n "${output_dir}" ]]; then m3_args+=(--output-dir "${output_dir}"); fi
+    if [[ -n "${finger}" ]]; then m3_args+=(--finger "${finger}"); fi
+    MPLCONFIGDIR="${TMPDIR:-/tmp}/kinematic-chain-matplotlib" \
+      python3 "${project_dir}/src/analysis/mechanism3_analysis.py" "${m3_args[@]}"
+    return
+  fi
   local mechanism_dir="${artifacts}/mechanism"
   local mechanism_workspace_dir="${mechanism_dir}/workspace"
   local mechanism_torque_dir="${mechanism_dir}/torque"

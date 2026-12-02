@@ -1,9 +1,9 @@
 # Multi-finger exoskeleton co-optimization
 
-The current starting candidate on branch `chi` is [V7](candidates/V7/manifest.yaml).
-See the [V1–V7 candidate index](candidates/README.md) for the retained versions.
+The current starting candidate on branch `chi` is [V7](designs/mechanism_2/candidates/V7/manifest.yaml).
+See the [V1–V7 candidate index](designs/mechanism_2/candidates/README.md) for the retained versions.
 V7 preserves the separate H–R4 output rod (HI in the assembly notation).
-Original reports, logs, CAD, and reproduction scripts remain in `candidates/_archive/`.
+Original reports, logs, CAD, and reproduction scripts remain in `designs/mechanism_2/candidates/_archive/`.
 
 The `index`, `middle`, `ring`, and `little` optimizer profiles already start from
 V7's corresponding link lengths, output-rod length, and installed input phase.
@@ -25,17 +25,35 @@ done
 The default `long_ad` profile is a legacy baseline; select the per-finger profiles
 above when continuing V7.
 
+[Mechanism 3](designs/mechanism_3/mechanism.yaml) is a new interface definition based
+on the unchanged Mechanism 2 nominal core. I is the existing R4 attachment, moved to
+the palmar underside of the distal phalanx for the vibration actuator. HI is required
+to be perpendicular to that phalanx; H is not relocated. The inherited geometry is
+an unoptimized seed, and its analysis reports closure, angle error, and any straight
+HI crossing through the distal segment. Joint/guide enforcement and actuator size
+remain unspecified. Mechanism and analysis parameters are defined in this one YAML; anatomy is read
+from the separate [hand definition](designs/hand.yaml).
+
+```bash
+./run_analysis.sh designs/mechanism_3/mechanism.yaml
+```
+
+This produces one `designs/mechanism_3/nominal/` folder containing `abstraction.png`,
+`constraint_report.png`, `samples.csv`, and `summary.yaml`. No per-finger trees or
+duplicate definition or per-candidate copies are created. The existing optimizer profiles still use
+Mechanism 2; they do not enforce the Mechanism 3 interface.
+
 > **2026-11-17：四指已按各自指根位置重新优化。** 指根相对食指为食指 0、中指 +6、无名指 +2、小指 −3 mm；电机孔位仍相差 50 mm。
-> 使用独立 `--design index/middle/ring/little` 配置；结果、完整尺寸和动态图见 [四指水平优化记录](candidates/_archive/four_finger_offsets_2026_11_17/README.md)。旧长短模板和历史候选保留。
+> 使用独立 `--design index/middle/ring/little` 配置；结果、完整尺寸和动态图见 [四指水平优化记录](designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/README.md)。旧长短模板和历史候选保留。
 
 
-[当前拇指固定 AD 三连杆尺寸（YAML）](candidates/_archive/thumb_fixed_ad_2026_11_30/current_dimensions.yaml)
+[当前拇指固定 AD 三连杆尺寸（YAML）](designs/mechanism_2/candidates/_archive/thumb_fixed_ad_2026_11_30/current_dimensions.yaml)
 
-[Thumb non-return candidate: straight F-G-H output with relocated D/E pivots (scheme 3, kinematic preview)](candidates/_archive/thumb_nonreturn_v1/README.md)
+[Thumb non-return candidate: straight F-G-H output with relocated D/E pivots (scheme 3, kinematic preview)](designs/mechanism_2/candidates/_archive/thumb_nonreturn_v1/README.md)
 
-[Standalone direct-drive thumb candidate and CAD files](candidates/_archive/thumb_direct/README.md)
+[Standalone direct-drive thumb candidate and CAD files](designs/mechanism_2/candidates/_archive/thumb_direct/README.md)
 
-[Ring and little finger length/starting-angle optimization results](candidates/_archive/ring_little_reoptimization/README.md)
+[Ring and little finger length/starting-angle optimization results](designs/mechanism_2/candidates/_archive/ring_little_reoptimization/README.md)
 
 This repository is developing a hand-mounted exoskeleton from the planar
 `mechanism_2` linkage. The index, middle, ring, and little fingers are four independent

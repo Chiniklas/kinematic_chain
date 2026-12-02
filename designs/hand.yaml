@@ -1,0 +1,46 @@
+schema_version: 1
+units: mm
+palm:
+  length_mm: 90.0
+  width_mm: 25.0
+phalanx_widths_mm:
+  proximal: 20.0
+  middle: 15.0
+  distal: 10.0
+fingers:
+  index:
+    phalanx_lengths_mm:
+      proximal: 40.0
+      middle: 25.0
+      distal: 25.0
+    joint_flexion_max_deg:
+      mcp: 46.0
+      pip: 67.0
+      dip: 27.0
+  middle:
+    phalanx_lengths_mm:
+      proximal: 49.0
+      middle: 27.0
+      distal: 27.0
+    joint_flexion_max_deg:
+      mcp: 37.0
+      pip: 79.0
+      dip: 27.0
+  ring:
+    phalanx_lengths_mm:
+      proximal: 44.0
+      middle: 26.0
+      distal: 26.0
+    joint_flexion_max_deg:
+      mcp: 39.0
+      pip: 52.0
+      dip: 50.0
+  little:
+    phalanx_lengths_mm:
+      proximal: 34.0
+      middle: 23.0
+      distal: 23.0
+    joint_flexion_max_deg:
+      mcp: 65.0
+      pip: 44.0
+      dip: 34.0

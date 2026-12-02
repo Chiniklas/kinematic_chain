@@ -198,7 +198,16 @@ def _upper_distal_midpoint(
     return ((start[0] + end[0]) / 2.0, (start[1] + end[1]) / 2.0)
 
 
-def draw_combined_abstraction(data: dict[str, Any]):
+def draw_combined_abstraction(
+    data: dict[str, Any], *, physical_positions: dict[str, Point] | None = None,
+    annotate_interfaces: bool = True, title: str | None = None,
+    footer: str | None = None, interface_compatible: bool | None = None,
+):
+    """Draw a combined assembly using the shared Mechanism 2 visual vocabulary.
+
+    Physical positions bypass the legacy diagram similarity transform. Derived
+    hand/attachment coordinates must then be supplied by the caller's definition.
+    """
     hand = data.get("human_hand_model")
     if not isinstance(hand, dict):
         raise ValueError("combined abstraction requires human_hand_model")
@@ -216,24 +225,35 @@ def draw_combined_abstraction(data: dict[str, Any]):
         input_reference[1] + dorsal_clearance,
     )
     rod_length = float(output_rod["assumed_length_mm"])
-    hand_contact = _upper_distal_midpoint(hand, hand_joints)
+    if physical_positions is None:
+        hand_contact = _upper_distal_midpoint(hand, hand_joints)
 
-    diagram_positions = node_layout(data)
-    (
-        transform, target_h, hand_attachment, connector_length,
-        rod_closure_feasible,
-    ) = _fixed_contact_mount_transform(
-        diagram_positions["a"],
-        diagram_positions[input_mount["mechanism_node"]],
-        diagram_positions[output_rod["mechanism_node"]],
-        target_input,
-        hand_contact,
-        rod_length,
-        float(input_mount.get("ad_tilt_deg", 0.0)),
-    )
-    mechanism_positions = {
-        node_id: transform(point) for node_id, point in diagram_positions.items()
-    }
+        diagram_positions = node_layout(data)
+        (
+            transform, target_h, hand_attachment, connector_length,
+            rod_closure_feasible,
+        ) = _fixed_contact_mount_transform(
+            diagram_positions["a"],
+            diagram_positions[input_mount["mechanism_node"]],
+            diagram_positions[output_rod["mechanism_node"]],
+            target_input,
+            hand_contact,
+            rod_length,
+            float(input_mount.get("ad_tilt_deg", 0.0)),
+        )
+        mechanism_positions = {
+            node_id: transform(point) for node_id, point in diagram_positions.items()
+        }
+    else:
+        hand_contact = hand_joints[output_rod['hand_reference']]
+        mechanism_positions = {key: tuple(value) for key, value in physical_positions.items()}
+        target_h = mechanism_positions[output_rod['mechanism_node']]
+        hand_attachment = hand_contact
+        connector_length = math.dist(target_h, hand_attachment)
+        tolerance = float(output_rod['closure_tolerance_mm'])
+        rod_closure_feasible = abs(connector_length - rod_length) <= tolerance
+    if interface_compatible is not None:
+        rod_closure_feasible = rod_closure_feasible and interface_compatible
     node_rows = {node["id"]: node for node in data["nodes"]}
 
     figure, axes = plt.subplots(figsize=(15, 7.5), constrained_layout=True)
@@ -302,7 +322,7 @@ def draw_combined_abstraction(data: dict[str, Any]):
             zorder=6,
         ))
         node_index = hand_joint_rows[joint_id].get("node_index")
-        if joint_id != output_rod["hand_reference"]:
+        if joint_id != output_rod["hand_reference"] and annotate_interfaces:
             axes.text(
                 point[0], point[1] - 12.5, joint_id,
                 ha="center", va="top", fontsize=8, color="#7c2d12",
@@ -383,56 +403,57 @@ def draw_combined_abstraction(data: dict[str, Any]):
         linewidth=2.2,
         zorder=24,
     ))
-    rod_label = (
-        f"output rod\n{rod_length:g} mm · fixed R4"
-        if rod_closure_feasible
-        else f"{rod_length:g} mm rod infeasible\nminimum here: {connector_length:.1f} mm"
-    )
-    axes.text(
-        (target_h[0] + hand_attachment[0]) / 2 + 3.0,
-        (target_h[1] + hand_attachment[1]) / 2 + 3.0,
-        rod_label,
-        ha="left",
-        va="center",
-        fontsize=8.5,
-        color=rod_color,
-        fontweight="bold",
-    )
-    axes.annotate(
-        "R4: fixed revolute at upper distal midpoint",
-        xy=hand_attachment,
-        xytext=(hand_attachment[0] + 16, hand_attachment[1] + 18),
-        arrowprops={"arrowstyle": "->", "color": rod_color, "linewidth": 1.5},
-        fontsize=9,
-        color=rod_color,
-    )
-    axes.annotate(
-        f"{input_mount['mechanism_node'].upper()}: {dorsal_clearance:g} mm manual clearance above J1",
-        xy=target_input,
-        xytext=(target_input[0] - 7, target_input[1] + 31),
-        arrowprops={"arrowstyle": "->", "color": "#7c3aed", "linewidth": 1.5},
-        fontsize=9,
-        color="#6d28d9",
-    )
-    axes.plot(
-        [input_reference[0], target_input[0]],
-        [input_reference[1], target_input[1]],
-        color="#7c3aed",
-        linestyle="--",
-        linewidth=1.6,
-        zorder=7,
-    )
-    axes.text(
-        input_reference[0] + 2.0,
-        (input_reference[1] + target_input[1]) / 2,
-        f"c_DJ1 = {dorsal_clearance:g} mm",
-        ha="left",
-        va="center",
-        fontsize=8,
-        color="#6d28d9",
-        fontweight="bold",
-        zorder=20,
-    )
+    if annotate_interfaces:
+        rod_label = (
+            f"output rod\n{rod_length:g} mm · fixed R4"
+            if rod_closure_feasible
+            else f"{rod_length:g} mm rod infeasible\nminimum here: {connector_length:.1f} mm"
+        )
+        axes.text(
+            (target_h[0] + hand_attachment[0]) / 2 + 3.0,
+            (target_h[1] + hand_attachment[1]) / 2 + 3.0,
+            rod_label,
+            ha="left",
+            va="center",
+            fontsize=8.5,
+            color=rod_color,
+            fontweight="bold",
+        )
+        axes.annotate(
+            "R4: fixed revolute at upper distal midpoint",
+            xy=hand_attachment,
+            xytext=(hand_attachment[0] + 16, hand_attachment[1] + 18),
+            arrowprops={"arrowstyle": "->", "color": rod_color, "linewidth": 1.5},
+            fontsize=9,
+            color=rod_color,
+        )
+        axes.annotate(
+            f"{input_mount['mechanism_node'].upper()}: {dorsal_clearance:g} mm manual clearance above J1",
+            xy=target_input,
+            xytext=(target_input[0] - 7, target_input[1] + 31),
+            arrowprops={"arrowstyle": "->", "color": "#7c3aed", "linewidth": 1.5},
+            fontsize=9,
+            color="#6d28d9",
+        )
+        axes.plot(
+            [input_reference[0], target_input[0]],
+            [input_reference[1], target_input[1]],
+            color="#7c3aed",
+            linestyle="--",
+            linewidth=1.6,
+            zorder=7,
+        )
+        axes.text(
+            input_reference[0] + 2.0,
+            (input_reference[1] + target_input[1]) / 2,
+            f"c_DJ1 = {dorsal_clearance:g} mm",
+            ha="left",
+            va="center",
+            fontsize=8,
+            color="#6d28d9",
+            fontweight="bold",
+            zorder=20,
+        )
 
     badge_offsets = {1: (-17, -20), 2: (0, -21), 3: (0, -21), 4: (0, -21)}
     for joint_id, row in hand_joint_rows.items():
@@ -461,7 +482,7 @@ def draw_combined_abstraction(data: dict[str, Any]):
     axes.annotate(
         "R4",
         xy=hand_attachment,
-        xytext=(-12, -20),
+        xytext=(-12, -20) if physical_positions is None else (45, -8),
         textcoords="offset points",
         ha="center",
         va="center",
@@ -488,7 +509,7 @@ def draw_combined_abstraction(data: dict[str, Any]):
     axes.set_aspect("equal", adjustable="box")
     axes.axis("off")
     axes.set_title(
-        f"Mechanism 2 + mildly curled nominal {hand['reference_finger']}-finger abstraction",
+        title or f"Mechanism 2 + mildly curled nominal {hand['reference_finger']}-finger abstraction",
         fontsize=16,
         fontweight="bold",
         pad=16,
@@ -496,7 +517,7 @@ def draw_combined_abstraction(data: dict[str, Any]):
     figure.text(
         0.5,
         0.02,
-        "Hand dimensions and attachment offsets are in mm · mechanism placement is a diagrammatic similarity transform, not a physical-scale pose",
+        footer or "Hand dimensions and attachment offsets are in mm · mechanism placement is a diagrammatic similarity transform, not a physical-scale pose",
         ha="center",
         fontsize=9.5,
         color="#475569",

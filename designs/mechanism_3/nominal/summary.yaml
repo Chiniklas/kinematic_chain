@@ -1,0 +1,50 @@
+mechanism: mechanism_3
+status: unoptimized_interface_seed
+attachment:
+  id: R4
+  alias: I
+  surface: palmar
+  phalanx: distal
+core_geometry_relocated: false
+hand_definition: ../hand.yaml
+orientation_enforcement: mechanical_joint_or_guide_design_pending
+reference_motion:
+  mapping: linear_progress_over_solved_core_sweep
+  status: diagnostic_reference_only_not_a_passive_hand_solution
+requested_q_range_deg:
+- 0.0
+- 90.0
+solved_q_range_deg:
+- 0.0
+- 90.0
+core_completed_requested_range: true
+full_collision_check_performed: false
+force_equilibrium_solved: false
+actuator_envelope_defined: false
+fingers:
+  index:
+    samples: 181
+    maximum_rod_closure_error_mm: 20.540682085267257
+    maximum_normal_deviation_deg: 30.645406724486143
+    all_interface_constraints_satisfied: false
+    poses_with_straight_HI_crossing_distal: 181
+  middle:
+    samples: 181
+    maximum_rod_closure_error_mm: 29.220412585564574
+    maximum_normal_deviation_deg: 49.24575568242705
+    all_interface_constraints_satisfied: false
+    poses_with_straight_HI_crossing_distal: 181
+  ring:
+    samples: 181
+    maximum_rod_closure_error_mm: 25.764540049592114
+    maximum_normal_deviation_deg: 78.29925916590526
+    all_interface_constraints_satisfied: false
+    poses_with_straight_HI_crossing_distal: 181
+  little:
+    samples: 181
+    maximum_rod_closure_error_mm: 14.01911816869032
+    maximum_normal_deviation_deg: 36.88538990245259
+    all_interface_constraints_satisfied: false
+    poses_with_straight_HI_crossing_distal: 181
+reference_interface_checks_passed: false
+accepted_design: false

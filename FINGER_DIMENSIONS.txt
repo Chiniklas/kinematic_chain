@@ -43,5 +43,7 @@ X 总值 = 指根 X 偏移 + AD 安装偏移。
 5. 获得 2–5 指模型装配图中的 Y 坐标后，应把上表中的“待从模型装配图补充”替换为实际数值。
 6. 以后修改任一指根 X/Y 坐标、AD 类型/安装偏移或任一人体指节长度时，必须在同一批改动中同步更新本文件并重算 X 总值。
 7. 2–5 指指节长度的模型输入位于 src/co-optimization/config/objectives/；X 偏移的当前记录位于
-   candidates/_archive/four_finger_offsets_2026_11_17/summary.json。拇指 30/40 mm 尺寸记录在
-   candidates/_archive/thumb_direct/README.md 和 thumb_nonreturn_v1/README.md。
+   designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json。拇指 30/40 mm 尺寸记录在
+   designs/mechanism_2/candidates/_archive/thumb_direct/README.md 和 thumb_nonreturn_v1/README.md。
+
+Mechanism 3 的独立人体尺寸定义位于 designs/hand.yaml。

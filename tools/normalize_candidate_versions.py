@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the uniform candidates/V*/ presentation layer from archived results."""
+"""Build the uniform designs/mechanism_2/candidates/V*/ presentation layer from archived results."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = ROOT / "candidates"
+CANDIDATES = ROOT / "designs" / "mechanism_2" / "candidates"
 ARCHIVE = CANDIDATES / "_archive"
 
 
