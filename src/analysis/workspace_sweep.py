@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 import math
 from dataclasses import dataclass
@@ -16,7 +15,7 @@ import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.patches import Circle, Polygon
 
-from mechanism_schema import DEFAULT_ABSTRACTION, l_bracket_segments, load_abstraction
+from mechanism_schema import l_bracket_segments
 from plot_primitives import draw_l_bracket
 
 
@@ -405,7 +404,7 @@ def write_workspace_csv(path: Path, data: dict[str, Any], result: SweepResult) -
     path.parent.mkdir(parents=True, exist_ok=True)
     node_ids = [node["id"] for node in data["nodes"]]
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["q_deg", "max_residual_mm", *[
             column for node_id in node_ids for column in (f"{node_id}_x_mm", f"{node_id}_y_mm")
         ]])
@@ -414,42 +413,3 @@ def write_workspace_csv(path: Path, data: dict[str, Any], result: SweepResult) -
                 f"{pose.q_deg:.10g}", f"{pose.max_residual_mm:.10g}",
                 *[f"{coordinate:.10g}" for node_id in node_ids for coordinate in pose.positions[node_id]],
             ])
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION)
-    parser.add_argument("--q-min", type=float, default=None)
-    parser.add_argument("--q-max", type=float, default=None)
-    parser.add_argument("--steps", type=int, default=None)
-    parser.add_argument("-o", "--output", type=Path, default=None)
-    parser.add_argument("--csv", type=Path, default=None)
-    parser.add_argument("--show", action="store_true")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    result = sweep_workspace(data, args.q_min, args.q_max, args.steps)
-    mechanism_id = data["mechanism"]["id"]
-    output = args.output or Path("runs") / mechanism_id / "workspace_report.png"
-    csv_path = args.csv or output.with_name("workspace_samples.csv")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    figure = draw_workspace_report(data, result)
-    figure.savefig(output, dpi=180, bbox_inches="tight", facecolor="white")
-    write_workspace_csv(csv_path, data, result)
-    print(f"Wrote {output}")
-    print(f"Wrote {csv_path}")
-    print(
-        f"Solved {len(result.poses)} poses over "
-        f"q=[{result.poses[0].q_deg:.3g}, {result.poses[-1].q_deg:.3g}] deg"
-    )
-    if args.show:
-        plt.show()
-    else:
-        plt.close(figure)
-
-
-if __name__ == "__main__":
-    main()

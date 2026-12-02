@@ -1,0 +1,82 @@
+versions:
+- version: V1
+  date: '2026-08-25'
+  title: Initial index-finger candidate
+  status: historical
+  fingers:
+    index:
+    - index_finger_v1/mechanism.yaml
+    - yaml
+  preview: index_finger_v1/abstraction.png
+  motion: index_finger_v1/design_animation.gif
+- version: V2
+  date: '2026-09-06'
+  title: Tilted-mount index-finger candidate
+  status: historical
+  fingers:
+    index:
+    - index_finger_tilted_v2/mechanism.yaml
+    - yaml
+  preview_from_motion: index_finger_tilted_v2/design_animation.gif
+  motion: index_finger_tilted_v2/design_animation.gif
+- version: V3
+  date: '2026-09-08'
+  title: Extended-mount middle-finger candidate
+  status: historical
+  fingers:
+    middle:
+    - middle_finger_long_ad/mechanism.yaml
+    - yaml
+  preview_from_motion: middle_finger_long_ad/design_animation.gif
+  motion: middle_finger_long_ad/design_animation.gif
+- version: V4
+  date: '2026-11-09'
+  title: Direct-drive thumb candidate
+  status: historical
+  fingers:
+    thumb:
+    - thumb_direct/parameters.json
+    - json
+  preview: thumb_direct/preview_straight.png
+  motion: thumb_direct/thumb_direct.gif
+- version: V5
+  date: '2026-11-16'
+  title: Ring- and little-finger reoptimization
+  status: historical
+  fingers:
+    ring:
+    - ring_little_reoptimization/ring/parameters.json
+    - json
+    little:
+    - ring_little_reoptimization/little/parameters.json
+    - json
+  preview: ring_little_reoptimization/optimized_motion.png
+- version: V6
+  date: '2026-11-16'
+  title: Non-returning straight-output thumb candidate
+  status: historical
+  fingers:
+    thumb:
+    - thumb_nonreturn_v1/parameters_relayout.json
+    - json
+  preview: thumb_nonreturn_v1/end.png
+  motion: thumb_nonreturn_v1/relayout.gif
+- version: V7
+  date: '2026-11-17'
+  title: Four-finger independent X-offset optimization
+  status: current
+  fingers:
+    index:
+    - four_finger_offsets_2026_11_17/index/mechanism.yaml
+    - yaml
+    middle:
+    - four_finger_offsets_2026_11_17/middle/mechanism.yaml
+    - yaml
+    ring:
+    - four_finger_offsets_2026_11_17/ring/mechanism.yaml
+    - yaml
+    little:
+    - four_finger_offsets_2026_11_17/little/mechanism.yaml
+    - yaml
+  preview: four_finger_offsets_2026_11_17/comparison.png
+  motion: four_finger_offsets_2026_11_17/motion.gif

@@ -1,0 +1,50 @@
+availability: historical_partial
+source:
+  path: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/index/mechanism.yaml
+  sha256: c2d064eb02bf0702d2c355c1d8093ec74373b184adfa0519c06ecc17ba4f62c7
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.
+input:
+  reference_finger: index
+  motor_mount_offset_mm: 0
+  finger_root_forward_offset_mm: 0
+  vertical_geometry_changed: false
+bounds:
+  L_ab:
+  - 8.0
+  - 45.0
+  L_bc:
+  - 15.0
+  - 80.0
+  L_cd:
+  - 12.5
+  - 45.0
+  L_ae:
+  - 15.0
+  - 60.0
+  L_de:
+  - 7.0
+  - 25.0
+  L_cg:
+  - 15.0
+  - 80.0
+  L_dg:
+  - 20.0
+  - 90.0
+  L_ef:
+  - 10.0
+  - 50.0
+  L_fg:
+  - 10.0
+  - 45.0
+  L_gh:
+  - 15.0
+  - 85.0
+  L_fh:
+  - 20.0
+  - 95.0
+  L_tip_rod:
+  - 5.0
+  - 45.0
+objectives: rod closure and hand clearance, weak output-rod shortening and prior-length regularization;
+  perpendicularity measured, not optimized

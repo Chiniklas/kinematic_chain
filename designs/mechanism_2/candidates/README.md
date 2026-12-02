@@ -1,39 +1,55 @@
-# Candidate versions
+# Retained candidates
 
-The supported human-readable candidate layout is version based:
+V7 is the current starting point for the four long fingers. Every version contains
+one candidate directory per finger; no wrapper YAML or preview-only candidate is
+used as the supported definition.
 
 ```text
-Vn/
+V7/
   manifest.yaml
-  <finger>.yaml
-  preview.png
-  motion.gif
+  index/
+    input/
+    mechanism.yaml
+    output/
+      parameters.yaml
+      link_lengths.csv
+      result.yaml
+    analysis/
+      abstraction/
+      workspace/
+      torque/
+  middle/
+  ring/
+  little/
 ```
 
-Each `<finger>.yaml` uses the same wrapper fields: `schema_version`, `version`,
-`finger`, `source`, and `candidate`. The source payload is retained under `candidate`
-so the historical result is not silently altered during format conversion.
+`input/configuration.yaml` records original inputs and their availability.
+`mechanism.yaml` is the resulting definition; `output/` exports dimensions and
+recorded solver/validation results. `analysis/` contains locally generated plots
+and numerical reports. A missing historical input or torque result is explicitly
+marked unavailable, not reconstructed from a final design and presented as input.
+Native thumb definitions preserve their original parameter model and archived
+validation instead of being forced into the long-finger evaluator.
 
-| Version | Date | Optimized fingers | Description | Status |
+| Version | Date | Fingers | Change | Status |
 |---|---|---|---|---|
-| V1 | 2026-08-25 | index | Initial index-finger candidate | historical |
-| V2 | 2026-09-06 | index | Tilted-mount index-finger candidate | historical |
-| V3 | 2026-09-08 | middle | Extended-mount middle-finger candidate | historical |
-| V4 | 2026-11-09 | thumb | Direct-drive thumb candidate | historical |
-| V5 | 2026-11-16 | ring, little | Ring/little reoptimization | historical |
-| V6 | 2026-11-16 | thumb | Non-returning straight-output thumb | historical |
-| V7 | 2026-11-17 | index, middle, ring, little | Independent X-offset optimization | **current** |
+| V1 | 2026-08-25 | index | Initial feasible candidate | historical |
+| V2 | 2026-09-06 | index | Tilted short mount | historical |
+| V3 | 2026-09-08 | middle | Extended mount | historical |
+| V4 | 2026-11-09 | thumb | Direct attachment | historical |
+| V5 | 2026-11-16 | ring, little | Length and starting-phase search | historical |
+| V6 | 2026-11-16 | thumb | Straight output, relocated pivots | historical |
+| V7 | 2026-11-17 | index, middle, ring, little | Individual finger-root offsets | current |
 
-V7 is the starting candidate on branch `chi`. It retains the separate H–R4
-output rod (HI in the assembly notation). The four per-finger optimizer profiles
-start from the V7 dimensions.
+V7 retains the H–R4 output rod. Its selected link lengths, rod lengths and phases
+match the active per-finger optimizer profiles. Archived numerical records remain
+unaltered in `_archive/`; the retained records reference their exact sources.
 
-`_archive/` contains the original reports, JSON files, logs, CAD assets, and
-reproduction scripts. It is intentionally not part of the supported presentation
-format, but remains available for validation and provenance.
-
-Rebuild the standardized folders after changing an archived source:
+Rebuild all versions from the repository root:
 
 ```bash
-python3 tools/normalize_candidate_versions.py
+python tools/normalize_candidate_versions.py
 ```
+
+Use `--version V7` to rebuild only one version. Both retained and newly optimized
+candidates use `src/candidate_io.py` and `src/analysis/run.py`.

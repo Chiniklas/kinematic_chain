@@ -1,0 +1,4 @@
+status: nominal_placeholder
+model: mechanism gravity only
+includes_hand_contact_loads: false
+peak_absolute_input_torque_Nm: 0.011755111150274925

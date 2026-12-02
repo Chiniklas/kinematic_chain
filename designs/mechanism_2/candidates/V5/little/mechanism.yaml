@@ -1,0 +1,1213 @@
+schema_version: 1
+mechanism:
+  id: mechanism_2_little_V5
+  name: Mechanism 2 - long tilted A-D mount
+  model_kind: planar_body_joint_graph
+  status: remeasured_geometry
+  dimension_units: mm
+  coordinate_system:
+    plane: xy
+    x_direction: proximal_to_distal
+    y_direction: upward
+  notes:
+  - Layout coordinates are diagram coordinates only and are not dimensions.
+  - Link lengths were overridden with the current design remeasurements supplied on 2026-08-13.
+  - AD is 68.0485 mm sloping 10.7746 deg downward from A to D. It sits 50 mm further back HORIZONTALLY
+    than the short_ad mount at unchanged A height, which is what the two variants share in CAD; the A-D
+    lengths themselves differ by 46.94 mm, not 50.
+  - Node IDs follow the dimensioned abstraction directly in the order A through H.
+  - Rigid-body membership is ADE (ground), CDG (central), and FGH (distal).
+  - Nodes F and G are distinct revolute joints; H is the fingertip/output reference.
+  - The combined abstraction uses the middle finger as the nominal human geometry.
+  - Human-hand bodies and attachment interfaces are external context and do not alter mechanism mobility.
+sources:
+- file: sources/real_thing.jpg
+  kind: assembly_photograph
+- file: sources/abstraction.jpg
+  kind: dimensioned_abstraction
+photo_calibration:
+  image: sources/real_thing.jpg
+  image_orientation: exif_autorotated_landscape
+  image_size_pixels:
+  - 4032
+  - 3024
+  pixels_per_mm: 24.3
+  relative_uncertainty: 0.08
+  method: XL330 case and mounting geometry visible in the photograph
+  reference_component: DYNAMIXEL XL330-M288-T
+  reference_dimensions_mm:
+  - 20.0
+  - 34.0
+  - 26.0
+  reference_url: https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+nodes:
+- id: a
+  source_label: A
+  kind: revolute
+  role: actuated base pivot
+  fixed: true
+  layout:
+  - -4.860642857142858
+  - 0.0
+  initial_position_mm:
+  - -68.04900000000002
+  - 0.0
+  photo_pixel:
+  - 844
+  - 1679
+  confidence: high
+- id: b
+  source_label: B
+  kind: revolute
+  role: input crank endpoint
+  fixed: false
+  layout:
+  - -4.908583323458367
+  - 2.546567728367551
+  initial_position_mm:
+  - -68.72016652841714
+  - 35.651948197145714
+  photo_pixel:
+  - 802
+  - 1091
+  confidence: high
+- id: c
+  source_label: C
+  kind: revolute
+  role: loop 1 / loop 2 junction
+  fixed: false
+  layout:
+  - -1.287948502103514
+  - 1.239612759900307
+  initial_position_mm:
+  - -18.031279029449195
+  - 17.3545786386043
+  photo_pixel:
+  - 1798
+  - 1315
+  confidence: high
+- id: d
+  source_label: D
+  kind: revolute
+  role: ADE-to-CDG revolute connection
+  fixed: true
+  layout:
+  - 0.0
+  - 0.0
+  initial_position_mm:
+  - 0.0
+  - 0.0
+  photo_pixel:
+  - 1796
+  - 1808
+  confidence: high
+- id: e
+  source_label: E
+  kind: revolute
+  role: lower coupler ground pivot
+  fixed: true
+  layout:
+  - 1.1583065121273708
+  - 0.07140822275951979
+  initial_position_mm:
+  - 16.21629116978319
+  - 0.9997151186332771
+  photo_pixel:
+  - 2036
+  - 1701
+  confidence: high
+- id: f
+  source_label: F
+  kind: revolute
+  role: lower coupler / distal-body joint
+  fixed: false
+  layout:
+  - 1.5509298315759885
+  - 2.670992597114226
+  initial_position_mm:
+  - 21.71301764206384
+  - 37.39389635959917
+  photo_pixel:
+  - 2575
+  - 1775
+  confidence: high
+- id: g
+  source_label: G
+  kind: revolute
+  role: CDG-to-FGH revolute connection
+  fixed: false
+  layout:
+  - 0.9031738389096267
+  - 4.500211058026653
+  initial_position_mm:
+  - 12.644433744734773
+  - 63.00295481237315
+  photo_pixel:
+  - 2668
+  - 1294
+  confidence: high
+- id: h
+  source_label: H
+  kind: reference
+  role: mechanism output TCP
+  fixed: false
+  layout:
+  - 4.740703123524297
+  - 2.932367614526142
+  initial_position_mm:
+  - 66.36984372934016
+  - 41.05314660336599
+  photo_pixel:
+  - 3464
+  - 1538
+  confidence: high
+bodies:
+- id: ground
+  kind: ground
+  nodes:
+  - a
+  - d
+  - e
+  role: fixed ADE frame
+  confidence: high
+  draw_order: 0
+  color: '#64748b'
+- id: input_crank
+  kind: binary_link
+  nodes:
+  - a
+  - b
+  role: actuated crank
+  confidence: high
+  draw_order: 2
+  color: '#2563eb'
+- id: loop_1_coupler
+  kind: binary_link
+  nodes:
+  - b
+  - c
+  role: first-stage coupler
+  confidence: high
+  draw_order: 2
+  color: '#2563eb'
+- id: central_body
+  kind: rigid_body
+  nodes:
+  - c
+  - d
+  - g
+  role: rigid CDG body
+  confidence: high
+  draw_order: 3
+  color: '#059669'
+- id: link_ef
+  kind: binary_link
+  nodes:
+  - e
+  - f
+  role: lower distal coupler
+  confidence: high
+  draw_order: 4
+  color: '#ea580c'
+- id: distal_body
+  kind: rigid_body
+  nodes:
+  - f
+  - g
+  - h
+  role: rigid FGH distal output body
+  render_shape: l_bracket
+  render_corner_node: g
+  render_arm_nodes:
+  - f
+  - h
+  render_flesh_scale: 1.8
+  confidence: high
+  draw_order: 1
+  color: '#dc2626'
+joints:
+- node: a
+  type: revolute
+  bodies:
+  - ground
+  - input_crank
+- node: b
+  type: revolute
+  bodies:
+  - input_crank
+  - loop_1_coupler
+- node: c
+  type: revolute
+  bodies:
+  - loop_1_coupler
+  - central_body
+- node: d
+  type: revolute
+  bodies:
+  - ground
+  - central_body
+- node: e
+  type: revolute
+  bodies:
+  - ground
+  - link_ef
+- node: f
+  type: revolute
+  bodies:
+  - link_ef
+  - distal_body
+- node: g
+  type: revolute
+  bodies:
+  - central_body
+  - distal_body
+dimensions:
+- id: L_ab
+  body: input_crank
+  nodes:
+  - a
+  - b
+  value: 35.65826516757131
+  units: mm
+  value_source: remeasured
+- id: L_bc
+  body: loop_1_coupler
+  nodes:
+  - b
+  - c
+  value: 53.890231477002075
+  units: mm
+  value_source: remeasured
+- id: L_cd
+  body: central_body
+  nodes:
+  - c
+  - d
+  value: 25.026154781774917
+  units: mm
+  value_source: remeasured
+- id: L_ad
+  body: ground
+  nodes:
+  - a
+  - d
+  value: 68.049
+  units: mm
+  value_source: cad_remeasured_2026_09
+  optimizable: false
+  design_role: fixed_tilted_ground_mount_baseline
+- id: L_ae
+  body: ground
+  nodes:
+  - a
+  - e
+  value: 84.27122122199705
+  units: mm
+  value_source: remeasured
+- id: L_de
+  body: ground
+  nodes:
+  - d
+  - e
+  value: 16.24707757172381
+  units: mm
+  value_source: remeasured
+- id: L_cg
+  body: central_body
+  nodes:
+  - c
+  - g
+  value: 54.99794179336296
+  units: mm
+  value_source: remeasured
+- id: L_dg
+  body: central_body
+  nodes:
+  - d
+  - g
+  value: 64.25927185873584
+  units: mm
+  value_source: remeasured
+- id: L_ef
+  body: link_ef
+  nodes:
+  - e
+  - f
+  value: 36.806934538363066
+  units: mm
+  value_source: remeasured
+- id: L_fg
+  body: distal_body
+  nodes:
+  - f
+  - g
+  value: 27.16731655391255
+  units: mm
+  value_source: remeasured
+- id: L_gh
+  body: distal_body
+  nodes:
+  - g
+  - h
+  value: 58.036314135428455
+  units: mm
+  value_source: remeasured
+- id: L_fh
+  body: distal_body
+  nodes:
+  - f
+  - h
+  value: 44.806497615142256
+  units: mm
+  value_source: remeasured
+loops:
+- id: loop_1
+  nodes:
+  - a
+  - b
+  - c
+  - d
+  bodies:
+  - input_crank
+  - loop_1_coupler
+  - central_body
+  - ground
+- id: loop_2
+  nodes:
+  - d
+  - g
+  - f
+  - e
+  bodies:
+  - central_body
+  - distal_body
+  - link_ef
+  - ground
+actuators:
+- id: input_q
+  type: rotary
+  joint: a
+  body: input_crank
+  reference_body: ground
+  positive_direction: clockwise
+outputs:
+- id: mechanism_tcp
+  node: h
+  body: distal_body
+human_hand_model:
+  id: nominal_little_finger
+  reference_finger: little
+  source_objective: ../../../src/co-optimization/config/objectives/index.yaml
+  pose: mildly_curled
+  nominal_flexion_deg:
+    mcp: 1.0
+    pip: 2.0
+    dip: 2.0
+  dimension_units: mm
+  coordinate_system:
+    origin: hand_mcp
+    x_direction: proximal_to_distal
+    y_direction: dorsal
+    joint_polyline_reference: dorsal_upper_surface
+  joints:
+  - id: hand_wrist_dorsal
+    position_mm:
+    - -90.0
+    - 0.0
+    kind: palm_reference
+  - id: hand_mcp
+    node_index: 1
+    position_mm:
+    - 0.0
+    - 0.0
+    kind: anatomical_revolute
+  - id: hand_pip
+    node_index: 2
+    position_mm:
+    - 33.9948216353173
+    - -0.5933818188676394
+    kind: anatomical_revolute
+  - id: hand_dip
+    node_index: 3
+    position_mm:
+    - 56.9633009346725
+    - -1.7971088124553476
+    kind: anatomical_revolute
+  - id: hand_distal_contact
+    attachment_index: 4
+    position_mm:
+    - 68.41953996272758
+    - -2.7993998540534166
+    kind: attachment_revolute
+  - id: hand_tip
+    position_mm:
+    - 79.87577899078265
+    - -3.801690895651485
+    kind: terminal_reference
+  palm:
+    id: palm
+    joints:
+    - hand_wrist_dorsal
+    - hand_mcp
+    length_mm: 90.0
+    width_mm: 25.0
+    shape: rounded_rectangle
+    orientation: horizontal
+    status: assumed_placeholder
+  phalanges:
+  - id: proximal_phalanx
+    joints:
+    - hand_mcp
+    - hand_pip
+    length_mm: 34.0
+    width_mm: 20.0
+    shape: rounded_rectangle
+  - id: middle_phalanx
+    joints:
+    - hand_pip
+    - hand_dip
+    length_mm: 23.0
+    width_mm: 15.0
+    shape: rounded_rectangle
+  - id: distal_phalanx
+    joints:
+    - hand_dip
+    - hand_tip
+    length_mm: 23.0
+    width_mm: 10.0
+    shape: rounded_rectangle
+finger_analysis_targets:
+- objective:
+    id: little_finger_design
+    finger: little
+  phalanx_lengths_mm:
+    proximal: 34
+    middle: 23
+    distal: 23
+  joint_flexion_ranges_deg:
+    mcp:
+      min: 0
+      max: 65
+    pip:
+      min: 0
+      max: 44
+    dip:
+      min: 0
+      max: 34
+exoskeleton_attachments:
+- id: dorsal_input_mount
+  mechanism_node: d
+  mechanism_interface: fixed_ground_mount
+  hand_reference: hand_mcp
+  hand_interface: fixed_dorsal_mount
+  location: upper_surface_of_first_joint
+  dorsal_clearance_mm: 7.0
+  clearance_control: upstream_manual_design_parameter
+  optimizable: false
+  alignment_member:
+  - a
+  - d
+  alignment: tilted
+  ad_tilt_deg: 10.7746
+  notes:
+  - D is separated dorsally from J1 by the manually defined clearance.
+  - Change dorsal_clearance_mm in the upstream nominal design, not in Adam.
+  - Phalanx widths extend from the shared dorsal surface toward the palmar side.
+  - The mechanism is placed on the dorsal side of the mildly curled finger.
+  input_phase_deg: -1.0784955526116757
+- id: distal_output_rod
+  mechanism_node: h
+  mechanism_interface: rigid_to_tcp
+  hand_reference: hand_distal_contact
+  hand_interface: revolute
+  connector: binary_rod
+  assumed_length_mm: 35.194740097689106
+  previous_assumption_mm: 15.0
+  value_source: retained_pre_fixed_R4_baseline
+  surface: distal_phalanx_upper_dorsal
+  longitudinal_fraction: 0.5
+  rotation: free
+  pair_dofs:
+  - rotation
+  status: assumed_placeholder
+  notes:
+  - The rod is the only connection between TCP H and the human finger.
+  - R4 is a fixed revolute at the longitudinal midpoint of the upper distal surface.
+  - The physical interface is intended to be a retained distal cuff, not a sliding skin contact.
+  - The 28 mm nominal predates fixed R4 and is retained only as the optimization initialization.
+  - Rod length stays fixed during one motion sweep but is optimizable between design candidates.
+  - Rod length and attachment hardware require physical validation.
+analysis:
+  workspace_sweep:
+    q_min_deg: 0.0
+    q_max_deg: 90.0
+    steps: 181
+    solver_tolerance_mm: 1.0e-05
+    max_iterations: 100
+mass_model:
+  status: nominal_placeholder
+  gravity_m_s2: 9.80665
+  bodies:
+  - body: input_crank
+    mass_g: 5.0
+    center_node_weights:
+      a: 0.5
+      b: 0.5
+  - body: loop_1_coupler
+    mass_g: 4.0
+    center_node_weights:
+      b: 0.5
+      c: 0.5
+  - body: central_body
+    mass_g: 8.0
+    center_node_weights:
+      c: 0.333333
+      d: 0.333334
+      g: 0.333333
+  - body: link_ef
+    mass_g: 1.0
+    center_node_weights:
+      e: 0.5
+      f: 0.5
+  - body: distal_body
+    mass_g: 6.0
+    center_node_weights:
+      f: 0.333333
+      g: 0.333334
+      h: 0.333333
+  point_masses:
+  - id: joint_b
+    node: b
+    mass_g: 3.0
+  - id: joint_c
+    node: c
+    mass_g: 3.0
+  - id: joint_f
+    node: f
+    mass_g: 3.0
+  - id: joint_g
+    node: g
+    mass_g: 3.0
+  - id: output_payload
+    node: h
+    mass_g: 0.0
+model_readiness:
+  topology_plot: ready
+  combined_hand_abstraction: ready_assumed_nominal_index_attachment
+  numeric_link_table: ready_remeasured_dimensions
+  kinematic_sweep: ready_remeasured_geometry
+  optimization: adam_crank_driven_passive_hand_synergy_skeleton
+  input_torque: ready_nominal_placeholder_mass_model
+optimization_provenance:
+  prescribed_input_schedule_deg:
+  - 0.0
+  - 0.23132970302350325
+  - 0.4626594060470065
+  - 0.6939891090705097
+  - 0.925318812094013
+  - 1.1566485151175163
+  - 1.3879782181410194
+  - 1.6193079211645227
+  - 1.850637624188026
+  - 2.081967327211529
+  - 2.3132970302350326
+  - 2.5446267332585357
+  - 2.775956436282039
+  - 3.0072861393055423
+  - 3.2386158423290454
+  - 3.469945545352549
+  - 3.701275248376052
+  - 3.932604951399555
+  - 4.163934654423058
+  - 4.395264357446562
+  - 4.626594060470065
+  - 4.857923763493568
+  - 5.0892534665170714
+  - 5.3205831695405745
+  - 5.551912872564078
+  - 5.783242575587582
+  - 6.014572278611085
+  - 6.245901981634588
+  - 6.477231684658091
+  - 6.708561387681594
+  - 6.939891090705098
+  - 7.171220793728601
+  - 7.402550496752104
+  - 7.633880199775607
+  - 7.86520990279911
+  - 8.096539605822613
+  - 8.327869308846116
+  - 8.55919901186962
+  - 8.790528714893124
+  - 9.021858417916627
+  - 9.25318812094013
+  - 9.484517823963634
+  - 9.715847526987137
+  - 9.94717723001064
+  - 10.178506933034143
+  - 10.409836636057646
+  - 10.641166339081149
+  - 10.872496042104652
+  - 11.103825745128155
+  - 11.33515544815166
+  - 11.566485151175163
+  - 11.797814854198666
+  - 12.02914455722217
+  - 12.260474260245672
+  - 12.491803963269176
+  - 12.723133666292679
+  - 12.954463369316182
+  - 13.185793072339685
+  - 13.417122775363188
+  - 13.648452478386693
+  - 13.879782181410196
+  - 14.111111884433699
+  - 14.342441587457202
+  - 14.573771290480705
+  - 14.805100993504208
+  - 15.036430696527711
+  - 15.267760399551214
+  - 15.499090102574717
+  - 15.73041980559822
+  - 15.961749508621724
+  - 16.193079211645227
+  - 16.42440891466873
+  - 16.655738617692233
+  - 16.887068320715738
+  - 17.11839802373924
+  - 17.349727726762744
+  - 17.58105742978625
+  - 17.81238713280975
+  - 18.043716835833255
+  - 18.275046538856756
+  - 18.50637624188026
+  - 18.737705944903762
+  - 18.969035647927267
+  - 19.20036535095077
+  - 19.431695053974273
+  - 19.663024756997775
+  - 19.89435446002128
+  - 20.125684163044784
+  - 20.357013866068286
+  - 20.58834356909179
+  - 20.819673272115292
+  - 21.051002975138797
+  - 21.282332678162298
+  - 21.513662381185803
+  - 21.744992084209304
+  - 21.97632178723281
+  - 22.20765149025631
+  - 22.438981193279815
+  - 22.67031089630332
+  - 22.90164059932682
+  - 23.132970302350326
+  - 23.364300005373828
+  - 23.595629708397333
+  - 23.826959411420834
+  - 24.05828911444434
+  - 24.28961881746784
+  - 24.520948520491345
+  - 24.75227822351485
+  - 24.98360792653835
+  - 25.214937629561856
+  - 25.446267332585357
+  - 25.677597035608862
+  - 25.908926738632363
+  - 26.14025644165587
+  - 26.37158614467937
+  - 26.602915847702874
+  - 26.834245550726376
+  - 27.06557525374988
+  - 27.296904956773385
+  - 27.528234659796887
+  - 27.75956436282039
+  - 27.990894065843893
+  - 28.222223768867398
+  - 28.4535534718909
+  - 28.684883174914404
+  - 28.916212877937905
+  - 29.14754258096141
+  - 29.37887228398491
+  - 29.610201987008416
+  - 29.84153169003192
+  - 30.072861393055422
+  - 30.304191096078927
+  - 30.53552079910243
+  - 30.766850502125934
+  - 30.998180205149435
+  - 31.22950990817294
+  - 31.46083961119644
+  - 31.692169314219946
+  - 31.923499017243447
+  - 32.154828720266956
+  - 32.38615842329045
+  - 32.61748812631396
+  - 32.84881782933746
+  - 33.08014753236097
+  - 33.311477235384466
+  - 33.54280693840797
+  - 33.774136641431475
+  - 34.00546634445498
+  - 34.23679604747848
+  - 34.46812575050198
+  - 34.69945545352549
+  - 34.93078515654899
+  - 35.1621148595725
+  - 35.393444562595995
+  - 35.6247742656195
+  - 35.856103968643005
+  - 36.08743367166651
+  - 36.31876337469001
+  - 36.55009307771351
+  - 36.78142278073702
+  - 37.01275248376052
+  - 37.24408218678403
+  - 37.475411889807525
+  - 37.70674159283103
+  - 37.938071295854535
+  - 38.16940099887804
+  - 38.40073070190154
+  - 38.63206040492504
+  - 38.86339010794855
+  - 39.09471981097205
+  - 39.32604951399555
+  - 39.557379217019054
+  - 39.78870892004256
+  - 40.020038623066064
+  - 40.25136832608957
+  - 40.48269802911307
+  - 40.71402773213657
+  - 40.945357435160076
+  - 41.17668713818358
+  - 41.40801684120708
+  - 41.639346544230584
+  - 41.87067624725409
+  - 42.102005950277594
+  - 42.3333356533011
+  - 42.564665356324596
+  - 42.7959950593481
+  - 43.027324762371606
+  - 43.25865446539511
+  - 43.48998416841861
+  - 43.72131387144211
+  - 43.95264357446562
+  - 44.18397327748912
+  - 44.41530298051262
+  - 44.646632683536126
+  - 44.87796238655963
+  - 45.109292089583136
+  - 45.34062179260664
+  - 45.57195149563014
+  - 45.80328119865364
+  - 46.03461090167715
+  - 46.26594060470065
+  - 46.49727030772415
+  - 46.728600010747655
+  - 46.95992971377116
+  - 47.191259416794665
+  - 47.42258911981817
+  - 47.65391882284167
+  - 47.88524852586517
+  - 48.11657822888868
+  - 48.34790793191218
+  - 48.57923763493568
+  - 48.810567337959185
+  - 49.04189704098269
+  - 49.273226744006195
+  - 49.5045564470297
+  - 49.7358861500532
+  - 49.9672158530767
+  - 50.19854555610021
+  - 50.42987525912371
+  - 50.66120496214721
+  - 50.892534665170714
+  - 51.12386436819422
+  - 51.355194071217724
+  - 51.58652377424122
+  - 51.81785347726473
+  - 52.04918318028823
+  - 52.28051288331174
+  - 52.51184258633524
+  - 52.74317228935874
+  - 52.974501992382244
+  - 53.20583169540575
+  - 53.437161398429254
+  - 53.66849110145275
+  - 53.899820804476256
+  - 54.13115050749976
+  - 54.362480210523266
+  - 54.59380991354677
+  - 54.82513961657027
+  - 55.05646931959377
+  - 55.28779902261728
+  - 55.51912872564078
+  - 55.75045842866428
+  - 55.981788131687786
+  - 56.21311783471129
+  - 56.444447537734796
+  - 56.67577724075829
+  - 56.9071069437818
+  - 57.1384366468053
+  - 57.36976634982881
+  - 57.60109605285231
+  - 57.83242575587581
+  - 58.063755458899315
+  - 58.29508516192282
+  - 58.526414864946325
+  - 58.75774456796982
+  - 58.98907427099333
+  - 59.22040397401683
+  - 59.45173367704034
+  - 59.68306338006384
+  - 59.91439308308734
+  - 60.145722786110845
+  - 60.37705248913435
+  - 60.608382192157855
+  - 60.83971189518135
+  - 61.07104159820486
+  - 61.30237130122836
+  - 61.53370100425187
+  - 61.76503070727537
+  - 61.99636041029887
+  - 62.227690113322375
+  - 62.45901981634588
+  - 62.690349519369384
+  - 62.92167922239288
+  - 63.15300892541639
+  - 63.38433862843989
+  - 63.6156683314634
+  - 63.846998034486894
+  - 64.0783277375104
+  - 64.30965744053391
+  - 64.5409871435574
+  - 64.7723168465809
+  - 65.00364654960441
+  - 65.23497625262792
+  - 65.46630595565142
+  - 65.69763565867493
+  - 65.92896536169843
+  - 66.16029506472194
+  - 66.39162476774543
+  - 66.62295447076893
+  - 66.85428417379244
+  - 67.08561387681594
+  - 67.31694357983945
+  - 67.54827328286295
+  - 67.77960298588646
+  - 68.01093268890996
+  - 68.24226239193347
+  - 68.47359209495696
+  - 68.70492179798046
+  - 68.93625150100397
+  - 69.16758120402747
+  - 69.39891090705098
+  passive_hand_progress_schedule:
+  - 0.0
+  - 0.000634225021355721
+  - 0.0015149454171120155
+  - 0.0025949740301792926
+  - 0.003852511912078327
+  - 0.005247700447769012
+  - 0.006754321391055638
+  - 0.008367098792107012
+  - 0.010069809389565436
+  - 0.011842030421383641
+  - 0.013685413744475548
+  - 0.015591997166194069
+  - 0.017547578265790818
+  - 0.01955535257655848
+  - 0.02160736332089543
+  - 0.023700139419904488
+  - 0.02582962223001866
+  - 0.027995711860972754
+  - 0.030197067252516682
+  - 0.032421210582267324
+  - 0.03468299705299524
+  - 0.036965310271404844
+  - 0.039276562147219723
+  - 0.04161049071147988
+  - 0.04397034630619691
+  - 0.04634979741274889
+  - 0.04875204282501086
+  - 0.051175971750898074
+  - 0.05361797359765321
+  - 0.05608029752667508
+  - 0.05856149310898704
+  - 0.061061365653117136
+  - 0.06357650213197936
+  - 0.06611265364009207
+  - 0.06866333418932963
+  - 0.07123037895063725
+  - 0.07381532620667443
+  - 0.07641504715041132
+  - 0.079030841038175
+  - 0.08166077831501115
+  - 0.08430968048005055
+  - 0.08696732454114312
+  - 0.0896473137229228
+  - 0.09233369042794282
+  - 0.0950440170344846
+  - 0.09775646475756225
+  - 0.1004942018164906
+  - 0.10323715477862802
+  - 0.10599885001534311
+  - 0.1087731731649684
+  - 0.11156015450146871
+  - 0.11436311152116746
+  - 0.11717471966033734
+  - 0.12000916437870658
+  - 0.12284238826251957
+  - 0.1257000505392715
+  - 0.12856447886768674
+  - 0.1314433956407939
+  - 0.13433811594531644
+  - 0.13723957429613526
+  - 0.1401628139087394
+  - 0.14308638591762987
+  - 0.146031424997
+  - 0.1489857840390175
+  - 0.1519498674781766
+  - 0.15493636835013827
+  - 0.15792059277539405
+  - 0.16092585616563532
+  - 0.16394132923495985
+  - 0.16696648583287488
+  - 0.17001204946351398
+  - 0.17305610930525617
+  - 0.1761209320190716
+  - 0.17919574771622906
+  - 0.18227825270012502
+  - 0.1853815103568667
+  - 0.18848550157770286
+  - 0.19160539938914314
+  - 0.1947426949003014
+  - 0.19787915289906538
+  - 0.2010352706684727
+  - 0.20420191733862508
+  - 0.207374466101192
+  - 0.2105656573531408
+  - 0.21376177858313844
+  - 0.2169692665879114
+  - 0.22019481387487957
+  - 0.2234201318788251
+  - 0.22666143226840377
+  - 0.22991923350604085
+  - 0.23317487683103388
+  - 0.23644888621962973
+  - 0.2397365771125701
+  - 0.2430239528747167
+  - 0.24632959018048245
+  - 0.24964729175046757
+  - 0.2529653333827621
+  - 0.256301538650646
+  - 0.25964935963810637
+  - 0.26299702023249144
+  - 0.26636275342717974
+  - 0.26974078742198254
+  - 0.2731173326337103
+  - 0.27651127845626045
+  - 0.2799196013709959
+  - 0.2833241218703451
+  - 0.28674517491048934
+  - 0.29018156366984416
+  - 0.29361533399164197
+  - 0.29706251642660886
+  - 0.30052499862677184
+  - 0.30398903592584164
+  - 0.30746138445657967
+  - 0.31094900213418303
+  - 0.3144432991759735
+  - 0.3179398636983612
+  - 0.3214516715843682
+  - 0.3249761953430154
+  - 0.3284962313292225
+  - 0.3320311016295523
+  - 0.3355787991623424
+  - 0.33912854629881617
+  - 0.3426853796944172
+  - 0.34625505429596737
+  - 0.3498346911108875
+  - 0.3534125815225859
+  - 0.35700332949347396
+  - 0.3606056274338687
+  - 0.36421076674903985
+  - 0.3678216904764769
+  - 0.37144384077313314
+  - 0.3750770958660249
+  - 0.3787081809557275
+  - 0.3823493011148146
+  - 0.3860009758839255
+  - 0.3896608182537112
+  - 0.39332002822303747
+  - 0.39698949573846987
+  - 0.4006701972767943
+  - 0.4043540096531263
+  - 0.40804039953603183
+  - 0.41173738812157834
+  - 0.4154444298028494
+  - 0.4191516371876164
+  - 0.4228640590780062
+  - 0.4265865795315615
+  - 0.4303178029635829
+  - 0.4340481149432081
+  - 0.4377852529148856
+  - 0.44153083262564313
+  - 0.4452845583902954
+  - 0.4490383017060065
+  - 0.4527973765789765
+  - 0.4565643445467466
+  - 0.46034017682016826
+  - 0.4641152260266719
+  - 0.46789457222445446
+  - 0.47168221411621
+  - 0.4754775509424611
+  - 0.47927296468654623
+  - 0.48307155752331393
+  - 0.48687788689342026
+  - 0.49069077679009804
+  - 0.49450585549016185
+  - 0.4983222982660976
+  - 0.5021450632776404
+  - 0.5059739294354796
+  - 0.5098083510518754
+  - 0.5136401005824781
+  - 0.5174776808599286
+  - 0.5213220133999592
+  - 0.5251719021821961
+  - 0.5290187884795082
+  - 0.5328704367656221
+  - 0.5367276647518471
+  - 0.5405897375859361
+  - 0.5444526525741029
+  - 0.5483162960688772
+  - 0.5521845458042981
+  - 0.5560575019142656
+  - 0.5599350533794061
+  - 0.5638085356173471
+  - 0.5676862318220804
+  - 0.5715689987745267
+  - 0.5754554248570355
+  - 0.5793404892758788
+  - 0.5832268417995944
+  - 0.5871167607337764
+  - 0.5910098699185823
+  - 0.5949060844801504
+  - 0.5987984965957837
+  - 0.6026938432194812
+  - 0.6065924555688748
+  - 0.6104941262876695
+  - 0.6143940559837924
+  - 0.6182933839355595
+  - 0.622195693607923
+  - 0.6260999975947346
+  - 0.6300061934050984
+  - 0.6339081098546163
+  - 0.6378117028712096
+  - 0.6417167970743793
+  - 0.6456240798611893
+  - 0.64952969912117
+  - 0.6534326817562119
+  - 0.657337338819557
+  - 0.6612430169033928
+  - 0.6651492373308188
+  - 0.6690509812545967
+  - 0.672952740307784
+  - 0.676854727089242
+  - 0.680757013486424
+  - 0.6846578204342755
+  - 0.6885543505129786
+  - 0.6924506785133034
+  - 0.6963471407742927
+  - 0.7002428202642421
+  - 0.7041332101692728
+  - 0.7080221754556656
+  - 0.7119100349032196
+  - 0.7157965302850218
+  - 0.7196804584676686
+  - 0.7235591441314082
+  - 0.7274360848179441
+  - 0.7313114173834384
+  - 0.7351848006610148
+  - 0.739051598962816
+  - 0.7429154064455439
+  - 0.7467769441518034
+  - 0.7506355979588127
+  - 0.7544891245119284
+  - 0.7583372986137481
+  - 0.7621821445939071
+  - 0.7660234162004472
+  - 0.7698607890281408
+  - 0.7736902239148518
+  - 0.7775156075021722
+  - 0.781337012993352
+  - 0.7851539055425408
+  - 0.788962270414661
+  - 0.792765462396956
+  - 0.7965636754548134
+  - 0.8003564952585208
+  - 0.8041409248585406
+  - 0.8079186244135704
+  - 0.8116903632396443
+  - 0.8154559088687063
+  - 0.81921264586754
+  - 0.8229613493811085
+  - 0.8267031988960292
+  - 0.830438029826276
+  - 0.8341629613978002
+  - 0.8378790670101116
+  - 0.841587413929627
+  - 0.8452875931242998
+  - 0.8489765618941867
+  - 0.8526562050429143
+  - 0.8563269490301051
+  - 0.8599884137925267
+  - 0.8636370201943042
+  - 0.867275921264488
+  - 0.8709047804804154
+  - 0.8745220939029676
+  - 0.878126609550657
+  - 0.8817202388175517
+  - 0.885302581901899
+  - 0.8888706911899811
+  - 0.8924263446139472
+  - 0.8959698039352886
+  - 0.8994993888327174
+  - 0.9030141566023632
+  - 0.9065157421013201
+  - 0.9100034288416778
+  - 0.913474229333951
+  - 0.9169307832424165
+  - 0.9203723859304856
+  - 0.9237965732250243
+  - 0.927204737713912
+  - 0.9305968535499101
+  - 0.9339706108452519
+  - 0.9373268103143507
+  - 0.9406658141430055
+  - 0.9439851291004943
+  - 0.9472855507963353
+  - 0.95056751561457
+  - 0.9538282269420815
+  - 0.9570687997672873
+  - 0.9602894733399057
+  - 0.9634872582156122
+  - 0.9666636295888678
+  - 0.9698183491888249
+  - 0.9729487692478682
+  - 0.9760562798713124
+  - 0.9791398366065245
+  - 0.9821984307623055
+  - 0.9852320871534282
+  - 0.9882393636201137
+  - 0.9912209637140501
+  - 0.9941747541253461
+  - 0.9971010010419552
+  - 1.0
+  terminal_input_deg: 69.39891090705098
+  collision_evaluation_poses: 301
+  intended_workspace_mapping: crank_driven_passive_monotone_hand_curl
+  rod_closure_tolerance_mm: 0.1
+  collision_free: true
+  rod_closure_feasible: true
+  hand_motion_feasible: true
+  minimum_clearance_mm: 1.9873116048840203

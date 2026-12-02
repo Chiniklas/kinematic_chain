@@ -1,0 +1,116 @@
+schema_version: 1
+analysis: combined_mechanism_hand_sweep
+motion_mapping: crank_driven_passive_monotone_hand_curl
+closure_tolerance_mm: 0.1
+rod_length_mm: 29.299089447682594
+dorsal_clearance_mm: 2.0
+optimization_constraint_acceptance:
+  candidate_id: candidate_0001
+  target_finger: index
+  optimization_scope: independent_per_finger
+  parent_nominal_design: /home/bobo/kinematic_chain/designs/mechanism_2/nominal/mechanism.yaml
+  optimizer: torch.optim.Adam
+  optimizer_device: cpu
+  geometry_evaluator_device: cpu
+  objective_status: perpendicularity_objective_with_hard_geometry_constraints
+  collision_free: true
+  minimum_signed_clearance_mm: 0.0
+  rod_closure_feasible: true
+  maximum_rod_closure_error_mm: 0.09770547919699624
+  rod_closure_tolerance_mm: 0.1
+  hand_motion_feasible: true
+  intended_workspace_mapping: crank_driven_passive_monotone_hand_curl
+  prescribed_coordinate: mechanism_input_crank_q
+  passive_coordinate: hand_curl_progress_s
+  hand_crank_ratio: null
+  prescribed_input_schedule_deg:
+  - 0.0
+  - 1.593135693938589
+  - 3.186271387877178
+  - 4.7794070818157675
+  - 6.372542775754356
+  - 7.965678469692945
+  - 9.558814163631535
+  - 11.151949857570123
+  - 12.745085551508712
+  - 14.3382212454473
+  - 15.93135693938589
+  - 17.524492633324478
+  - 19.11762832726307
+  - 20.71076402120166
+  - 22.303899715140247
+  - 23.897035409078835
+  - 25.490171103017424
+  - 27.083306796956013
+  - 28.6764424908946
+  - 30.26957818483319
+  - 31.86271387877178
+  - 33.45584957271037
+  - 35.048985266648955
+  - 36.64212096058755
+  - 38.23525665452614
+  - 39.828392348464725
+  - 41.42152804240332
+  - 43.0146637363419
+  - 44.607799430280494
+  - 46.20093512421908
+  - 47.79407081815767
+  passive_hand_progress_schedule:
+  - 0.0
+  - 0.02969659757804032
+  - 0.06030825199136053
+  - 0.09091121569403195
+  - 0.12150838261627395
+  - 0.15206315772897563
+  - 0.18270969098134188
+  - 0.2133340797449786
+  - 0.24403846259930903
+  - 0.27480266310354223
+  - 0.3056185721934442
+  - 0.3365830563358905
+  - 0.3676183511167499
+  - 0.3988270531509467
+  - 0.4301817747566616
+  - 0.46170411407025325
+  - 0.4934765152842597
+  - 0.5254494573576478
+  - 0.5577464715543787
+  - 0.5903446440286096
+  - 0.6233093236689832
+  - 0.6567379990650678
+  - 0.6906211000341964
+  - 0.7251620205876039
+  - 0.7603708311941938
+  - 0.7964311096560073
+  - 0.8335648545545732
+  - 0.8719098909945154
+  - 0.9120743430801838
+  - 0.9544010284576131
+  - 1.0
+  terminal_input_deg: 47.79407081815767
+  collision_evaluation_poses: 31
+  promoted_to_nominal: false
+mechanism_requested_q_range_deg:
+- 0.0
+- 47.79407081815767
+mechanism_solved_q_range_deg:
+- 0.0
+- 47.79407081815767
+mechanism_completed_requested_range: true
+fingers:
+- finger: index
+  contact: fixed_R4_at_upper_distal_midpoint
+  horizontal_error_mm: 0.097705
+  synchronized_curled_error_mm: 0.01051
+  maximum_synchronized_error_mm: 0.097705
+  whole_workspace_rod_closure_feasible: true
+  samples_within_closure_tolerance_fraction: 1.0
+  samples_within_1mm_fraction: 1.0
+  best_static_curled_q_deg: 47.79407081815767
+  best_static_curled_error_mm: 0.01051
+  maximum_perpendicular_deviation_deg: 46.544755
+  hand_motion:
+    progress_bounds_satisfied: true
+    monotonic_non_decreasing: true
+    terminal_progress: 1.0
+    dorsal_flexion_prohibited: true

@@ -1,0 +1,6 @@
+availability: historical_partial
+source:
+  path: designs/mechanism_2/candidates/_archive/thumb_nonreturn_v1/parameters_relayout.json
+  sha256: 82e6aad33c3abc8f178d054ed82189ccc504817ec95e8104481562c196732ab3
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.

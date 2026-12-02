@@ -1,0 +1,101 @@
+availability: context_from_retained_definition
+model:
+  id: ring_finger
+  reference_finger: ring
+  source_objective: /home/jianai/Documents/Codex/2026-11-10/new-chat/work/finger-offset-integration/src/co-optimization/config/objectives/ring.yaml
+  pose: horizontal_extension
+  nominal_flexion_deg:
+    mcp: 0.0
+    pip: 0.0
+    dip: 0.0
+  dimension_units: mm
+  coordinate_system:
+    origin: hand_mcp
+    x_direction: proximal_to_distal
+    y_direction: dorsal
+    joint_polyline_reference: dorsal_upper_surface
+  joints:
+  - id: hand_wrist_dorsal
+    position_mm:
+    - -90.0
+    - 0.0
+    kind: palm_reference
+  - id: hand_mcp
+    node_index: 1
+    position_mm:
+    - 0.0
+    - 0.0
+    kind: anatomical_revolute
+  - id: hand_pip
+    node_index: 2
+    position_mm:
+    - 44.0
+    - 0.0
+    kind: anatomical_revolute
+  - id: hand_dip
+    node_index: 3
+    position_mm:
+    - 70.0
+    - 0.0
+    kind: anatomical_revolute
+  - id: hand_distal_contact
+    attachment_index: 4
+    position_mm:
+    - 83.0
+    - 0.0
+    kind: attachment_revolute
+  - id: hand_tip
+    position_mm:
+    - 96.0
+    - 0.0
+    kind: terminal_reference
+  palm:
+    id: palm
+    joints:
+    - hand_wrist_dorsal
+    - hand_mcp
+    length_mm: 90.0
+    width_mm: 25.0
+    shape: rounded_rectangle
+    orientation: horizontal
+    status: assumed_placeholder
+  phalanges:
+  - id: proximal_phalanx
+    joints:
+    - hand_mcp
+    - hand_pip
+    length_mm: 44.0
+    width_mm: 20.0
+    shape: rounded_rectangle
+  - id: middle_phalanx
+    joints:
+    - hand_pip
+    - hand_dip
+    length_mm: 26.0
+    width_mm: 15.0
+    shape: rounded_rectangle
+  - id: distal_phalanx
+    joints:
+    - hand_dip
+    - hand_tip
+    length_mm: 26.0
+    width_mm: 10.0
+    shape: rounded_rectangle
+finger_targets:
+- objective:
+    id: ring_finger_design
+    finger: ring
+  phalanx_lengths_mm:
+    proximal: 44
+    middle: 26
+    distal: 26
+  joint_flexion_ranges_deg:
+    mcp:
+      min: 0
+      max: 39
+    pip:
+      min: 0
+      max: 52
+    dip:
+      min: 0
+      max: 50

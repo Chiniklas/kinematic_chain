@@ -1,3 +1,5 @@
+> Historical modeling handover. File paths and run layouts below describe earlier revisions; use README.md for the active input/output/analysis contract.
+
 # Mechanism 2 exoskeleton co-optimization handover
 
 ## Product mental model

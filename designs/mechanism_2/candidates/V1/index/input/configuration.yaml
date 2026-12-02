@@ -1,0 +1,6 @@
+availability: historical_partial
+source:
+  path: designs/mechanism_2/candidates/_archive/index_finger_v1/mechanism.yaml
+  sha256: 068de956b2fee3c8e06ceb5e62fdee2c36e9d18c8bb47e3f888ea960a5c5f3de
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.

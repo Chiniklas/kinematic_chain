@@ -355,4 +355,4 @@ analysis:
   plot:
     normal_indicator_length_mm: 12.0
     pose_fraction: 0.0
-  output_directory: nominal
+  output_directory: nominal/analysis

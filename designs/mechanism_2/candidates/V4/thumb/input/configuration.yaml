@@ -1,0 +1,7 @@
+availability: historical_partial
+source:
+  path: designs/mechanism_2/candidates/_archive/thumb_direct/parameters.json
+  sha256: 2fedb4ef788075e14be51f833e25d159a51e6548de48da4a6b38dc8ef1376e55
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.
+available_seed: seed.yaml

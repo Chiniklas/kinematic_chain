@@ -1,0 +1,32 @@
+availability: frozen_input_snapshot
+source:
+  path: designs/mechanism_2/candidates/_archive/ring_little_reoptimization/ring/parameters.json
+  sha256: 22b069ff8232570213ce198011c711f4a319fd63b42d1942870a324e434edcfa
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.
+baseline_values:
+- 19.248
+- 17.285
+- 13.798
+- 34.766
+- 20.574
+- 62.7
+- 74.485
+- 28.045
+- 37.927
+- 68.788
+- 54.368
+- 22.539
+variable_ids:
+- L_ab
+- L_bc
+- L_cd
+- L_ae
+- L_de
+- L_cg
+- L_dg
+- L_ef
+- L_fg
+- L_gh
+- L_fh
+- L_tip_rod

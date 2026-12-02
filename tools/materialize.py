@@ -56,7 +56,7 @@ def main() -> None:
 
     evaluation = module.evaluate(problem, values)
     result = module.OptimizationResult(
-        values, evaluation, evaluation, 0, False, (), "torch.optim.Adam", "cpu")
+        values, evaluation, evaluation, 0, False, (), "saved_design_vector", "cpu")
     out_dir = Path(args.out)
     module.write_outputs(out_dir, problem, result)
 

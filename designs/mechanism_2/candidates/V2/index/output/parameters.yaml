@@ -1,0 +1,40 @@
+units: mm
+link_lengths_mm:
+  L_ab: 19.248320250251613
+  L_bc: 17.2850239595832
+  L_cd: 13.798398980847962
+  L_ad: 21.112
+  L_ae: 34.76613255553678
+  L_de: 20.57433515541153
+  L_cg: 62.69987938246198
+  L_dg: 74.48500868607084
+  L_ef: 28.044709119856137
+  L_fg: 37.92723354344708
+  L_gh: 68.78823439027866
+  L_fh: 54.36826477799949
+  L_tip_rod: 22.538830635822627
+mount:
+  id: dorsal_input_mount
+  mechanism_node: d
+  mechanism_interface: fixed_ground_mount
+  hand_reference: hand_mcp
+  hand_interface: fixed_dorsal_mount
+  location: upper_surface_of_first_joint
+  dorsal_clearance_mm: 7.0
+  clearance_control: upstream_manual_design_parameter
+  optimizable: false
+  alignment_member:
+  - a
+  - d
+  alignment: tilted
+  ad_tilt_deg: 37.054
+  notes:
+  - D is separated dorsally from J1 by the manually defined clearance.
+  - ad_tilt_deg slopes the A-to-D member downward from A to D; 0 is the legacy horizontal mount.
+  - Change dorsal_clearance_mm in the upstream nominal design, not in Adam.
+  - Phalanx widths extend from the shared dorsal surface toward the palmar side.
+  - The mechanism is placed on the dorsal side of the mildly curled finger.
+motor_input_range_deg:
+- 0.0
+- 37.89244366756952
+recorded_motion: ../mechanism.yaml

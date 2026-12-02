@@ -58,10 +58,7 @@ def select_finger(data: dict, requested: str | None) -> str:
 
 
 def default_output(mechanism: Path, finger: str) -> Path:
-    return (
-        mechanism.parent / "artifacts" / "combined" / "fingers" / finger
-        / "design_animation.gif"
-    )
+    return mechanism.parent / "analysis" / "abstraction" / "motion.gif"
 
 
 def frame_indices(sample_count: int, requested_frames: int, ping_pong: bool) -> list[int]:
@@ -230,7 +227,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--finger", choices=("index", "middle", "ring", "little"))
     parser.add_argument(
         "-o", "--output", type=Path,
-        help="default: <design>/artifacts/combined/fingers/<finger>/design_animation.gif",
+        help="default: <design>/analysis/abstraction/motion.gif",
     )
     parser.add_argument("--fps", type=float, default=15.0)
     parser.add_argument("--frames", type=int, default=60, help="maximum forward frames")

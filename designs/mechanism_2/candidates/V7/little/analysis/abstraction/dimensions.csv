@@ -1,0 +1,13 @@
+dimension_id,body_id,node_1,node_2,body_role,value,units,value_source,uncertainty_mm,confidence
+L_ab,input_crank,a,b,actuated crank,35.70436349958487,mm,co_optimization_candidate,,high
+L_bc,loop_1_coupler,b,c,first-stage coupler,51.78586894176582,mm,co_optimization_candidate,,high
+L_cd,central_body,c,d,rigid CDG body,25.166676638174305,mm,co_optimization_candidate,,high
+L_ad,ground,a,d,fixed ADE frame,65.10379983396894,mm,fixed_nominal_design,,high
+L_ae,ground,a,e,fixed ADE frame,81.32773704943075,mm,co_optimization_candidate,,high
+L_de,ground,d,e,fixed ADE frame,16.22908960692072,mm,co_optimization_candidate,,high
+L_cg,central_body,c,g,rigid CDG body,55.391542657384576,mm,co_optimization_candidate,,high
+L_dg,central_body,d,g,rigid CDG body,63.815574281879655,mm,co_optimization_candidate,,high
+L_ef,link_ef,e,f,lower distal coupler,36.19055135480405,mm,co_optimization_candidate,,high
+L_fg,distal_body,f,g,rigid FGH distal output body,26.87760094154056,mm,co_optimization_candidate,,high
+L_gh,distal_body,g,h,rigid FGH distal output body,58.64269270979163,mm,co_optimization_candidate,,high
+L_fh,distal_body,f,h,rigid FGH distal output body,44.35481978272624,mm,co_optimization_candidate,,high

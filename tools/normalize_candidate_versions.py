@@ -1,219 +1,147 @@
 #!/usr/bin/env python3
-"""Build the uniform designs/mechanism_2/candidates/V*/ presentation layer from archived results."""
-
+"""Rebuild retained candidates using the same input/output/analysis contract as runs."""
 from __future__ import annotations
-
+import argparse
+import copy
+import hashlib
 import json
-import shutil
 from pathlib import Path
+import shutil
+import sys
 
+import numpy as np
 import yaml
-from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/analysis'),str(ROOT/'tools')]
+from candidate_io import write_outputs, write_yaml, analysis_status
+from run import run_analysis
+from _common import load_run_adam
+from plot_combined_abstraction import apply_finger_objective
+
+CANDIDATES=ROOT/'designs/mechanism_2/candidates'
+ARCHIVE=CANDIDATES/'_archive'
+VERSIONS=yaml.safe_load((Path(__file__).with_name('candidate_versions.yaml')).read_text())['versions']
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = ROOT / "designs" / "mechanism_2" / "candidates"
-ARCHIVE = CANDIDATES / "_archive"
+def read_record(path):
+    return json.loads(path.read_text()) if path.suffix=='.json' else yaml.safe_load(path.read_text())
 
 
-VERSIONS = [
-    {
-        "version": "V1",
-        "date": "2026-08-25",
-        "title": "Initial index-finger candidate",
-        "status": "historical",
-        "fingers": {
-            "index": ("index_finger_v1/mechanism.yaml", "yaml"),
-        },
-        "preview": "index_finger_v1/abstraction.png",
-        "motion": "index_finger_v1/design_animation.gif",
-    },
-    {
-        "version": "V2",
-        "date": "2026-09-06",
-        "title": "Tilted-mount index-finger candidate",
-        "status": "historical",
-        "fingers": {
-            "index": ("index_finger_tilted_v2/mechanism.yaml", "yaml"),
-        },
-        "preview_from_motion": "index_finger_tilted_v2/design_animation.gif",
-        "motion": "index_finger_tilted_v2/design_animation.gif",
-    },
-    {
-        "version": "V3",
-        "date": "2026-09-08",
-        "title": "Extended-mount middle-finger candidate",
-        "status": "historical",
-        "fingers": {
-            "middle": ("middle_finger_long_ad/mechanism.yaml", "yaml"),
-        },
-        "preview_from_motion": "middle_finger_long_ad/design_animation.gif",
-        "motion": "middle_finger_long_ad/design_animation.gif",
-    },
-    {
-        "version": "V4",
-        "date": "2026-11-09",
-        "title": "Direct-drive thumb candidate",
-        "status": "historical",
-        "fingers": {
-            "thumb": ("thumb_direct/parameters.json", "json"),
-        },
-        "preview": "thumb_direct/preview_straight.png",
-        "motion": "thumb_direct/thumb_direct.gif",
-    },
-    {
-        "version": "V5",
-        "date": "2026-11-16",
-        "title": "Ring- and little-finger reoptimization",
-        "status": "historical",
-        "fingers": {
-            "ring": ("ring_little_reoptimization/ring/parameters.json", "json"),
-            "little": ("ring_little_reoptimization/little/parameters.json", "json"),
-        },
-        "preview": "ring_little_reoptimization/optimized_motion.png",
-        "motion_from_preview": "ring_little_reoptimization/optimized_motion.png",
-        "motion_kind": "single-frame GIF because the archived result has no animation",
-    },
-    {
-        "version": "V6",
-        "date": "2026-11-16",
-        "title": "Non-returning straight-output thumb candidate",
-        "status": "historical",
-        "fingers": {
-            "thumb": ("thumb_nonreturn_v1/parameters_relayout.json", "json"),
-        },
-        "preview": "thumb_nonreturn_v1/end.png",
-        "motion": "thumb_nonreturn_v1/relayout.gif",
-    },
-    {
-        "version": "V7",
-        "date": "2026-11-17",
-        "title": "Four-finger independent X-offset optimization",
-        "status": "current",
-        "fingers": {
-            finger: (f"four_finger_offsets_2026_11_17/{finger}/mechanism.yaml", "yaml")
-            for finger in ("index", "middle", "ring", "little")
-        },
-        "preview": "four_finger_offsets_2026_11_17/comparison.png",
-        "motion": "four_finger_offsets_2026_11_17/motion.gif",
-    },
-
-]
+def recorded_result(source):
+    for name in ['candidate.yaml','result.json']:
+        path=source.parent/name
+        if path.is_file() and path!=source:return read_record(path)
+    record = read_record(source)
+    return {'status': record.get('status', record.get('mechanism', {}).get('status', 'historical_record')),
+            'recorded_constraint_results': record.get('optimization_provenance', {}),
+            'optimizer_record_available':False}
 
 
-class NoAliasDumper(yaml.SafeDumper):
-    def ignore_aliases(self, data):
-        return True
+def v5_mechanism(finger,parameters,result):
+    """Materialize saved V5 lengths and phase, preserving its recorded motion."""
+    data=read_record(ARCHIVE/f'ring_little_reoptimization/input_snapshot/{finger}/mechanism.yaml')
+    lengths=parameters['lengths_mm'];phase=parameters['phase_deg'];tilt=parameters['mount_tilt_deg']
+    module=load_run_adam()
+    poses=module._phase_workspace_poses(lengths,np.array([0.]),tilt,phase)
+    if len(poses)!=1:raise ValueError(f'Cannot reconstruct {finger} V5 starting pose')
+    angle=np.radians(tilt);rotation=np.array([[np.cos(angle),-np.sin(angle)],[np.sin(angle),np.cos(angle)]])
+    for node in data['nodes']:
+        point=rotation@np.array(poses[0][1][node['id']]);node['initial_position_mm']=point.tolist();node['layout']=(point/14).tolist()
+    for dimension in data['dimensions']:dimension['value']=lengths[dimension['id']]
+    for attachment in data['exoskeleton_attachments']:
+        if attachment['id']=='distal_output_rod':attachment['assumed_length_mm']=lengths['L_tip_rod']
+        if attachment['id']=='dorsal_input_mount':attachment['input_phase_deg']=phase
+    selected=result['selected']['evaluation'];key=next(iter(selected['input_schedules_deg']))
+    data['mechanism']['id']=f'mechanism_2_{finger}_V5'
+    target = next(row for row in data['finger_analysis_targets'] if row['objective']['finger']==finger)
+    target['phalanx_lengths_mm'] = parameters['phalanx_lengths_mm']
+    target['joint_flexion_ranges_deg'] = parameters['joint_flexion_ranges_deg']
+    data = apply_finger_objective(data, target)
+    data['finger_analysis_targets']=[target]
+    data['optimization_provenance']={
+        'prescribed_input_schedule_deg':selected['input_schedules_deg'][key],
+        'passive_hand_progress_schedule':selected['hand_progress_schedules'][key],
+        'terminal_input_deg':selected['input_schedules_deg'][key][-1],
+        'collision_evaluation_poses':len(selected['input_schedules_deg'][key]),
+        'intended_workspace_mapping':'crank_driven_passive_monotone_hand_curl',
+        'rod_closure_tolerance_mm':.1,
+        **{k:selected[k] for k in ['collision_free','rod_closure_feasible','hand_motion_feasible','minimum_clearance_mm']}}
+    return data
 
 
-def read_source(relative_path: str, source_format: str, finger: str):
-    path = ARCHIVE / relative_path
-    if source_format == "json":
-        return json.loads(path.read_text(encoding="utf-8"))
-    document = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if source_format == "current":
-        return {
-            "units": document["units"],
-            "status": document["status"],
-            "criteria": document["criteria"],
-            "note": document["note"],
-            "dimensions": document["fingers"][finger],
-        }
-    return document
-
-
-def write_yaml(path: Path, document) -> None:
-    path.write_text(
-        yaml.dump(
-            document,
-            Dumper=NoAliasDumper,
-            allow_unicode=True,
-            sort_keys=False,
-            width=100,
-        ),
-        encoding="utf-8",
-    )
-
-
-def first_frame(source: Path, destination: Path) -> None:
-    with Image.open(source) as image:
-        image.seek(0)
-        image.convert("RGBA").save(destination)
-
-
-def static_gif(source: Path, destination: Path) -> None:
-    with Image.open(source) as image:
-        image.convert("P", palette=Image.ADAPTIVE).save(destination, format="GIF")
-
-
-def build_version(spec) -> None:
-    destination = CANDIDATES / spec["version"]
-    if destination.exists():
-        shutil.rmtree(destination)
-    destination.mkdir()
-
-    sources = {}
-    for finger, (relative_path, source_format) in spec["fingers"].items():
-        source = ARCHIVE / relative_path
-        sources[finger] = str(source.relative_to(ROOT))
-        write_yaml(
-            destination / f"{finger}.yaml",
-            {
-                "schema_version": 1,
-                "version": spec["version"],
-                "finger": finger,
-                "source": {
-                    "path": str(source.relative_to(ROOT)),
-                    "format": source_format,
-                },
-                "candidate": read_source(relative_path, source_format, finger),
-            },
-        )
-
-    if "preview" in spec:
-        shutil.copy2(ARCHIVE / spec["preview"], destination / "preview.png")
-        preview_source = str((ARCHIVE / spec["preview"]).relative_to(ROOT))
+def native_analysis(folder,source,record,spec):
+    root=folder/'analysis'
+    preview=ARCHIVE/spec.get('preview',spec.get('preview_from_motion',''))
+    if preview.is_file() and preview.suffix.lower() in ['.png','.jpg']:
+        (root/'abstraction').mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(preview,root/'abstraction/preview.png')
+    motion=ARCHIVE/spec['motion'] if 'motion' in spec else None
+    if motion and motion.is_file():shutil.copyfile(motion,root/'abstraction/motion.gif')
+    analysis_status(root,'abstraction','archived_preview','Native thumb geometry; archived preview retained, not relabeled as a newly evaluated planar abstraction.')
+    if 'validation' in record:
+        write_yaml(root/'workspace/summary.yaml',record['validation'])
     else:
-        preview_source_path = ARCHIVE / spec["preview_from_motion"]
-        first_frame(preview_source_path, destination / "preview.png")
-        preview_source = str(preview_source_path.relative_to(ROOT)) + " (first frame)"
-
-    if "motion" in spec:
-        shutil.copy2(ARCHIVE / spec["motion"], destination / "motion.gif")
-        motion_source = str((ARCHIVE / spec["motion"]).relative_to(ROOT))
-    else:
-        motion_source_path = ARCHIVE / spec["motion_from_preview"]
-        static_gif(motion_source_path, destination / "motion.gif")
-        motion_source = str(motion_source_path.relative_to(ROOT)) + " (single frame)"
-
-    manifest = {
-        "schema_version": 1,
-        "version": spec["version"],
-        "date": spec["date"],
-        "title": spec["title"],
-        "status": spec["status"],
-        "fingers": list(spec["fingers"]),
-        "standard_files": {
-            "finger_candidates": [f"{finger}.yaml" for finger in spec["fingers"]],
-            "preview": "preview.png",
-            "motion": "motion.gif",
-        },
-        "sources": {
-            "finger_candidates": sources,
-            "preview": preview_source,
-            "motion": motion_source,
-        },
-    }
-    if "motion_kind" in spec:
-        manifest["notes"] = [spec["motion_kind"]]
-    write_yaml(destination / "manifest.yaml", manifest)
+        for name in ['kinematic_validation.json','motion.csv']:
+            path=source.parent/name
+            if path.exists():
+                (root/'workspace').mkdir(parents=True,exist_ok=True)
+                if path.suffix=='.json':write_yaml(root/'workspace/summary.yaml',read_record(path))
+                else:(root/'workspace/samples.csv').write_text(path.read_text())
+    analysis_status(root,'workspace','archived_validation','Historical specialized thumb evaluator; preserved recorded results, not rerun by the planar finger solver.')
+    analysis_status(root,'torque','not_evaluated','No validated mass/load model or torque result is available for this thumb candidate.')
 
 
-def main() -> None:
+def build_version(spec):
+    destination=CANDIDATES/spec['version']
+    # Only generated version bundles are replaced; never alter archival sources.
+    if destination.exists():shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+    entries={}
+    for finger,(relative,format_) in spec['fingers'].items():
+        source=ARCHIVE/relative;record=read_record(source);result=recorded_result(source)
+        if format_=='yaml':mechanism=copy.deepcopy(record)
+        elif spec['version']=='V5':mechanism=v5_mechanism(finger,record,result)
+        else:
+            mechanism={'schema_version':1,'definition_format':'archived_native_parameters',
+                       'mechanism':{'id':f'mechanism_2_{finger}_{spec["version"]}','name':spec['title']},
+                       'parameters':record}
+            result={'status':record.get('status','historical_record'),'validation':record.get('validation',{}),
+                    'optimizer_record_available':False}
+        inputs={'availability':'historical_partial',
+                'source':{'path':str(source.relative_to(ROOT)),'sha256':hashlib.sha256(source.read_bytes()).hexdigest()},
+                'note':'Original optimization inputs are recorded only where present; missing inputs are not inferred from the final geometry.'}
+        for key in ['initialization','initial_candidate_variables','input','bounds','objectives','baseline_values','variable_ids']:
+            if key in result:inputs[key]=result[key]
+        folder=destination/finger
+        snapshot=ARCHIVE/'ring_little_reoptimization/input_snapshot'/finger if spec['version']=='V5' else None
+        initial=read_record(snapshot/'mechanism.yaml') if snapshot else None
+        write_outputs(folder,mechanism,result,inputs,initial)
+        seed = source.parent/'seed_parameters.json'
+        if seed.is_file():
+            write_yaml(folder/'input/seed.yaml', read_record(seed))
+            inputs['available_seed']='seed.yaml'
+            write_yaml(folder/'input/configuration.yaml', inputs)
+        if snapshot:
+            for name in ['objectives.yaml','optimizable_variables.yaml',finger+'.yaml']:
+                if (snapshot/name).is_file():(folder/'input'/name).write_text((snapshot/name).read_text())
+            inputs['availability']='frozen_input_snapshot';write_yaml(folder/'input/configuration.yaml',inputs)
+        if mechanism.get('definition_format')=='archived_native_parameters':native_analysis(folder,source,record,spec)
+        else:
+            run_analysis(folder/'mechanism.yaml',folder/'analysis',(finger,))
+            if len(spec['fingers'])==1 and 'motion' in spec:
+                shutil.copyfile(ARCHIVE/spec['motion'],folder/'analysis/abstraction/motion.gif')
+        entries[finger]={'definition':f'{finger}/mechanism.yaml','input':f'{finger}/input',
+                        'output':f'{finger}/output','analysis':f'{finger}/analysis'}
+    write_yaml(destination/'manifest.yaml',{k:spec[k] for k in ['version','date','title','status']}|{'candidates':entries})
+    print(f'Built {spec["version"]}: {", ".join(entries)}',flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--version',action='append')
+    args=parser.parse_args();selected=set(args.version or [s['version'] for s in VERSIONS])
+    if selected-{s['version'] for s in VERSIONS}:parser.error('unknown version')
     for spec in VERSIONS:
-        build_version(spec)
-    print(f"Built {len(VERSIONS)} standardized candidate versions in {CANDIDATES}")
+        if spec['version'] in selected:build_version(spec)
 
 
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':main()

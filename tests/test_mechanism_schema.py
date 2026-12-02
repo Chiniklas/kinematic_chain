@@ -32,7 +32,7 @@ from workspace_sweep import sweep_workspace  # noqa: E402
 
 NOMINAL_SOURCE = ROOT / "designs" / "mechanism_2" / "nominal"
 ABSTRACTION = NOMINAL_SOURCE / "mechanism.yaml"
-DIMENSION_CSV = NOMINAL_SOURCE / "artifacts" / "mechanism" / "link_lengths.csv"
+DIMENSION_CSV = NOMINAL_SOURCE / "analysis" / "abstraction" / "dimensions.csv"
 OBJECTIVES_DIR = ROOT / "src" / "co-optimization" / "config" / "objectives"
 
 
@@ -50,33 +50,20 @@ class MechanismSchemaTests(unittest.TestCase):
             {path.name for path in NOMINAL_SOURCE.iterdir() if path.is_file()},
             {"README.md", "mechanism.yaml"},
         )
-        expected_artifacts = {
-            "mechanism/abstraction.png",
-            "mechanism/link_lengths.csv",
-            "mechanism/mechanism_tables.md",
-            "mechanism/workspace/workspace_report.png",
-            "mechanism/workspace/workspace_samples.csv",
-            "mechanism/torque/torque_report.png",
-            "mechanism/torque/torque_samples.csv",
-            "combined/combined_abstraction.png",
-            "combined/combined_workspace_report.png",
-            "combined/combined_workspace_samples.csv",
-            "combined/combined_workspace_summary.yaml",
+        expected_reports = {
+            "abstraction/mechanism.png", "abstraction/combined.png", "abstraction/tables.md", "abstraction/dimensions.csv",
+            "workspace/mechanism.png", "workspace/mechanism_samples.csv",
+            "workspace/combined.png", "workspace/combined_samples.csv", "workspace/summary.yaml",
+            "torque/report.png", "torque/samples.csv", "torque/summary.yaml",
+            *{f"workspace/{finger}.png" for finger in ("index", "middle", "ring", "little")},
         }
-        for finger in ("index", "middle", "ring", "little"):
-            expected_artifacts.update({
-                f"combined/fingers/{finger}/combined_abstraction.png",
-                f"combined/fingers/{finger}/combined_workspace_report.png",
-                f"combined/fingers/{finger}/combined_workspace_samples.csv",
-                f"combined/fingers/{finger}/combined_workspace_summary.yaml",
-            })
-        artifacts = NOMINAL_SOURCE / "artifacts"
-        actual_artifacts = {
-            path.relative_to(artifacts).as_posix()
-            for path in artifacts.rglob("*") if path.is_file()
+        analysis = NOMINAL_SOURCE / "analysis"
+        actual_reports = {
+            path.relative_to(analysis).as_posix()
+            for path in analysis.rglob("*") if path.is_file()
             and path.name != "design_animation.gif"
         }
-        self.assertEqual(actual_artifacts, expected_artifacts)
+        self.assertEqual(actual_reports, expected_reports)
 
     def test_tip_is_a_reference_on_distal_body(self) -> None:
         nodes = {node["id"]: node for node in self.data["nodes"]}

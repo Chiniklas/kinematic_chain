@@ -5,6 +5,8 @@
 - Whenever a change modifies a 2–5 finger long/short AD assignment or motor-mount offset, update the AD offset column and recompute `X total = finger-root X offset + AD mount offset` in `FINGER_DIMENSIONS.txt`.
 - Keep unknown assembly-derived Y coordinates marked as pending; do not infer them as zero.
 - Do not confuse anatomical phalanx lengths with exoskeleton linkage lengths such as AB, BC, CD, or GH.
-- Keep the supported candidate presentation under `designs/mechanism_2/candidates/V*/` in the format documented by `designs/mechanism_2/candidates/README.md`.
+- Keep the supported candidate records under `designs/mechanism_2/candidates/V*/` in the format documented by `designs/mechanism_2/candidates/README.md`.
 - Treat `designs/mechanism_2/candidates/_archive/` as provenance and reproduction material. Do not delete archived JSON, logs, CAD, or scripts when updating the standardized versions.
 - After changing an archived candidate used by a version, run `python3 tools/normalize_candidate_versions.py` and commit the regenerated YAML/PNG/GIF files in the same change.
+
+- Candidate records separate `input/`, `mechanism.yaml`, `output/`, and `analysis/{abstraction,workspace,torque}/`. Use the shared writer and analysis CLI; do not reintroduce preview-only wrappers or `artifacts/`.

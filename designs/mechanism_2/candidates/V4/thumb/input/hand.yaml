@@ -1,0 +1,10 @@
+availability: context_from_retained_definition
+model:
+  proximal_length: 30
+  distal_length: 40
+  mcp_max_deg: 45
+  ip_max_deg: 60
+  proximal_depth_in_motion_plane: 20
+  distal_depth_in_motion_plane: 10
+  context_width: 20
+finger_targets: []

@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,8 +11,7 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 
-from mechanism_schema import DEFAULT_ABSTRACTION, load_abstraction
-from workspace_sweep import Pose, SweepResult, sweep_workspace
+from workspace_sweep import Pose, SweepResult
 
 
 @dataclass(frozen=True)
@@ -166,7 +164,7 @@ def write_torque_csv(path: Path, result: TorqueResult) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     names = list(result.components_nm)
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["q_deg", "input_torque_Nm", "input_torque_mNm",
                          *[f"{name}_Nm" for name in names]])
         for index, q_deg in enumerate(result.q_deg):
@@ -175,40 +173,3 @@ def write_torque_csv(path: Path, result: TorqueResult) -> None:
                 f"{1000.0 * result.total_nm[index]:.12g}",
                 *[f"{result.components_nm[name][index]:.12g}" for name in names],
             ])
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION)
-    parser.add_argument("--q-min", type=float, default=None)
-    parser.add_argument("--q-max", type=float, default=None)
-    parser.add_argument("--steps", type=int, default=None)
-    parser.add_argument("-o", "--output", type=Path, default=None)
-    parser.add_argument("--csv", type=Path, default=None)
-    parser.add_argument("--show", action="store_true")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    sweep = sweep_workspace(data, args.q_min, args.q_max, args.steps)
-    result = analyze_torque(data, sweep)
-    mechanism_id = data["mechanism"]["id"]
-    output = args.output or Path("runs") / mechanism_id / "torque_report.png"
-    csv_path = args.csv or output.with_name("torque_samples.csv")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    figure = draw_torque_report(data, result)
-    figure.savefig(output, dpi=180, bbox_inches="tight", facecolor="white")
-    write_torque_csv(csv_path, result)
-    print(f"Wrote {output}")
-    print(f"Wrote {csv_path}")
-    print(f"Peak nominal |input torque|: {1000.0 * np.max(np.abs(result.total_nm)):.6g} mN·m")
-    if args.show:
-        plt.show()
-    else:
-        plt.close(figure)
-
-
-if __name__ == "__main__":
-    main()

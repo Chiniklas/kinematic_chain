@@ -85,7 +85,7 @@ done
 analysis_failures=0
 for candidate_dir in "${candidate_dirs[@]}"; do
   finger="$(basename -- "$(dirname -- "${candidate_dir}")")"
-  analysis_dir="${candidate_dir}/artifacts"
+  analysis_dir="${candidate_dir}/analysis"
   printf 'Analyzing materialized %s design: %s\n' \
     "${finger}" "${candidate_dir}/mechanism.yaml"
   if ! "${project_dir}/run_analysis.sh" \

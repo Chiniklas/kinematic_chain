@@ -1,0 +1,47 @@
+availability: historical_partial
+source:
+  path: designs/mechanism_2/candidates/_archive/middle_finger_long_ad/mechanism.yaml
+  sha256: e2fef6fa2965ac721a2ecc49b9dd6074f30d4f91ea3cea7b58e32892b684bb0f
+note: Original optimization inputs are recorded only where present; missing inputs are not inferred from
+  the final geometry.
+initialization:
+  source: /home/bobo/kinematic_chain/designs/mechanism_2/nominal/mechanism.yaml
+  shared_nominal_initial_vector: true
+  design_variables_shared_with_other_fingers: false
+initial_candidate_variables:
+  L_ab:
+    value: 34.530622170922875
+    units: mm
+  L_bc:
+    value: 54.19328880084561
+    units: mm
+  L_cd:
+    value: 26.287337027841403
+    units: mm
+  L_ae:
+    value: 84.14795864736591
+    units: mm
+  L_de:
+    value: 16.82145594829494
+    units: mm
+  L_cg:
+    value: 55.41450837255654
+    units: mm
+  L_dg:
+    value: 65.5324828979752
+    units: mm
+  L_ef:
+    value: 36.549110534497245
+    units: mm
+  L_fg:
+    value: 26.983190232676872
+    units: mm
+  L_gh:
+    value: 58.49293663261707
+    units: mm
+  L_fh:
+    value: 44.5232662856443
+    units: mm
+  L_tip_rod:
+    value: 35.494330795138424
+    units: mm

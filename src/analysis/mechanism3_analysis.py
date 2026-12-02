@@ -6,8 +6,6 @@ not relocate H, prescribe a joint at H, or solve force equilibrium.
 """
 from __future__ import annotations
 
-import argparse
-import csv
 import copy
 import math
 from pathlib import Path
@@ -19,7 +17,7 @@ import yaml
 
 from mechanism_schema import AbstractionError, load_abstraction, validate_abstraction
 from workspace_sweep import sweep_workspace
-from plot_combined_abstraction import draw_combined_abstraction
+from plot_combined_abstraction import draw_combined_abstraction, compose_overview
 
 SEGMENTS = ('proximal', 'middle', 'distal')
 JOINTS = ('mcp', 'pip', 'dip')
@@ -258,15 +256,7 @@ def draw_definition(data: dict[str, Any], samples: dict[str, list]):
         figure.canvas.draw()
         rendered.append((finger, np.asarray(figure.canvas.buffer_rgba()).copy()))
         plt.close(figure)
-    count = len(rendered); columns = min(2, count); row_count = math.ceil(count / columns)
-    figure, axes = plt.subplots(row_count, columns, figsize=(11*columns, 6*row_count),
-                                squeeze=False, layout='constrained')
-    figure.patch.set_facecolor('white')
-    for ax, (_, image) in zip(axes.flat, rendered):
-        ax.imshow(image); ax.axis('off')
-    for ax in list(axes.flat)[count:]:ax.set_visible(False)
-    figure.suptitle('Mechanism 3', fontsize=20, fontweight='bold')
-    return figure
+    return compose_overview([image for _, image in rendered], 'Mechanism 3')
 
 
 def draw_checks(data: dict[str, Any], rows: list[dict]):
@@ -284,25 +274,3 @@ def draw_checks(data: dict[str, Any], rows: list[dict]):
         ax.set_xlabel('Motor input q [deg]'); ax.grid(alpha=.15); ax.legend()
     figure.suptitle('Mechanism 3 · inherited geometry vs required interface\nPrescribed reference curl; no passive-hand or force solution')
     return figure
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('definition', type=Path)
-    parser.add_argument('--output-dir', type=Path)
-    parser.add_argument('--finger', action='append')
-    args = parser.parse_args()
-    path = args.definition.resolve(); data = load_definition(path)
-    summary, rows, samples = analyze(data, tuple(args.finger) if args.finger else None)
-    out = args.output_dir.resolve() if args.output_dir else path.parent/data['analysis']['output_directory']
-    out.mkdir(parents=True, exist_ok=True)
-    with (out/'samples.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
-    (out/'summary.yaml').write_text(yaml.safe_dump(summary, sort_keys=False))
-    for name, figure in [('abstraction.png', draw_definition(data, samples)), ('constraint_report.png', draw_checks(data, rows))]:
-        figure.savefig(out/name, dpi=160); plt.close(figure)
-    print(yaml.safe_dump(summary, sort_keys=False))
-    print(f'Analysis written to {out}')
-
-
-if __name__ == '__main__':main()

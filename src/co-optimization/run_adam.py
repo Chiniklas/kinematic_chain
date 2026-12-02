@@ -8,12 +8,15 @@ import copy
 import csv
 import math
 import time
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import yaml
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from candidate_io import write_outputs as export_candidate, file_record
 
 from tensorboard_logger import TensorBoardLogger
 
@@ -2123,25 +2126,29 @@ def _candidate_mechanism_document(
     return document
 
 
-def write_outputs(output_dir: Path, problem: Problem, result: OptimizationResult) -> None:
+def write_outputs(output_dir: Path, problem: Problem, result: OptimizationResult, requested_settings: dict | None = None) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     candidate_id = "candidate_0001"
     candidate_dir = output_dir / candidate_id
     candidate_dir.mkdir(parents=True, exist_ok=True)
-    result_path = candidate_dir / "candidate.yaml"
-    mechanism_path = candidate_dir / "mechanism.yaml"
-    history_path = output_dir / "history.csv"
-    result_path.write_text(
-        yaml.safe_dump(_result_document(problem, result), sort_keys=False),
-        encoding="utf-8",
-    )
-    mechanism_path.write_text(
-        yaml.safe_dump(
-            _candidate_mechanism_document(problem, result, candidate_id),
-            sort_keys=False,
-        ),
-        encoding="utf-8",
-    )
+    initial_values = np.asarray([variable.initial for variable in problem.variables], dtype=float)
+    initial_result = replace(result, values=initial_values, evaluation=result.initial_evaluation,
+                             iterations_completed=0, history=())
+    inputs = {
+        "availability": "frozen_input_snapshot",
+        "source": file_record(problem.nominal_design_path),
+        "variables": [asdict(variable) for variable in problem.variables],
+        "finger_targets": [objective.data for objective in problem.objectives],
+        "loss_components": problem.component_config,
+        "constraints": problem.constraint_config,
+        "optimizer": {**problem.adam_config, **(requested_settings or {})},
+        "actual_optimizer_device": result.optimizer_device,
+    }
+    export_candidate(candidate_dir,
+        _candidate_mechanism_document(problem, result, candidate_id),
+        _result_document(problem, result), inputs,
+        _candidate_mechanism_document(problem, initial_result, "initial"))
+    history_path = candidate_dir / "output" / "history.csv"
     objective_ids = [objective.id for objective in problem.objectives]
     with history_path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(
@@ -2238,7 +2245,11 @@ def main() -> None:
                 args.progress_every,
                 args.device,
             )
-        write_outputs(finger_dir, problem, result)
+        write_outputs(finger_dir, problem, result, {
+            "iterations": args.iterations if args.iterations is not None else problem.adam_config["iterations"],
+            "learning_rate": args.learning_rate if args.learning_rate is not None else problem.adam_config["learning_rate"],
+            "requested_device": args.device,
+        })
         print(
             f"{finger}: independent Adam problem, "
             f"{len(problem.variables)} variables initialized from "
@@ -2265,9 +2276,9 @@ def main() -> None:
             f"{finger} downward-curl constraint: "
             f"{'PASS' if result.evaluation.hand_motion_feasible else 'REJECTED'}"
         )
-        print(f"Wrote {finger_dir / 'candidate_0001' / 'candidate.yaml'}")
+        print(f"Wrote {finger_dir / 'candidate_0001' / 'output' / 'result.yaml'}")
         print(f"Wrote {finger_dir / 'candidate_0001' / 'mechanism.yaml'}")
-        print(f"Wrote {finger_dir / 'history.csv'}")
+        print(f"Wrote {finger_dir / 'candidate_0001' / 'output' / 'history.csv'}")
         print(f"Wrote TensorBoard events to {tensorboard_dir}")
 
 

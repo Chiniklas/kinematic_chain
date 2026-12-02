@@ -1,23 +1,15 @@
-schema_version: 1
 version: V5
 date: '2026-11-16'
 title: Ring- and little-finger reoptimization
 status: historical
-fingers:
-- ring
-- little
-standard_files:
-  finger_candidates:
-  - ring.yaml
-  - little.yaml
-  preview: preview.png
-  motion: motion.gif
-sources:
-  finger_candidates:
-    ring: designs/mechanism_2/candidates/_archive/ring_little_reoptimization/ring/parameters.json
-    little: designs/mechanism_2/candidates/_archive/ring_little_reoptimization/little/parameters.json
-  preview: designs/mechanism_2/candidates/_archive/ring_little_reoptimization/optimized_motion.png
-  motion: designs/mechanism_2/candidates/_archive/ring_little_reoptimization/optimized_motion.png (single
-    frame)
-notes:
-- single-frame GIF because the archived result has no animation
+candidates:
+  ring:
+    definition: ring/mechanism.yaml
+    input: ring/input
+    output: ring/output
+    analysis: ring/analysis
+  little:
+    definition: little/mechanism.yaml
+    input: little/input
+    output: little/output
+    analysis: little/analysis

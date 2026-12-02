@@ -3,9 +3,7 @@
 
 from __future__ import annotations
 
-import argparse
 import math
-from pathlib import Path
 from typing import Any
 
 import matplotlib.pyplot as plt
@@ -13,11 +11,8 @@ from matplotlib.colors import to_rgba
 from matplotlib.patches import Arc, Circle, Polygon
 
 from mechanism_schema import (
-    DEFAULT_ABSTRACTION,
-    load_abstraction,
     l_bracket_segments,
     node_layout,
-    summary_lines,
     validate_abstraction,
 )
 from plot_primitives import draw_l_bracket
@@ -220,34 +215,3 @@ def draw_abstraction(data: dict[str, Any]):
         ha="center", fontsize=10, color="#475569",
     )
     return figure, axes
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION,
-                        help="mechanism abstraction YAML")
-    parser.add_argument("-o", "--output", type=Path, default=None,
-                        help="output image (default: runs/<mechanism-id>/abstraction.png)")
-    parser.add_argument("--show", action="store_true", help="open the interactive window")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    summary = validate_abstraction(data)
-    for line in summary_lines(summary):
-        print(line)
-    output = args.output or Path("runs") / summary.mechanism_id / "abstraction.png"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    figure, _ = draw_abstraction(data)
-    figure.savefig(output, dpi=220, bbox_inches="tight", facecolor="white")
-    print(f"Wrote {output}")
-    if args.show:
-        plt.show()
-    else:
-        plt.close(figure)
-
-
-if __name__ == "__main__":
-    main()

@@ -3,12 +3,11 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 from pathlib import Path
 from typing import Any
 
-from mechanism_schema import DEFAULT_ABSTRACTION, load_abstraction, summary_lines, validate_abstraction
+from mechanism_schema import summary_lines, validate_abstraction
 
 
 def _cell(value: Any) -> str:
@@ -172,7 +171,7 @@ def write_dimension_csv(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     bodies = {body["id"]: body for body in data["bodies"]}
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow([
             "dimension_id", "body_id", "node_1", "node_2", "body_role",
             "value", "units", "value_source", "uncertainty_mm", "confidence",
@@ -186,32 +185,3 @@ def write_dimension_csv(path: Path, data: dict[str, Any]) -> None:
                 dimension.get("value_source", ""), dimension.get("uncertainty_mm", ""),
                 body.get("confidence", ""),
             ])
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION)
-    parser.add_argument("--markdown", type=Path, default=None,
-                        help="write a Markdown report")
-    parser.add_argument("--csv", type=Path, default=None,
-                        help="write the dimension table as CSV")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    summary = validate_abstraction(data)
-    for line in summary_lines(summary):
-        print(line)
-    if args.markdown is not None:
-        args.markdown.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown.write_text(render_markdown(data, args.abstraction), encoding="utf-8")
-        print(f"Wrote {args.markdown}")
-    if args.csv is not None:
-        write_dimension_csv(args.csv, data)
-        print(f"Wrote {args.csv}")
-
-
-if __name__ == "__main__":
-    main()

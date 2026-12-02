@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import copy
 import math
 from pathlib import Path
@@ -16,7 +15,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Polygon
 from matplotlib.transforms import Affine2D
 
 from mechanism_schema import (
-    DEFAULT_ABSTRACTION, l_bracket_segments, load_abstraction, node_layout,
+    l_bracket_segments, node_layout,
 )
 from plot_primitives import draw_l_bracket
 
@@ -525,33 +524,10 @@ def draw_combined_abstraction(
     return figure, axes
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION)
-    parser.add_argument("--finger-objective", type=Path, default=None)
-    parser.add_argument("-o", "--output", type=Path, default=None)
-    parser.add_argument("--show", action="store_true")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    if args.finger_objective is not None:
-        objective_path = args.finger_objective.resolve()
-        data = apply_finger_objective(
-            data, load_finger_objective(objective_path), objective_path,
-        )
-    output = args.output or Path("runs") / data["mechanism"]["id"] / "combined_abstraction.png"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    figure, _ = draw_combined_abstraction(data)
-    figure.savefig(output, dpi=220, bbox_inches="tight", facecolor="white")
-    print(f"Wrote {output}")
-    if args.show:
-        plt.show()
-    else:
-        plt.close(figure)
-
-
-if __name__ == "__main__":
-    main()
+def compose_overview(images, title):
+    columns=min(2,len(images));rows=(len(images)+columns-1)//columns
+    figure,axes=plt.subplots(rows,columns,figsize=(11*columns,6*rows),squeeze=False,layout='constrained')
+    for ax,image in zip(axes.flat,images):ax.imshow(image);ax.axis('off')
+    for ax in list(axes.flat)[len(images):]:ax.axis('off')
+    figure.suptitle(title,fontsize=20,fontweight='bold')
+    return figure

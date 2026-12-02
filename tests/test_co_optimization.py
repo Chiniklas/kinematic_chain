@@ -189,7 +189,7 @@ class CoOptimizationSkeletonTests(unittest.TestCase):
                 finger_dir = output_dir / "fingers" / finger
                 candidate_dir = finger_dir / "candidate_0001"
                 candidate = yaml.safe_load(
-                    (candidate_dir / "candidate.yaml").read_text(encoding="utf-8")
+                    (candidate_dir / "output" / "result.yaml").read_text(encoding="utf-8")
                 )
                 self.assertEqual(candidate["target_finger"], finger)
                 self.assertEqual(candidate["optimization_scope"], "independent_per_finger")
@@ -323,9 +323,9 @@ class CoOptimizationSkeletonTests(unittest.TestCase):
                     for left, right in zip(hand_schedule, hand_schedule[1:])
                 ))
                 self.assertTrue(all(0.0 <= value <= 1.0 for value in hand_schedule))
-                self.assertTrue((finger_dir / "history.csv").is_file())
+                self.assertTrue((candidate_dir / "output" / "history.csv").is_file())
                 history_header = (
-                    (finger_dir / "history.csv").read_text(encoding="utf-8")
+                    (candidate_dir / "output" / "history.csv").read_text(encoding="utf-8")
                     .splitlines()[0].split(",")
                 )
                 for name in (
@@ -381,19 +381,16 @@ class CoOptimizationSkeletonTests(unittest.TestCase):
                 self.assertIsNone(
                     mechanism["optimization_provenance"]["hand_crank_ratio"]
                 )
-                analysis_dir = candidate_dir / "artifacts"
+                analysis_dir = candidate_dir / "analysis"
                 self.assertTrue(analysis_dir.is_dir())
-                self.assertTrue(
-                    (analysis_dir / "combined" / "fingers" / finger
-                     / "combined_workspace_report.png").is_file()
-                )
-                self.assertEqual(
-                    sorted(path.name for path in
-                           (analysis_dir / "combined" / "fingers").iterdir()),
-                    [finger],
-                )
+                self.assertEqual({p.name for p in analysis_dir.iterdir()}, {"abstraction", "workspace", "torque"})
+                self.assertTrue((analysis_dir / "workspace" / "assembly.png").is_file())
+                inputs = yaml.safe_load((candidate_dir / "input" / "configuration.yaml").read_text())
+                self.assertEqual(inputs["optimizer"]["iterations"], 3)
+                self.assertTrue((candidate_dir / "input" / "mechanism.yaml").is_file())
+                self.assertTrue((candidate_dir / "output" / "link_lengths.csv").is_file())
                 summary = yaml.safe_load(
-                    (analysis_dir / "combined" / "combined_workspace_summary.yaml")
+                    (analysis_dir / "workspace" / "summary.yaml")
                     .read_text(encoding="utf-8")
                 )
                 self.assertEqual(

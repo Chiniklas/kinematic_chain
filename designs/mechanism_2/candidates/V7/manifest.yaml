@@ -1,26 +1,25 @@
-schema_version: 1
 version: V7
 date: '2026-11-17'
 title: Four-finger independent X-offset optimization
 status: current
-fingers:
-- index
-- middle
-- ring
-- little
-standard_files:
-  finger_candidates:
-  - index.yaml
-  - middle.yaml
-  - ring.yaml
-  - little.yaml
-  preview: preview.png
-  motion: motion.gif
-sources:
-  finger_candidates:
-    index: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/index/mechanism.yaml
-    middle: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/middle/mechanism.yaml
-    ring: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/ring/mechanism.yaml
-    little: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/little/mechanism.yaml
-  preview: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/comparison.png
-  motion: designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/motion.gif
+candidates:
+  index:
+    definition: index/mechanism.yaml
+    input: index/input
+    output: index/output
+    analysis: index/analysis
+  middle:
+    definition: middle/mechanism.yaml
+    input: middle/input
+    output: middle/output
+    analysis: middle/analysis
+  ring:
+    definition: ring/mechanism.yaml
+    input: ring/input
+    output: ring/output
+    analysis: ring/analysis
+  little:
+    definition: little/mechanism.yaml
+    input: little/input
+    output: little/output
+    analysis: little/analysis

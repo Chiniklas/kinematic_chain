@@ -1,18 +1,10 @@
-schema_version: 1
 version: V2
 date: '2026-09-06'
 title: Tilted-mount index-finger candidate
 status: historical
-fingers:
-- index
-standard_files:
-  finger_candidates:
-  - index.yaml
-  preview: preview.png
-  motion: motion.gif
-sources:
-  finger_candidates:
-    index: designs/mechanism_2/candidates/_archive/index_finger_tilted_v2/mechanism.yaml
-  preview: designs/mechanism_2/candidates/_archive/index_finger_tilted_v2/design_animation.gif (first
-    frame)
-  motion: designs/mechanism_2/candidates/_archive/index_finger_tilted_v2/design_animation.gif
+candidates:
+  index:
+    definition: index/mechanism.yaml
+    input: index/input
+    output: index/output
+    analysis: index/analysis

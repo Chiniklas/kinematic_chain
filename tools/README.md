@@ -9,6 +9,17 @@ All of them take `--design` (a profile directory under
 `src/co-optimization/config/`) and `--finger`. Run them from the repository root
 with the `kinematic-chain` environment active.
 
+## Standard reports and candidate records
+
+Use `./run_analysis.sh path/to/mechanism.yaml` for the standard
+`analysis/{abstraction,workspace,torque}/` reports. New runs and saved-vector
+materialization share `src/candidate_io.py` for `input/`, `mechanism.yaml`, and
+`output/`. The diagnostics below supplement that pipeline.
+
+Rebuild retained historical records with
+`python tools/normalize_candidate_versions.py --version V7`; its source catalog is
+`tools/candidate_versions.yaml`. Archived inputs are preserved.
+
 ## `design_probe.py` — what does this design look like, and why does it fail?
 
 ```bash
@@ -85,8 +96,8 @@ its output directories contain no GIF unless you render one.
 
 ```bash
 python3 tools/stack_gifs.py --out runs/compare.gif \
-    --gif runs/a/design_animation.gif --label "short_ad" \
-    --gif runs/b/design_animation.gif --label "long_ad"
+    --gif runs/a/candidate_0001/analysis/abstraction/motion.gif --label "short_ad" \
+    --gif runs/b/candidate_0001/analysis/abstraction/motion.gif --label "long_ad"
 ```
 
 Pairs frames by index and stacks them vertically. Inputs are centred rather than

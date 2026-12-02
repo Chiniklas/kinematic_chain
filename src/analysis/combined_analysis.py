@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 import math
 from collections.abc import Callable
@@ -18,7 +17,7 @@ from matplotlib.colors import to_rgba
 from matplotlib.patches import Circle, FancyBboxPatch, Polygon
 from matplotlib.transforms import Affine2D
 
-from mechanism_schema import DEFAULT_ABSTRACTION, l_bracket_segments, load_abstraction
+from mechanism_schema import l_bracket_segments
 from plot_primitives import draw_l_bracket
 from plot_combined_abstraction import finger_analysis_targets, load_finger_objective
 from workspace_sweep import SweepResult, sweep_workspace
@@ -736,60 +735,3 @@ def write_summary(
             },
         })
     path.write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
-
-
-def write_per_finger_outputs(path: Path, result: CombinedAnalysisResult) -> None:
-    for finger in result.fingers:
-        finger_dir = path / finger.finger
-        finger_dir.mkdir(parents=True, exist_ok=True)
-        report_path = finger_dir / "combined_workspace_report.png"
-        csv_path = finger_dir / "combined_workspace_samples.csv"
-        summary_path = finger_dir / "combined_workspace_summary.yaml"
-        figure = draw_finger_report(result, finger)
-        figure.savefig(report_path, dpi=180, bbox_inches="tight", facecolor="white")
-        plt.close(figure)
-        write_combined_csv(csv_path, result, (finger,))
-        write_summary(summary_path, result, (finger,))
-        print(f"Wrote {report_path}")
-        print(f"Wrote {csv_path}")
-        print(f"Wrote {summary_path}")
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("abstraction", type=Path, nargs="?", default=DEFAULT_ABSTRACTION)
-    parser.add_argument(
-        "--objectives-dir", type=Path,
-        help="legacy external targets; mechanism.yaml targets are used by default",
-    )
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--csv", type=Path, required=True)
-    parser.add_argument("--summary", type=Path, required=True)
-    parser.add_argument("--per-finger-dir", type=Path)
-    parser.add_argument("--finger", choices=FINGERS, action="append")
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    data = load_abstraction(args.abstraction)
-    result = analyze_combined(
-        data,
-        args.objectives_dir.resolve() if args.objectives_dir is not None else None,
-        fingers=tuple(args.finger or FINGERS),
-    )
-    figure = draw_combined_report(result)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(args.output, dpi=180, bbox_inches="tight", facecolor="white")
-    plt.close(figure)
-    write_combined_csv(args.csv, result)
-    write_summary(args.summary, result)
-    if args.per_finger_dir is not None:
-        write_per_finger_outputs(args.per_finger_dir.resolve(), result)
-    print(f"Wrote {args.output}")
-    print(f"Wrote {args.csv}")
-    print(f"Wrote {args.summary}")
-
-
-if __name__ == "__main__":
-    main()
