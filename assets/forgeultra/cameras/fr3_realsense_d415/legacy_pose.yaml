@@ -1,0 +1,30 @@
+model: Intel RealSense D415
+mount: fixed_world
+reference_frame: environment
+projection_model: pinhole
+usage: historical_replay_only
+
+# This table-relative simulation pose predates the measured FR3 calibration in
+# camera_info.yaml. It remains only to reconstruct camera geometry for replay
+# files that did not record head_camera_pos/head_camera_quat columns.
+pose:
+  color_optical_frame:
+    position_m: [0.9, 0.0, 0.4]
+    rotation_wxyz: [0.270598050073, -0.653281482438, -0.653281482438, 0.270598050073]
+    look_at_target_m: [0.5, 0.0, 0.0]
+    world_up: [0.0, 0.0, 1.0]
+    downward_pitch_deg: 45.0
+
+  # The D415 mesh is aligned through the measured camera_link -> optical TF
+  # and the official D415 camera_link -> mesh transform.
+  body_mesh:
+    position_m: [0.8932391180961704, 0.03502907474864533, 0.39310717419745944]
+    rotation_wxyz: [-0.2718171575553109, -0.6529659893049695,
+                    0.6532766963634031, 0.2701488620336055]
+
+mesh_alignment:
+  color_optical_to_body_mesh:
+    translation_m: [0.03502907474864533, 0.00009329842551418752,
+                    0.009654629307513367]
+    rotation_wxyz: [-0.0006544166828566232, -0.0010057898474086222,
+                    -0.000589641044089345, 0.9999991062241141]

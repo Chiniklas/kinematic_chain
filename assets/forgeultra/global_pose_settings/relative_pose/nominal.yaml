@@ -1,0 +1,14 @@
+schema_version: 1
+name: nominal
+
+# Legacy world frame used by the stored single-M24 teacher and multi_run01.
+robot_base:
+  position_m: [1.2, 0.0, 0.0]
+
+table:
+  center_xy_m: [0.55, 0.0]
+  surface_z_m: 0.0
+  ground_z_m: -1.05
+
+bolt:
+  base_position_m: [0.61, 0.0, 0.05]

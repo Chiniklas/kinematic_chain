@@ -1,49 +1,49 @@
-五指人体参考尺寸（1–5 指）
-============================
+Human Hand Reference Dimensions (Digits 1–5)
+===========================================
 
-单位：mm
-参考原点：2 指（食指）的 MCP 指根
-X 正方向：由掌部指向指尖
-Y 坐标来源：用户的模型装配图（当前仓库尚未记录）
-拇指坐标：暂不记录 X/Y，以后按模型装配图补充
+Units: mm
+Reference origin: MCP joint at the base of digit 2 (index finger)
+Positive X direction: from the palm toward the fingertip
+Y coordinate source: the user's model assembly drawing (not yet recorded in this repository)
+Thumb coordinates: X/Y are not recorded yet; to be added from the model assembly drawing
 
-2–5 指 X 偏移与 AD 安装分组
----------------------------
+X Offsets and AD Mounting Groups for Digits 2–5
+---------------------------------------------
 
-编号  手指    指根 X 偏移  底座类型  底座安装偏移 X     总值    Y
-2     食指         0       短底座          0          0    待从模型装配图补充
-3     中指        +6       长底座        -50        -44    待从模型装配图补充
-4     无名指      +2       短底座          0         +2    待从模型装配图补充
-5     小指        -3       长底座        -50        -47    待从模型装配图补充
+Digit  Finger  Finger-base X offset  Mount type  Mounting X offset  X total  Y
+2      Index            0           Short mount          0             0    Pending measurement from the model assembly drawing
+3      Middle          +6           Long mount         -50           -44    Pending measurement from the model assembly drawing
+4      Ring            +2           Short mount          0            +2    Pending measurement from the model assembly drawing
+5      Little          -3           Long mount         -50           -47    Pending measurement from the model assembly drawing
 
-X 总值 = 指根 X 偏移 + AD 安装偏移。
+X total = finger-base X offset + AD mounting offset.
 
-拇指人体指节长度
-----------------
+Human Thumb Phalanx Lengths
+--------------------------
 
-编号  手指    MCP-IP（近节）  IP-指尖（远节）  总长
-1     拇指          30              40          70
+Digit  Finger  MCP-IP (proximal)  IP-fingertip (distal)  Total length
+1      Thumb          30                  40                 70
 
-2–5 指人体指节长度
-------------------
+Human Finger Phalanx Lengths for Digits 2–5
+-----------------------------------------
 
-编号  手指    MCP-PIP（近节）  PIP-DIP（中节）  DIP-指尖（远节）  总长
-2     食指          40              25               25          90
-3     中指          49              27               27         103
-4     无名指        44              26               26          96
-5     小指          34              23               23          80
+Digit  Finger  MCP-PIP (proximal)  PIP-DIP (middle)  DIP-fingertip (distal)  Total length
+2      Index           40                25                  25                 90
+3      Middle          49                27                  27                103
+4      Ring            44                26                  26                 96
+5      Little          34                23                  23                 80
 
-说明
-----
+Notes
+-----
 
-1. 本表中的长度是人体手指指节长度，不是外骨骼机构的 AB、BC、CD 等杆件长度。
-2. 拇指模型只包含近节和远节两段，本表不另外计入掌骨/CMC 段。
-3. 2–5 指以食指为原点：食指/无名指属于短 AD 组，中指/小指属于长 AD 组；长 AD 组增加 50 mm 安装跨度。
-4. 拇指 X/Y 暂不记录；获得可靠的模型装配图测量后再补充。
-5. 获得 2–5 指模型装配图中的 Y 坐标后，应把上表中的“待从模型装配图补充”替换为实际数值。
-6. 以后修改任一指根 X/Y 坐标、AD 类型/安装偏移或任一人体指节长度时，必须在同一批改动中同步更新本文件并重算 X 总值。
-7. 2–5 指指节长度的模型输入位于 src/co-optimization/config/objectives/；X 偏移的当前记录位于
-   designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json。拇指 30/40 mm 尺寸记录在
-   designs/mechanism_2/candidates/_archive/thumb_direct/README.md 和 thumb_nonreturn_v1/README.md。
+1. The lengths in this table are human finger phalanx lengths, not exoskeleton linkage lengths such as AB, BC, or CD.
+2. The thumb model contains only the proximal and distal phalanges; the metacarpal/CMC segment is not included in this table.
+3. For digits 2–5, the index finger is the reference origin: the index and ring fingers belong to the short AD group, while the middle and little fingers belong to the long AD group. The long AD group adds 50 mm to the mounting span.
+4. Thumb X/Y coordinates are not recorded yet; add them once reliable measurements from the model assembly drawing are available.
+5. Once Y coordinates for digits 2–5 are available from the model assembly drawing, replace the pending-measurement entries in the table above with the actual values.
+6. Whenever a finger-base X/Y coordinate, AD type/mounting offset, or human phalanx length changes, update this file in the same set of changes and recalculate X total.
+7. Model inputs for the phalanx lengths of digits 2–5 are in src/co-optimization/config/objectives/; the current X-offset records are in
+   designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json. The thumb dimensions of 30/40 mm are recorded in
+   designs/mechanism_2/candidates/_archive/thumb_direct/README.md and thumb_nonreturn_v1/README.md.
 
-Mechanism 3 的独立人体尺寸定义位于 designs/hand.yaml。
+The separate human hand dimension definition for Mechanism 3 is in designs/hand.yaml.

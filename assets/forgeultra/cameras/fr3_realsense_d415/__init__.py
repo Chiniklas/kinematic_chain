@@ -1,0 +1,39 @@
+"""Canonical Intel RealSense D415 calibration and model for the FR3."""
+
+from .calibration import (
+    FR3_REALSENSE_D415_CALIBRATION,
+    FR3_REALSENSE_D415_CALIBRATION_PATH,
+    FR3_REALSENSE_D415_CAMERA_PRIM,
+    FR3_REALSENSE_D415_MODEL,
+)
+from .model import (
+    FR3_REALSENSE_D415_BODY_PRIM,
+    FR3_REALSENSE_D415_LEGACY_POSE,
+    FR3_REALSENSE_D415_LEGACY_POSE_PATH,
+    FR3_REALSENSE_D415_OPTICAL_TO_MESH_ROTATION_WXYZ,
+    FR3_REALSENSE_D415_OPTICAL_TO_MESH_TRANSLATION_M,
+    FR3_REALSENSE_D415_STL_PATH,
+    FR3_REALSENSE_D415_USD_PATH,
+    FixedRealsensePose,
+    load_fixed_realsense_pose,
+    make_realsense_d415_body_cfg,
+    spawn_realsense_d415_body,
+)
+
+__all__ = [
+    "FR3_REALSENSE_D415_CALIBRATION",
+    "FR3_REALSENSE_D415_CALIBRATION_PATH",
+    "FR3_REALSENSE_D415_BODY_PRIM",
+    "FR3_REALSENSE_D415_CAMERA_PRIM",
+    "FR3_REALSENSE_D415_LEGACY_POSE",
+    "FR3_REALSENSE_D415_LEGACY_POSE_PATH",
+    "FR3_REALSENSE_D415_MODEL",
+    "FR3_REALSENSE_D415_OPTICAL_TO_MESH_ROTATION_WXYZ",
+    "FR3_REALSENSE_D415_OPTICAL_TO_MESH_TRANSLATION_M",
+    "FR3_REALSENSE_D415_STL_PATH",
+    "FR3_REALSENSE_D415_USD_PATH",
+    "FixedRealsensePose",
+    "load_fixed_realsense_pose",
+    "make_realsense_d415_body_cfg",
+    "spawn_realsense_d415_body",
+]

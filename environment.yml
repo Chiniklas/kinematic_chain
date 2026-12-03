@@ -9,3 +9,6 @@ dependencies:
   - setuptools<81
   - tensorboard=2.17
   - pytorch>=2.5
+  - pip
+  - pip:
+      - mujoco==3.3.7

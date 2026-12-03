@@ -1,0 +1,143 @@
+schema_version: 1
+task: Isaac-Forge-Franka-Threading-M24-v0
+asset_variant: m24
+source: cycle 1 at sequential release success before scripted release
+units:
+  position: m
+  orientation: wxyz quaternion
+  joint_position: rad
+  joint_velocity: rad/s
+policy_action:
+- -0.075068124
+- 0.416585445
+- 0.395456553
+- 1.0
+- -0.558506072
+- 0.280947953
+- 0.457003862
+- 0.219994351
+- 0.761412501
+hand_grasp_frame:
+  position:
+  - 0.605586469
+  - -0.006486165
+  - 0.111231484
+  orientation_wxyz:
+  - -0.060337327
+  - 0.236283883
+  - 0.969701052
+  - -0.014466349
+robot_dofs:
+  names:
+  - fr3_joint1
+  - fr3_joint2
+  - fr3_joint3
+  - fr3_joint4
+  - fr3_joint5
+  - fr3_joint6
+  - fr3_joint7
+  - index_joint_0
+  - little_joint_0
+  - middle_joint_0
+  - ring_joint_0
+  - thumb_joint_0
+  - index_joint_1
+  - little_joint_1
+  - middle_joint_1
+  - ring_joint_1
+  - thumb_joint_1
+  - thumb_joint_2
+  - thumb_joint_3
+  position:
+  - -0.492513329
+  - 0.622798741
+  - 0.139795408
+  - -2.466153383
+  - 2.580156803
+  - 1.542572975
+  - -2.017714977
+  - 0.504444182
+  - 1.33299613
+  - 1.332975388
+  - 1.332885027
+  - 1.093208432
+  - 0.417969197
+  - 1.4869169
+  - 1.488455653
+  - 1.487241864
+  - 0.018369397
+  - 0.051779833
+  - 0.064391904
+  velocity:
+  - -0.02777176
+  - 0.081955068
+  - 0.135763198
+  - -0.033863835
+  - 0.367237926
+  - -0.128354445
+  - 0.235157833
+  - 0.290335149
+  - 7.4e-08
+  - -4.2588e-05
+  - -8.706e-05
+  - 0.24580273
+  - 0.477083594
+  - -0.118750386
+  - -0.101446532
+  - -0.107110597
+  - 0.000138994
+  - -0.370203108
+  - -0.959353924
+  position_target:
+  - -0.524466753
+  - 0.250818014
+  - 0.130924493
+  - -2.176566839
+  - 1.67904973
+  - 2.057495832
+  - -1.01828742
+  - 0.545347691
+  - 1.332999825
+  - 1.332999825
+  - 1.332999825
+  - 1.246165037
+  - 0.609098792
+  - 1.488827467
+  - 1.488827467
+  - 1.488827467
+  - 0.104523137
+  - 0.11941769
+  - 0.089658804
+nut:
+  position:
+  - 0.610000014
+  - 0.0
+  - 0.109475993
+  orientation_wxyz:
+  - 0.690842152
+  - 8.0e-09
+  - -4.3e-08
+  - 0.723005533
+  velocity:
+  - 2.4463e-05
+  - 7.95e-07
+  - -0.016584892
+  - 6.4e-08
+  - -1.48e-07
+  - -1.292050004
+simplified_thread:
+  simple_thread_yaw_accum_signed:
+  - -1.001707554
+  simple_thread_last_nut_twist:
+  - -1.001707554
+  simple_thread_start_z_offset:
+  - 0.007659987
+  simple_thread_ref_quat:
+  - 0.258819103
+  - 5.1e-08
+  - 2.2e-08
+  - 0.965925753
+  simple_thread_constraint_ready:
+  - 1.0
+  simple_thread_released:
+  - 0.0

@@ -1,0 +1,114 @@
+<mujoco model="inspire_right_extracted_from_tiangong_mjcf">
+  <!--Direct subtree extraction from tiangong2.0_pro_with_hands_half_body.xml. No USD/URDF conversion.-->
+  <default>
+    <geom contype="1" conaffinity="2" group="1" solref="0.01 1" solimp="0.95 0.99 1e-5" friction="0.8 0.01 0.01" />
+    <joint damping="0.5" armature="0.02" frictionloss="0.02" />
+  </default>
+  <compiler angle="radian" meshdir="../tiangong2pro/meshes" />
+  <option gravity="0 0 0" timestep="0.001" integrator="implicit">
+    <flag limit="enable" />
+  </option>
+  <asset>
+    <mesh name="palm" file="palm.STL" />
+    <mesh name="index_link_0" file="index_link_0.STL" />
+    <mesh name="index_link_1" file="index_link_1.STL" />
+    <mesh name="middle_link_0" file="middle_link_0.STL" />
+    <mesh name="middle_link_1" file="middle_link_1.STL" />
+    <mesh name="ring_link_0" file="ring_link_0.STL" />
+    <mesh name="ring_link_1" file="ring_link_1.STL" />
+    <mesh name="little_link_0" file="little_link_0.STL" />
+    <mesh name="little_link_1" file="little_link_1.STL" />
+    <mesh name="thumb_link_0" file="thumb_link_0.STL" />
+    <mesh name="thumb_link_1" file="thumb_link_1.STL" />
+    <mesh name="thumb_link_2" file="thumb_link_2.STL" />
+    <mesh name="thumb_link_3" file="thumb_link_3.STL" />
+  </asset>
+  <visual>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.85 0.85 0.85" specular="0.2 0.2 0.2" />
+    <rgba haze="0.15 0.2 0.25 1" />
+    <global azimuth="140" elevation="-22" />
+  </visual>
+  <worldbody>
+    <light pos="0 0 3.0" dir="0 0 -1" directional="true" />
+    <body name="inspire_hand" quat="0 1 0 0">
+      <geom pos="0 0 -0.0375" quat="0.5 0.5 -0.5 -0.5" type="mesh" rgba="1 1 1 1" mesh="palm" />
+      <site name="hand_tcp" pos="0 0 -0.0375" quat="0.5 0.5 -0.5 -0.5" size="0.005" rgba="1 0 0 1" />
+      <body name="index_link_0" pos="0.027269 -0.000285329 -0.1741" quat="0.491196 -0.508652 -0.508648 0.491199">
+        <inertial pos="0.0031774 0.017383 0.00090008" quat="0.491211 0.50867 -0.491172 0.508643" mass="0.05" diaginertia="6.9398e-07 6.62871e-07 2.10909e-07" />
+        <joint name="index_joint_0" pos="0 0 0" axis="0 0 -1" range="0 1.1" actuatorfrcrange="-50 50" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="index_link_0" />
+        <body name="index_link_1" pos="0.0070171 0.037468 -0.00215">
+          <inertial pos="-0.00196942 0.0195896 0.00304996" quat="0.531315 0.466884 -0.531044 0.4666" mass="0.025001" diaginertia="7.83076e-07 7.73728e-07 8.57466e-08" />
+          <joint name="index_joint_1" pos="0 0 0" axis="0 0 -1" range="0 1.7" actuatorfrcrange="-50 50" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="index_link_1" />
+        </body>
+      </body>
+      <body name="middle_link_0" pos="0.00795 -0.00028533 -0.1746" quat="0.499998 -0.500002 -0.499998 0.500002">
+        <inertial pos="0.0030737 0.017402 0.00090013" quat="0.489693 0.510131 -0.489653 0.510105" mass="0.05" diaginertia="6.9397e-07 6.62865e-07 2.10915e-07" />
+        <joint name="middle_joint_0" pos="0 0 0" axis="0 0 -1" range="0 1.1" actuatorfrcrange="-50 50" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="middle_link_0" />
+        <body name="middle_link_1" pos="0.0067937 0.037509 -0.00215">
+          <inertial pos="-0.00192072 0.0207966 0.00304996" quat="0.531767 0.466253 -0.531604 0.466079" mass="0.025001" diaginertia="9.8509e-07 9.74504e-07 9.24276e-08" />
+          <joint name="middle_joint_1" pos="0 0 0" axis="0 0 -1" range="0 1.7" actuatorfrcrange="-50 50" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="middle_link_1" />
+        </body>
+      </body>
+      <body name="ring_link_0" pos="-0.0112844 -0.00028533 -0.17431" quat="-0.512919 0.486738 0.486742 -0.512915">
+        <inertial pos="0.0030737 0.017402 0.00090015" quat="0.489691 0.510129 -0.489655 0.510107" mass="0.05" diaginertia="6.9397e-07 6.62865e-07 2.10915e-07" />
+        <joint name="ring_joint_0" pos="0 0 0" axis="0 0 -1" range="0 1.1" actuatorfrcrange="-50 50" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="ring_link_0" />
+        <body name="ring_link_1" pos="0.0067937 0.037509 -0.00215">
+          <inertial pos="-0.00217501 0.0195676 0.00304996" quat="0.528871 0.469673 -0.528578 0.46937" mass="0.025001" diaginertia="7.8306e-07 7.73711e-07 8.57512e-08" />
+          <joint name="ring_joint_1" pos="0 0 0" axis="0 0 -1" range="0 1.7" actuatorfrcrange="-50 50" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="ring_link_1" />
+        </body>
+      </body>
+      <body name="little_link_0" pos="-0.030477 -0.000285331 -0.17301" quat="-0.525485 0.473145 0.473149 -0.525481">
+        <inertial pos="0.0030737 0.017402 0.00090014" quat="0.489692 0.510129 -0.489654 0.510107" mass="0.05" diaginertia="6.9398e-07 6.62865e-07 2.10915e-07" />
+        <joint name="little_joint_0" pos="0 0 0" axis="0 0 -1" range="0 1.1" actuatorfrcrange="-100 100" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="little_link_0" />
+        <body name="little_link_1" pos="0.0067937 0.037509 -0.00215">
+          <inertial pos="-0.0024745 0.0162038 0.0030531" quat="0.52893 0.473909 -0.524861 0.469216" mass="0.025001" diaginertia="4.5008e-07 4.45103e-07 6.66825e-08" />
+          <joint name="little_joint_1" pos="0 0 0" axis="0 0 -1" range="0 1.7" actuatorfrcrange="-50 50" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="little_link_1" />
+        </body>
+      </body>
+      <body name="thumb_link_0" pos="0.02045 0.02296 -0.09635" quat="1.34008e-08 -1.82321e-06 -1 1.8366e-06">
+        <inertial pos="-0.0078715 0.0065154 0.00388" quat="0.515015 0.680854 0.408023 0.323596" mass="0.05" diaginertia="8.66026e-08 6.8732e-08 4.94194e-08" />
+        <joint name="thumb_joint_0" pos="0 0 0" axis="0 0 -1" range="0.3 1.2" actuatorfrcrange="-50 50" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="thumb_link_0" />
+        <body name="thumb_link_1" pos="-0.012782 0.013348 0.0022" quat="0.0996843 0.0996847 0.700046 0.700044">
+          <inertial pos="0.021932 0.012785 -0.0047886" quat="-0.254484 0.660712 0.251903 0.659729" mass="0.03" diaginertia="2.78601e-06 2.43937e-06 8.64621e-07" />
+          <joint name="thumb_joint_1" pos="0 0 0" axis="0 0 1" range="0 0.5" actuatorfrcrange="-50 50" />
+          <geom type="mesh" rgba="1 1 1 1" mesh="thumb_link_1" />
+          <body name="thumb_link_2" pos="0.05507 0.025553 -0.00355" quat="1.34924e-11 3.67321e-06 1 3.67321e-06">
+            <inertial pos="-0.0060688 0.011295 0.00099972" quat="0.307389 0.636718 -0.307548 0.636802" mass="0.025" diaginertia="4.6531e-07 4.48089e-07 2.45661e-07" />
+            <joint name="thumb_joint_2" pos="0 0 0" axis="0 0 -1" range="0 0.5" actuatorfrcrange="-50 50" />
+            <geom type="mesh" rgba="1 1 1 1" mesh="thumb_link_2" />
+            <body name="thumb_link_3" pos="-0.016763 0.023079 -0.00255">
+              <inertial pos="-0.00928884 0.0049534 0.00355337" quat="0.265776 0.655677 -0.263615 0.655712" mass="0.020001" diaginertia="2.01362e-07 1.96305e-07 8.26405e-08" />
+              <joint name="thumb_joint_3" pos="0 0 0" axis="0 0 -1" range="0 0.4" actuatorfrcrange="-50 50" />
+              <geom type="mesh" rgba="1 1 1 1" mesh="thumb_link_3" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="index_joint_1_mimic" joint1="index_joint_1" joint2="index_joint_0" polycoef="0 1.54545 0 0 0" />
+    <joint name="middle_joint_1_mimic" joint1="middle_joint_1" joint2="middle_joint_0" polycoef="0 1.54545 0 0 0" />
+    <joint name="ring_joint_1_mimic" joint1="ring_joint_1" joint2="ring_joint_0" polycoef="0 1.54545 0 0 0" />
+    <joint name="little_joint_1_mimic" joint1="little_joint_1" joint2="little_joint_0" polycoef="0 1.54545 0 0 0" />
+    <joint name="thumb_joint_2_mimic" joint1="thumb_joint_2" joint2="thumb_joint_1" polycoef="0 1.0 0 0 0" />
+    <joint name="thumb_joint_3_mimic" joint1="thumb_joint_3" joint2="thumb_joint_2" polycoef="0 0.8 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="index_joint_0" joint="index_joint_0" ctrlrange="0 1.1" kp="10" kv="2" ctrllimited="true" />
+    <position name="middle_joint_0" joint="middle_joint_0" ctrlrange="0 1.1" kp="10" kv="2" ctrllimited="true" />
+    <position name="ring_joint_0" joint="ring_joint_0" ctrlrange="0 1.1" kp="10" kv="2" ctrllimited="true" />
+    <position name="little_joint_0" joint="little_joint_0" ctrlrange="0 1.1" kp="10" kv="2" ctrllimited="true" />
+    <position name="thumb_joint_0" joint="thumb_joint_0" ctrlrange="0.3 1.2" kp="10" kv="2" ctrllimited="true" />
+    <position name="thumb_joint_1" joint="thumb_joint_1" ctrlrange="0 0.5" kp="10" kv="2" ctrllimited="true" />
+  </actuator>
+</mujoco>

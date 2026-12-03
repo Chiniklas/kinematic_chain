@@ -1,0 +1,99 @@
+schema_version: 1
+description: Canonical policy reset and state-machine target poses for TG2 Forge tasks.
+
+policy_initial_poses:
+  pickup:
+    name: pickup
+    nut_type: null
+    arm_joint_pos: [-1.5108, -0.4211, 1.9883, -0.7933, -0.3510, 0.0221, 0.4999]
+    hand:
+      thumb:
+        mode: open
+        joint_pos: {thumb_joint_0: 1.14, thumb_joint_1: 0.2}
+      index:
+        mode: open
+        joint_pos: {index_joint_0: 0.44}
+      middle:
+        mode: inactive
+        joint_pos: {middle_joint_0: 1.0999}
+      ring:
+        mode: inactive
+        joint_pos: {ring_joint_0: 1.0999}
+      little:
+        mode: inactive
+        joint_pos: {little_joint_0: 1.0999}
+    held_asset_spawn: {z_offset_m: 0.0311, yaw_deg: -30.0}
+
+  threading_m24:
+    name: threading
+    nut_type: m24
+    arm_joint_pos: [-1.3908, -0.2411, 1.4683, -0.6533, -1.2310, 0.0421, 0.3799]
+    hand:
+      thumb:
+        mode: open
+        joint_pos: {thumb_joint_0: 1.14, thumb_joint_1: 0.2}
+      index:
+        mode: open
+        joint_pos: {index_joint_0: 0.44}
+      middle:
+        mode: inactive
+        joint_pos: {middle_joint_0: 1.0999}
+      ring:
+        mode: inactive
+        joint_pos: {ring_joint_0: 1.0999}
+      little:
+        mode: inactive
+        joint_pos: {little_joint_0: 1.0999}
+    held_asset_spawn: {z_offset_m: 0.00766, yaw_deg: 30.0}
+
+policy_reference_poses:
+  threading_m24:
+    task: Isaac-Forge-Tg2-Threading-M24-v0
+    asset_variant: m24
+    source: full-task live runtime state after the pinned threading reset handover
+    policy_action_frame:
+      frame: bolt_tip
+      # World position of the M24 bolt-tip action frame when the Cartesian
+      # reset pose and manual release waypoints below were recorded. Runtime
+      # scenes rebase those calibrated targets from this frame to their live
+      # bolt tip before either direct OSC replay or distillation encoding.
+      position: [0.610000000, 0.000000000, 0.102320000]
+    hand_grasp_frame_reset_pose:
+      frame: hand_grasp_frame
+      position: [0.575197279, -0.004010013, 0.26101321]
+      orientation_wxyz: [0.000861731, -0.023141823, -0.802491990, 0.596213317]
+      rotation_vector: [-0.072662323, -2.519720812, 1.872032520]
+    policy_reset_action:
+      names:
+        - ee_position_x
+        - ee_position_y
+        - ee_position_z
+        - ee_rotation_roll
+        - ee_rotation_pitch
+        - ee_rotation_yaw
+        - thumb_joint_0_action
+        - thumb_joint_1_action
+        - index_joint_0_action
+      values: [-0.481163263, -0.089018032, 3.187659979, -0.000002209, -0.026214423, -0.983790696, 0.0, 0.0, 0.0]
+    robot_dofs:
+      names:
+        - shoulder_pitch_r_joint
+        - shoulder_roll_r_joint
+        - shoulder_yaw_r_joint
+        - elbow_pitch_r_joint
+        - elbow_yaw_r_joint
+        - wrist_pitch_r_joint
+        - wrist_roll_r_joint
+        - index_joint_0
+        - little_joint_0
+        - middle_joint_0
+        - ring_joint_0
+        - thumb_joint_0
+        - index_joint_1
+        - little_joint_1
+        - middle_joint_1
+        - ring_joint_1
+        - thumb_joint_1
+        - thumb_joint_2
+        - thumb_joint_3
+      position: [-1.390799999, -0.241099998, 1.468299985, -0.653299987, -1.230999947, 0.042100001, 0.379900008, 0.439999998, 1.099900007, 1.099900007, 1.099900007, 1.139999986, 0.679997981, 1.699840426, 1.699840426, 1.699840426, 0.200000003, 0.200000003, 0.160000011]

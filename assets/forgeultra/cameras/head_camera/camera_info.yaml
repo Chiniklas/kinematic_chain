@@ -1,0 +1,114 @@
+intrinsic:
+  color:
+    frame_id: camera_color_optical_frame
+    resolution:
+      width: 1280
+      height: 720
+    camera_matrix:
+      - 695.481201171875
+      - 0.0
+      - 640.0692749023438
+      - 0.0
+      - 695.4866943359375
+      - 363.686279296875
+      - 0.0
+      - 0.0
+      - 1.0
+    distortion:
+      model: plumb_bob
+      coefficients:
+        - 0.008815303444862366
+        - -0.05728045478463173
+        - -0.00040698592783883214
+        - 0.00014246364298742265
+        - 0.038177620619535446
+        - 0.0
+        - 0.0
+        - 0.0
+  depth:
+    frame_id: camera_color_optical_frame
+    resolution:
+      width: 1280
+      height: 720
+    camera_matrix:
+      - 622.5040283203125
+      - 0.0
+      - 629.0
+      - 0.0
+      - 622.5040283203125
+      - 359.5
+      - 0.0
+      - 0.0
+      - 1.0
+    distortion:
+      model: plumb_bob
+      coefficients:
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+        - 0.0
+
+extrinsic:
+  fixed_mount:
+    parent_frame_id: head_roll_link
+    child_frame_id: camera_head_link
+    represents_camera_frame: camera_color_optical_frame
+    reference_pose: chin_lowest
+    translation_m:
+      x: 0.075191
+      y: 0.010935
+      z: 0.074436
+    rotation_xyzw:
+      x: -0.560985419
+      y: 0.560987479
+      z: -0.430458923
+      w: 0.430457342
+  transforms:
+    - parent_frame_id: camera_link
+      child_frame_id: camera_depth_frame
+      translation_m:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation_xyzw:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+    - parent_frame_id: camera_depth_frame
+      child_frame_id: camera_depth_optical_frame
+      translation_m:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation_xyzw:
+        x: -0.5
+        y: 0.4999999999999999
+        z: -0.5
+        w: 0.5000000000000001
+    - parent_frame_id: camera_depth_frame
+      child_frame_id: camera_color_frame
+      translation_m:
+        x: 0.0016556987762451172
+        y: -0.014172075271606445
+        z: 0.00008462454378604889
+      rotation_xyzw:
+        x: -0.005143740680068731
+        y: -0.0012304714182391763
+        z: -0.000386640167562291
+        w: 0.999985933303833
+    - parent_frame_id: camera_color_frame
+      child_frame_id: camera_color_optical_frame
+      translation_m:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation_xyzw:
+        x: -0.5
+        y: 0.4999999999999999
+        z: -0.5
+        w: 0.5000000000000001

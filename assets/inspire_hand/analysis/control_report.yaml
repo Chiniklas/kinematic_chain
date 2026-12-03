@@ -1,0 +1,85 @@
+status: passed
+asset: hand
+source: existing tiangong_infra_ws half-body MJCF
+physical_hinges: 12
+independent_controls: 6
+couplings: 6
+gravity_m_s2:
+- 0.0
+- 0.0
+- 0.0
+scope: source settings preserved; isolated target/coupling smoke test, not contact/grasp
+  certification
+responses:
+- control: index_joint_0
+  target_rad: 0.275
+  actual_rad: 0.26971373341196114
+  tracking_error_rad: 0.005286266588038879
+  mimic_error_rad: 9.131893990382833e-05
+  passed: true
+- control: index_joint_0
+  target_rad: 0.8250000000000001
+  actual_rad: 0.819223925303872
+  tracking_error_rad: 0.005776074696128064
+  mimic_error_rad: 9.498475445068877e-05
+  passed: true
+- control: middle_joint_0
+  target_rad: 0.275
+  actual_rad: 0.2697137320967797
+  tracking_error_rad: 0.005286267903220343
+  mimic_error_rad: 9.130692944187002e-05
+  passed: true
+- control: middle_joint_0
+  target_rad: 0.8250000000000001
+  actual_rad: 0.8192239683605381
+  tracking_error_rad: 0.005776031639461943
+  mimic_error_rad: 9.497237374911371e-05
+  passed: true
+- control: ring_joint_0
+  target_rad: 0.275
+  actual_rad: 0.2697137338059425
+  tracking_error_rad: 0.005286266194057532
+  mimic_error_rad: 9.13190547184306e-05
+  passed: true
+- control: ring_joint_0
+  target_rad: 0.8250000000000001
+  actual_rad: 0.8192239264733777
+  tracking_error_rad: 0.0057760735266223495
+  mimic_error_rad: 9.498485268188972e-05
+  passed: true
+- control: little_joint_0
+  target_rad: 0.275
+  actual_rad: 0.26971373919679703
+  tracking_error_rad: 0.005286260803202991
+  mimic_error_rad: 9.134934012400286e-05
+  passed: true
+- control: little_joint_0
+  target_rad: 0.8250000000000001
+  actual_rad: 0.8192238195137956
+  tracking_error_rad: 0.00577618048620443
+  mimic_error_rad: 9.501602070960402e-05
+  passed: true
+- control: thumb_joint_0
+  target_rad: 0.5249999999999999
+  actual_rad: 0.5234816894978743
+  tracking_error_rad: 0.001518310502125586
+  mimic_error_rad: 5.9743435294664205e-12
+  passed: true
+- control: thumb_joint_0
+  target_rad: 0.9749999999999999
+  actual_rad: 0.9732836633600056
+  tracking_error_rad: 0.0017163366399942648
+  mimic_error_rad: 6.769876026403334e-12
+  passed: true
+- control: thumb_joint_1
+  target_rad: 0.125
+  actual_rad: 0.11972146456147953
+  tracking_error_rad: 0.005278535438520471
+  mimic_error_rad: 0.0001381388199808986
+  passed: true
+- control: thumb_joint_1
+  target_rad: 0.375
+  actual_rad: 0.36936677459449474
+  tracking_error_rad: 0.00563322540550526
+  mimic_error_rad: 0.00014756287989914352
+  passed: true

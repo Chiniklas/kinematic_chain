@@ -1,0 +1,205 @@
+{
+  "source_repository": "/home/chi/projects/tiangong_infra_ws",
+  "source_commit": "8ba27bb302787314dc0fe151c6605f8b47c589b8",
+  "source_xml": "/home/chi/projects/tiangong_infra_ws/asset/tiangong2pro/xml/tiangong2.0_pro_with_hands_half_body.xml",
+  "source_xml_sha256": "f2c11a47edc47ff23ca562823e81ff17e43ec58d648f8ed21a1d28fe2d02660d",
+  "conversion": "none; source is existing MuJoCo MJCF XML",
+  "shared_meshes": [
+    {
+      "file": "pelvis.STL",
+      "sha256": "bb4159cbb2a922a0439a2739043677467c091fb2dff28885765db6fc3d0e86dc",
+      "bytes": 250034
+    },
+    {
+      "file": "waist_yaw_link.STL",
+      "sha256": "3de93e924c6b02ddfef7a4f5a88dbab87ab33c8887f7b1f57aef02fe567489cd",
+      "bytes": 250034
+    },
+    {
+      "file": "head_yaw_link.STL",
+      "sha256": "30350393ed3aae053eb184a97f023f1aa3cbfea63679a9058b8234b87a50dbd8",
+      "bytes": 250084
+    },
+    {
+      "file": "head_pitch_link.STL",
+      "sha256": "b8a223f73ce19313edcfe39426eb2d3d3813427af1a6c3879caba3120aac49eb",
+      "bytes": 250084
+    },
+    {
+      "file": "head_roll_link.STL",
+      "sha256": "7aca1a442949d89615c6da474ae28f40b928f01b5985c032b4c683f1a18cacdf",
+      "bytes": 250034
+    },
+    {
+      "file": "shoulder_pitch_l_link.STL",
+      "sha256": "c2490eb99f7b86cf54aac4744a62aa2d07a2e72cb1f0c8015ff46768e2f653f5",
+      "bytes": 250034
+    },
+    {
+      "file": "shoulder_roll_l_link.STL",
+      "sha256": "0ac1318ef76965fc522fc265212e7058cc56fad6a514ab61c2682bf103126c95",
+      "bytes": 250084
+    },
+    {
+      "file": "shoulder_yaw_l_link.STL",
+      "sha256": "fd0a906aee712c4ee7567741d1aa6c1cfdee58a43179ba453b15c3db6de908ea",
+      "bytes": 250084
+    },
+    {
+      "file": "elbow_pitch_l_link.STL",
+      "sha256": "7986ded784a314100d3a26ddce95b78ee983a2867661604618e78969540e2cda",
+      "bytes": 250084
+    },
+    {
+      "file": "elbow_yaw_l_link.STL",
+      "sha256": "87808c54d8301b752116b92eefe00275d95bc739fe973d14f4f0e0dcfe0d2029",
+      "bytes": 250084
+    },
+    {
+      "file": "wrist_pitch_l_link.STL",
+      "sha256": "37629bf1adced4fcbbfb05837bb00194ae258d3ad55c4c5cfa02c6d9c97aa7d8",
+      "bytes": 250084
+    },
+    {
+      "file": "wrist_roll_l_link.STL",
+      "sha256": "6200483d4a123470210765f8ea9b6df63a384f87d2ad34022d4f422dca43fb72",
+      "bytes": 250084
+    },
+    {
+      "file": "shoulder_pitch_r_link.STL",
+      "sha256": "ada16a7a31e094c444d391b9ee24dc219952581c985dd7fefc44dfdfb94c6074",
+      "bytes": 250034
+    },
+    {
+      "file": "shoulder_roll_r_link.STL",
+      "sha256": "d01308d3f29e8502745dfa0790e9215dee161414f562ab09d351c0d20e1475f9",
+      "bytes": 250084
+    },
+    {
+      "file": "shoulder_yaw_r_link.STL",
+      "sha256": "38cd9db03b4fccfdd4b7ac911a7612180578a88ac6cd2c814ccc511bdff35b7f",
+      "bytes": 250034
+    },
+    {
+      "file": "elbow_pitch_r_link.STL",
+      "sha256": "603a8616c14cde89284d489f38c5f3ab56129ee61e75c09e0ac320ab5f33be7a",
+      "bytes": 250084
+    },
+    {
+      "file": "elbow_yaw_r_link.STL",
+      "sha256": "86b9cc5a0d1ee5a5b0ab4addc70734069167202dc4d6f389e06e4462e5a86642",
+      "bytes": 250034
+    },
+    {
+      "file": "wrist_pitch_r_link.STL",
+      "sha256": "bb3015e38d35e7ff74df6e1de2d24e603902188bc796e609c82b8d5515b16535",
+      "bytes": 250084
+    },
+    {
+      "file": "wrist_roll_r_link.STL",
+      "sha256": "21f7014113376f20d27f8e962623704ded220854cb571d0e15730048feda1609",
+      "bytes": 250084
+    },
+    {
+      "file": "palm.STL",
+      "sha256": "0edddfa282d3672e6e087dae3f5c11ffccb4f4a72d9f3f9ce286fa9781ad461c",
+      "bytes": 1472384
+    },
+    {
+      "file": "index_link_0.STL",
+      "sha256": "a8b30e2c22444cb2ab6619ee5cf7ef7cc451aeb7e142eda793c19698aab956c6",
+      "bytes": 411884
+    },
+    {
+      "file": "index_link_1.STL",
+      "sha256": "e60a3420f05fbff9b8503a27297c66497cc747a63914d555b22b74ee90479885",
+      "bytes": 335484
+    },
+    {
+      "file": "middle_link_0.STL",
+      "sha256": "f643cbfa8de62f1c1262944e96abfb99edde67592885583bbbf625aebd40e0b9",
+      "bytes": 411884
+    },
+    {
+      "file": "middle_link_1.STL",
+      "sha256": "51497a7a11c7d298d43daa6d76f266c29f634ecfc3e610a2e01fbf67a925c4fd",
+      "bytes": 182984
+    },
+    {
+      "file": "ring_link_0.STL",
+      "sha256": "7edbce94cb30b95fa42d04cfb74475bf4baa88fdfe4f7a5db5edf8920ef3b089",
+      "bytes": 411884
+    },
+    {
+      "file": "ring_link_1.STL",
+      "sha256": "083b82b3cc384fc60f276980176a251d9c7ed96332ba74dde9b0e6aac92bd5df",
+      "bytes": 334784
+    },
+    {
+      "file": "little_link_0.STL",
+      "sha256": "324b286de0ebb8214219b932bd3ab357f00e860c11c2e212cc1ca7035770fab0",
+      "bytes": 411884
+    },
+    {
+      "file": "little_link_1.STL",
+      "sha256": "2e287bc7dd74637ecbd95318c484657c5869be183699874750e00a6cc9844294",
+      "bytes": 416484
+    },
+    {
+      "file": "thumb_link_0.STL",
+      "sha256": "f6cddb7367cc57b1e62b71386d8faad66d19f1e63bbb11dba01e045a9e03d6ad",
+      "bytes": 46884
+    },
+    {
+      "file": "thumb_link_1.STL",
+      "sha256": "5061f72317682a6f311a262963721bdf502c340de4a77f3759c8dfc74f16dc02",
+      "bytes": 921984
+    },
+    {
+      "file": "thumb_link_2.STL",
+      "sha256": "db9a53712ee915ad728b88334e8be957288483997780b56a44675f478b2aec25",
+      "bytes": 483284
+    },
+    {
+      "file": "thumb_link_3.STL",
+      "sha256": "440b44eb1aeb227e6bffcb38c1be78f9a4c2796e442535fad3773185a7473126",
+      "bytes": 155584
+    }
+  ],
+  "upperbody": {
+    "file": "../tiangong_upperbody/upperbody.xml",
+    "changes": [
+      "compiler.meshdir resource path only"
+    ],
+    "note": "Source head and right arm are articulated; left arm is static as supplied."
+  },
+  "hand": {
+    "file": "../inspire_hand/right_hand.xml",
+    "extracted_parent_body": "wrist_roll_r_link",
+    "independent_controls": 6,
+    "physical_hinges": 12,
+    "couplings": 6,
+    "changes": [
+      "kept palm geom, hand TCP and five finger subtrees",
+      "filtered meshes, actuators and equalities to hand references",
+      "fixed 180-degree X rotation of the standalone root for upright placement"
+    ],
+    "preserved": [
+      "all internal hand transforms",
+      "joint ranges",
+      "inertias",
+      "actuator gains and limits",
+      "mimic polynomial coefficients"
+    ]
+  },
+  "source_semantic_sha256": "7fe0c496eb61a704bea2e6a94c906084e934343011929387e80075b2a8a16eb0",
+  "hand_subtree_sha256": {
+    "index_link_0": "7888b99580558e2b8835425d21b27190132e42d30c597fc593ba0d6335aa87bc",
+    "middle_link_0": "38575a3e52997a1d3545f854f33170e12e90923fd4dd584c02bf34ea6011e310",
+    "ring_link_0": "739681f617214725d618102842d95d9bbc820a9ff21bc66acd9b25854098803e",
+    "little_link_0": "8d52a4234c203374b185490c6c7cfebfb5ba63f2f94a87180d6414b11a99f4b5",
+    "thumb_link_0": "b700061c0c1624c61dd72574160d5d5abff6ebc6e6b301795150b012818f054a"
+  },
+  "hand_equality_sha256": "3f156590522582b20c4332895acb0f3086a54f44688685152b00aada9e453d34",
+  "hand_actuator_sha256": "d725d6beea37afc73671385c82a233f431014822ca4d494083780e782674920d"
+}

@@ -1,0 +1,73 @@
+# Right hand: +X to fingertips, +Y toward thumb, +Z dorsal. Unmeasured layout parameters remain illustrative.
+schema_version: 1
+handedness: right
+units: mm
+status: illustrative_3d_layout_not_measured_anatomy
+knuckle_pad_length_mm: 16.0
+palm_breadth_mm: 88.0
+palm_lateral_center_mm: -32.0
+finger_lateral_positions_mm:
+  index: -0.0
+  middle: -22.0
+  ring: -44.0
+  little: -64.0
+finger_breadths_mm:
+  index: 19.0
+  middle: 20.0
+  ring: 18.0
+  little: 16.0
+thumb:
+  # Robot-style kinematics; mounting/bridge dimensions below are illustrative.
+  reference_xml: inspire_hand/right_hand.xml
+  # Thumb flexion-plane angle to the palm: parallel open, perpendicular closed.
+  rotation_plane_range_deg: [0.0, 90.0]
+  cmc_position_mm: [-70.0, 15.0, -32.0]
+  socket_size_mm: [20.0, 20.0, 28.0]
+  socket_offset_mm: [0.0, -3.0, 10.0]
+  metacarpal_length_mm: 40.0
+  breadth_mm: 20.0
+  metacarpal_depth_mm: 16.0
+  mount_breadth_mm: 16.0
+  mount_depth_mm: 12.0
+corner_radius_mm: 3.0
+mesh_corner_samples: 5
+joint_marker_radius_mm: 2.4
+cameras:
+  palmar:
+    position_mm:
+    - 0.0
+    - -20.0
+    - -330.0
+    target_mm: &id001
+    - 0.0
+    - -20.0
+    - -8.0
+    vertical_fov_deg: 42.0
+  oblique:
+    position_mm:
+    - -125.0
+    - 150.0
+    - 250.0
+    target_mm:
+    - 0.0
+    - -20.0
+    - -8.0
+    vertical_fov_deg: 42.0
+  dorsal:
+    position_mm:
+    - 0.0
+    - -20.0
+    - 330.0
+    target_mm: *id001
+    vertical_fov_deg: 42.0
+palm_corner_radius_mm: 10.0
+segment_corner_radii_mm:
+  proximal: 6.0
+  middle: 5.0
+  distal: 4.0
+wrist:
+  length_mm: 24.0
+  breadth_mm: 55.0
+  depth_mm: 22.0
+  rear_extension_mm: 9.0
+joint_axis_length_mm: 10.0

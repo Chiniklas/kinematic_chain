@@ -1,0 +1,634 @@
+{
+  "repository": "git@github.com:CarstenOtl/forgeUltra.git",
+  "branch": "franka-chi",
+  "commit": "2e3a9eb759cb3de9da8b3b4c627aad720312d4ef",
+  "extraction": "assets/",
+  "files": [
+    {
+      "path": "__init__.py",
+      "sha256": "dab9dc0c7324d067383767a2ef5a7d928a194e6f5163c15224d201b1dca9526d",
+      "bytes": 39
+    },
+    {
+      "path": "cameras/__init__.py",
+      "sha256": "7c36f5bb4d26fd1caf9c4d9d7f9bfe67ab34a3ac6f267074b2f73ef9b79b3794",
+      "bytes": 78
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/ATTRIBUTION.md",
+      "sha256": "83b91f4b67fa8ac4577b4e1d3996ced6d5ef0029c0afb4461ee0bbca7b4e4817",
+      "bytes": 791
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/LICENSE.Apache-2.0.txt",
+      "sha256": "7092398b52290edddcb41c6e2297f4c6343eb315ea6c83edfdbeea2a73adfbdb",
+      "bytes": 10758
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/Props/instanceable_meshes.usd",
+      "sha256": "ff4de323533d490eb4dfd2eb0cbf514eca5214a7045fb12e535f1510b4d582ae",
+      "bytes": 10803820,
+      "git_lfs_pointer_sha256": "92fad3352b0bbbccfb48237a65e8a9c5c7cf9ba5bc1210530beba468ae57b815",
+      "git_lfs_oid": "ff4de323533d490eb4dfd2eb0cbf514eca5214a7045fb12e535f1510b4d582ae"
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/README.md",
+      "sha256": "24da3ef8f1ba9747cb8fa6a96f729eb209b5cc876f8acaad1828c4481b27c1ef",
+      "bytes": 1257
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/__init__.py",
+      "sha256": "993801c9926a7562e2c5ddfd6764d5eeb93fa2d1feae02d8f5f1a0881bcade12",
+      "bytes": 1266
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/calibration.py",
+      "sha256": "49971910c7c658f24b033b676f13d16920aabcad1097c14bd12df724ccdb98cc",
+      "bytes": 728
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/camera_info.yaml",
+      "sha256": "182d02907654fb4afac6f79f6b754e1f3de57bbd6e65c4e41f46664548abf38b",
+      "bytes": 2620
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/legacy_pose.yaml",
+      "sha256": "4a7414aecac3eeb281557331e7923e05018a23948a4d5e77bc0bc9ccc6fa7c8b",
+      "bytes": 1237
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/model.py",
+      "sha256": "a06b01bcaec45ef76419cc72b2e166dadf50887cec647ce45fbcd26e63564f05",
+      "bytes": 5337
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/realsense_d415.stl",
+      "sha256": "b9ef1d1e3503755959fc3041992e1ff96680f2372388e70095dff180cb9cdbd9",
+      "bytes": 4999934
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/realsense_d415.usd",
+      "sha256": "2d5e80d095db16cb917f8ba2a1d041c37dfe15501b0a9f05bd3dd45015e130c1",
+      "bytes": 10803726,
+      "git_lfs_pointer_sha256": "f69122b0fb9e95fe601c4f7647e5b5e89ad981dd0befe7d6118fe4fbdc36a5b6",
+      "git_lfs_oid": "2d5e80d095db16cb917f8ba2a1d041c37dfe15501b0a9f05bd3dd45015e130c1"
+    },
+    {
+      "path": "cameras/fr3_realsense_d415/tune_camera_pose.py",
+      "sha256": "5b8d6109f51e468a9727d157b59189019dede61bce51278316396965ef4c5d11",
+      "bytes": 8399
+    },
+    {
+      "path": "cameras/head_camera/__init__.py",
+      "sha256": "b8dd1cbd3f9727e68825cfd36d280910b4822f2d4053920c2ce75b28fc53402f",
+      "bytes": 1690
+    },
+    {
+      "path": "cameras/head_camera/calibration.py",
+      "sha256": "62252e6e73db1cf23b2b1965bb9f62dae196a148961ad69bb8619bcb4d47a9cb",
+      "bytes": 12332
+    },
+    {
+      "path": "cameras/head_camera/camera_info.yaml",
+      "sha256": "0df8c0c1a7cf661cbe8b7403b7a443f0642eeb326c8b5caabb0061293b0d295e",
+      "bytes": 2484
+    },
+    {
+      "path": "cameras/head_camera/recording.py",
+      "sha256": "5f0864575808c9d1bf53f52337b934f64190a1a2147988ebe18748dfb6b651ff",
+      "bytes": 3010
+    },
+    {
+      "path": "cameras/head_camera/visualization.py",
+      "sha256": "2ea0bd2f819853ce935b5e0e00cc096bb050c31d955376df6dac9df04358421c",
+      "bytes": 1674
+    },
+    {
+      "path": "dextrah_textures.README.md",
+      "sha256": "60df4404fc4f78294ee8983c3315830b34eb55374cf3c1462337888d53a77555",
+      "bytes": 696
+    },
+    {
+      "path": "fr3_inspirehand/OFFICIAL_HAND_SOURCE.md",
+      "sha256": "32ddc4259ddb87dcd8e0227b034ae7ac252c4e0d80de5dd936ae2280cd83e23c",
+      "bytes": 938
+    },
+    {
+      "path": "fr3_inspirehand/__init__.py",
+      "sha256": "b3d896c4fdbe2431e6ff5b1aab923be84551828caf252a0a91cb2cc84eee55bf",
+      "bytes": 995
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/README.md",
+      "sha256": "2cd7078b924bf5fb9fc927743aac69376cf5125cfde93ac1fede14df40e5c356",
+      "bytes": 1291
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/configuration/fr3_robot_schema.usd",
+      "sha256": "605dcf77d193bde0d19bb6cc5c7f355a3245cef1368a885a8002f12cf346111f",
+      "bytes": 3060,
+      "git_lfs_pointer_sha256": "9e3afe2baf8c658ac7b2aea24400aa5dc1617afbcc729e37b297a065a0f99f5d",
+      "git_lfs_oid": "605dcf77d193bde0d19bb6cc5c7f355a3245cef1368a885a8002f12cf346111f"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/fr3_inspirehand.usd",
+      "sha256": "eb3c3b85019815ba5c361d81f3e206913314acc7443d8efa731b1b56ddf0fa54",
+      "bytes": 1543,
+      "git_lfs_pointer_sha256": "a05d1aa232d23a72e1520135efa4ea88d9f6e20faa1b26d6ffe461d28e083fd8",
+      "git_lfs_oid": "eb3c3b85019815ba5c361d81f3e206913314acc7443d8efa731b1b56ddf0fa54"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/fr3_no_hand.usd",
+      "sha256": "d3deaab8171344e355dc651774ac2cfe96282a5f196e5c3b6bfff0d34a1192c8",
+      "bytes": 17468436,
+      "git_lfs_pointer_sha256": "91ffdd2ded9993c71aea78eea717ac2085417f5dcd7499bd5d7e94d05c37d250",
+      "git_lfs_oid": "d3deaab8171344e355dc651774ac2cfe96282a5f196e5c3b6bfff0d34a1192c8"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/.asset_hash",
+      "sha256": "759f351d614cde2a39d46e2fd81ec79700b08061bfefbc205f75bbd1c266bf46",
+      "bytes": 32
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/config.yaml",
+      "sha256": "f3337399750beeb2649cd71d50c18cf270f0f97e46e0711b3c1e4f2e068a73d7",
+      "bytes": 651
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/configuration/inspirehand_right_base.usd",
+      "sha256": "3a71429681c9f3409ffe31b36963eb61bb05b3614851cd3b55ab26e4193e0308",
+      "bytes": 8646250,
+      "git_lfs_pointer_sha256": "c3853b4e6e9968aa9a4eb83d3cf09c5aef22b805e9db77d02bd8479297d93d5b",
+      "git_lfs_oid": "3a71429681c9f3409ffe31b36963eb61bb05b3614851cd3b55ab26e4193e0308"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/configuration/inspirehand_right_physics.usd",
+      "sha256": "0c34f3c631a7beba7436a66701829af315cbacbdbcc1a8e73ffcb1811d166823",
+      "bytes": 6843,
+      "git_lfs_pointer_sha256": "0ccddbec06d8e88e30e0224aaa97ea523e2e716fe22a115b9848b25e23f2a2d7",
+      "git_lfs_oid": "0c34f3c631a7beba7436a66701829af315cbacbdbcc1a8e73ffcb1811d166823"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/configuration/inspirehand_right_robot.usd",
+      "sha256": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d",
+      "bytes": 2148,
+      "git_lfs_pointer_sha256": "2f9983e5ed9717011b4350ef054beee13fd4a44427b02640139db3ed33ceeb06",
+      "git_lfs_oid": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/configuration/inspirehand_right_sensor.usd",
+      "sha256": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e",
+      "bytes": 657,
+      "git_lfs_pointer_sha256": "6d937a39003b8737b144c28ef3eab9848eb02ae9947dd7965efce0712bfe8259",
+      "git_lfs_oid": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right/inspirehand_right.usd",
+      "sha256": "5144f386758d58d141de47b3eb716e90512fdc414d4e0d3edcf53f389887ea5c",
+      "bytes": 2114,
+      "git_lfs_pointer_sha256": "9350500eff3c1556273e82c6edb1a11eb5a873eeb64bc5fe13a143b2d8278603",
+      "git_lfs_oid": "5144f386758d58d141de47b3eb716e90512fdc414d4e0d3edcf53f389887ea5c"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/inspirehand_right.urdf",
+      "sha256": "2edbedbf9a76e0a72d4a362efca9c3daf59268d13e8c0429feef01dd5441d0e6",
+      "bytes": 15020
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/index_link_0.STL",
+      "sha256": "a8b30e2c22444cb2ab6619ee5cf7ef7cc451aeb7e142eda793c19698aab956c6",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/index_link_1.STL",
+      "sha256": "e60a3420f05fbff9b8503a27297c66497cc747a63914d555b22b74ee90479885",
+      "bytes": 335484
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/little_link_0.STL",
+      "sha256": "324b286de0ebb8214219b932bd3ab357f00e860c11c2e212cc1ca7035770fab0",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/little_link_1.STL",
+      "sha256": "2e287bc7dd74637ecbd95318c484657c5869be183699874750e00a6cc9844294",
+      "bytes": 416484
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/middle_link_0.STL",
+      "sha256": "f643cbfa8de62f1c1262944e96abfb99edde67592885583bbbf625aebd40e0b9",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/middle_link_1.STL",
+      "sha256": "51497a7a11c7d298d43daa6d76f266c29f634ecfc3e610a2e01fbf67a925c4fd",
+      "bytes": 182984
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/palm.STL",
+      "sha256": "0edddfa282d3672e6e087dae3f5c11ffccb4f4a72d9f3f9ce286fa9781ad461c",
+      "bytes": 1472384
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/ring_link_0.STL",
+      "sha256": "7edbce94cb30b95fa42d04cfb74475bf4baa88fdfe4f7a5db5edf8920ef3b089",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/ring_link_1.STL",
+      "sha256": "083b82b3cc384fc60f276980176a251d9c7ed96332ba74dde9b0e6aac92bd5df",
+      "bytes": 334784
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/thumb_link_0.STL",
+      "sha256": "f6cddb7367cc57b1e62b71386d8faad66d19f1e63bbb11dba01e045a9e03d6ad",
+      "bytes": 46884
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/thumb_link_1.STL",
+      "sha256": "5061f72317682a6f311a262963721bdf502c340de4a77f3759c8dfc74f16dc02",
+      "bytes": 921984
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/thumb_link_2.STL",
+      "sha256": "db9a53712ee915ad728b88334e8be957288483997780b56a44675f478b2aec25",
+      "bytes": 483284
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/meshes/thumb_link_3.STL",
+      "sha256": "440b44eb1aeb227e6bffcb38c1be78f9a4c2796e442535fad3773185a7473126",
+      "bytes": 155584
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/.asset_hash",
+      "sha256": "759f351d614cde2a39d46e2fd81ec79700b08061bfefbc205f75bbd1c266bf46",
+      "bytes": 32
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/config.yaml",
+      "sha256": "f3337399750beeb2649cd71d50c18cf270f0f97e46e0711b3c1e4f2e068a73d7",
+      "bytes": 651
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/configuration/inspirehand_right_base.usd",
+      "sha256": "3a71429681c9f3409ffe31b36963eb61bb05b3614851cd3b55ab26e4193e0308",
+      "bytes": 8646250,
+      "git_lfs_pointer_sha256": "c3853b4e6e9968aa9a4eb83d3cf09c5aef22b805e9db77d02bd8479297d93d5b",
+      "git_lfs_oid": "3a71429681c9f3409ffe31b36963eb61bb05b3614851cd3b55ab26e4193e0308"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/configuration/inspirehand_right_physics.usd",
+      "sha256": "0c34f3c631a7beba7436a66701829af315cbacbdbcc1a8e73ffcb1811d166823",
+      "bytes": 6843,
+      "git_lfs_pointer_sha256": "0ccddbec06d8e88e30e0224aaa97ea523e2e716fe22a115b9848b25e23f2a2d7",
+      "git_lfs_oid": "0c34f3c631a7beba7436a66701829af315cbacbdbcc1a8e73ffcb1811d166823"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/configuration/inspirehand_right_robot.usd",
+      "sha256": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d",
+      "bytes": 2148,
+      "git_lfs_pointer_sha256": "2f9983e5ed9717011b4350ef054beee13fd4a44427b02640139db3ed33ceeb06",
+      "git_lfs_oid": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/configuration/inspirehand_right_sensor.usd",
+      "sha256": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e",
+      "bytes": 657,
+      "git_lfs_pointer_sha256": "6d937a39003b8737b144c28ef3eab9848eb02ae9947dd7965efce0712bfe8259",
+      "git_lfs_oid": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right/inspirehand_right.usd",
+      "sha256": "5144f386758d58d141de47b3eb716e90512fdc414d4e0d3edcf53f389887ea5c",
+      "bytes": 2114,
+      "git_lfs_pointer_sha256": "9350500eff3c1556273e82c6edb1a11eb5a873eeb64bc5fe13a143b2d8278603",
+      "git_lfs_oid": "5144f386758d58d141de47b3eb716e90512fdc414d4e0d3edcf53f389887ea5c"
+    },
+    {
+      "path": "fr3_inspirehand/backups/calibrated_2026-09-08/urdf/inspirehand_right.urdf",
+      "sha256": "2edbedbf9a76e0a72d4a362efca9c3daf59268d13e8c0429feef01dd5441d0e6",
+      "bytes": 15020
+    },
+    {
+      "path": "fr3_inspirehand/build_fr3_inspirehand.py",
+      "sha256": "2176063ea2477ba08a16320353c4fe95d0e15553176a86351ecb4dfb50a36ef2",
+      "bytes": 21504
+    },
+    {
+      "path": "fr3_inspirehand/configuration/fr3_robot_schema.usd",
+      "sha256": "605dcf77d193bde0d19bb6cc5c7f355a3245cef1368a885a8002f12cf346111f",
+      "bytes": 3060,
+      "git_lfs_pointer_sha256": "9e3afe2baf8c658ac7b2aea24400aa5dc1617afbcc729e37b297a065a0f99f5d",
+      "git_lfs_oid": "605dcf77d193bde0d19bb6cc5c7f355a3245cef1368a885a8002f12cf346111f"
+    },
+    {
+      "path": "fr3_inspirehand/fr3_inspirehand.usd",
+      "sha256": "76560c94ad2ea40ccfe46bcf7547236481fcc67639d773076cc09803636fbceb",
+      "bytes": 1896,
+      "git_lfs_pointer_sha256": "ad5e69438fc32ed5da2d22814319080d76952240cda508fe445880c35989dc1c",
+      "git_lfs_oid": "76560c94ad2ea40ccfe46bcf7547236481fcc67639d773076cc09803636fbceb"
+    },
+    {
+      "path": "fr3_inspirehand/fr3_no_hand.usd",
+      "sha256": "d3deaab8171344e355dc651774ac2cfe96282a5f196e5c3b6bfff0d34a1192c8",
+      "bytes": 17468436,
+      "git_lfs_pointer_sha256": "91ffdd2ded9993c71aea78eea717ac2085417f5dcd7499bd5d7e94d05c37d250",
+      "git_lfs_oid": "d3deaab8171344e355dc651774ac2cfe96282a5f196e5c3b6bfff0d34a1192c8"
+    },
+    {
+      "path": "fr3_inspirehand/meshes/R_base_link.STL",
+      "sha256": "39014a3ba10fc32b50a3d0585dc94a6625491c1f839d129d161ef93aceef889d",
+      "bytes": 1462784
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_index_1.STL",
+      "sha256": "507af513f9fb5e0ef793664ad8ea65d32e6becb4f2d27f19f257f94c42423f65",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_index_2.STL",
+      "sha256": "3b3a3da8dabecef018a51d2ef88d64ee4661932efe73940b23c7852d389dcf4e",
+      "bytes": 335484
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_little_1.STL",
+      "sha256": "071eebaa3ea8ee016343d2405d5e7004c759c9d6fa4ab8c1430e63cac6e21a3e",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_little_2.STL",
+      "sha256": "fbd3092021fe9d435aad74f260bf0e0f5b523a463b97ad1cc92e1503b87fa25d",
+      "bytes": 416484
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_middle_1.STL",
+      "sha256": "bf6265ace7eba28d0b820a42b29621cc94f6234712eafecff04cb97c0450731b",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_middle_2.STL",
+      "sha256": "095843c5ba0f7c8cd9f6360a814f0c5cbf82c21bddc9689d410ffe81c279c4fc",
+      "bytes": 182984
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_ring_1.STL",
+      "sha256": "a3b9b988e1c82c56739aa29a92c34ee7b764bd45e0d0d345fa335610019ff71c",
+      "bytes": 411884
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_ring_2.STL",
+      "sha256": "ff34cda0d9752c9d267e4ea9cad08361ca5b77431aaec136efbbcaf455686dda",
+      "bytes": 334784
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_thumb_1.STL",
+      "sha256": "e8e22b8f4e93530aab461bc2c7f447fe9e5503b307814aa3d88b4a03c3612a30",
+      "bytes": 46884
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_thumb_2.STL",
+      "sha256": "4eb6e3c32979d2da576e85974c633d4393294279e5c55ee4f293bc6ef34f5784",
+      "bytes": 921984
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_thumb_3.STL",
+      "sha256": "134aac695d28dd40d3a3f4c1fc84ab52908f2e7036b28e6b017eebf96c124bf3",
+      "bytes": 483284
+    },
+    {
+      "path": "fr3_inspirehand/meshes/right_thumb_4.STL",
+      "sha256": "11bfe7d900654f4ececa84cdf399506c5bc2ef7882877f800de5f8931bb08f82",
+      "bytes": 155584
+    },
+    {
+      "path": "fr3_inspirehand/robot.py",
+      "sha256": "f95c4092e6b68ea1f1338bb046ff8649d5d71f1fb0bae7e94529771fe68d25ee",
+      "bytes": 10968
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/.asset_hash",
+      "sha256": "81938504101e72c675d1032c13b1cedf29c98b016bcbc103808ee355c29fd6b1",
+      "bytes": 32
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/config.yaml",
+      "sha256": "f5232a7f13fea8f3370ccf2b134b44d56d8efa7b75797930bb109c775a336ddb",
+      "bytes": 609
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/configuration/inspirehand_right_base.usd",
+      "sha256": "ee33e0909acea49649ceab3e8ab09779792ce768145f0142d1ca50d01fd5b388",
+      "bytes": 8632643,
+      "git_lfs_pointer_sha256": "7cb51bcec43a5cef82c8d063c7e963571f30b50edbb17de782fbb38a1fd88645",
+      "git_lfs_oid": "ee33e0909acea49649ceab3e8ab09779792ce768145f0142d1ca50d01fd5b388"
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/configuration/inspirehand_right_physics.usd",
+      "sha256": "a91d415bd997191984903c51f48f59965b04293d87e6ff46c5a6fc7d447b2d9c",
+      "bytes": 6949,
+      "git_lfs_pointer_sha256": "1cbf6c24a21503066f26bfb8c81850c0d1bbc9230ffe30739a6e694f243656f7",
+      "git_lfs_oid": "a91d415bd997191984903c51f48f59965b04293d87e6ff46c5a6fc7d447b2d9c"
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/configuration/inspirehand_right_robot.usd",
+      "sha256": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d",
+      "bytes": 2148,
+      "git_lfs_pointer_sha256": "2f9983e5ed9717011b4350ef054beee13fd4a44427b02640139db3ed33ceeb06",
+      "git_lfs_oid": "aa2cbd69660afbd19766e61c59c56cc6a6561c4eebf1d7412f2247e0503bc77d"
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/configuration/inspirehand_right_sensor.usd",
+      "sha256": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e",
+      "bytes": 657,
+      "git_lfs_pointer_sha256": "6d937a39003b8737b144c28ef3eab9848eb02ae9947dd7965efce0712bfe8259",
+      "git_lfs_oid": "1504539a4269c890d527688f27ee3e3f732a3b0f1db18572091caa798bedd65e"
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right/inspirehand_right.usd",
+      "sha256": "1ea3bf586f040eb2d303b0927ad1164c3535d5a3a8b1c0e561bd53e8833270e2",
+      "bytes": 2097,
+      "git_lfs_pointer_sha256": "f05f854050760cfdb97bd67f2c44fc06526ba28b2c89e33900905421fd3bd6a5",
+      "git_lfs_oid": "1ea3bf586f040eb2d303b0927ad1164c3535d5a3a8b1c0e561bd53e8833270e2"
+    },
+    {
+      "path": "fr3_inspirehand/urdf/inspirehand_right.urdf",
+      "sha256": "fc951d700ccef1a54e87b39c86dc920ca5fb9630bf6028cb11df8277f1c2ff86",
+      "bytes": 14821
+    },
+    {
+      "path": "global_pose_settings/README.md",
+      "sha256": "a107935dab746d22742f6e5411bc73dc96bd7f37298d7869fe03fba492f5447c",
+      "bytes": 12771
+    },
+    {
+      "path": "global_pose_settings/initial_pose.yaml",
+      "sha256": "f2e299f9a0ab012ce8ec8ec44c74d6973af2c17b5b82cec6e66f4f7c65e56eca",
+      "bytes": 3397
+    },
+    {
+      "path": "global_pose_settings/relative_pose/franka_nominal.yaml",
+      "sha256": "41425ce6d30181a7831e3667d3f802c8e84836b9bb887ad13220b7538eba08d1",
+      "bytes": 721
+    },
+    {
+      "path": "global_pose_settings/relative_pose/measurement_0817.yaml",
+      "sha256": "16619f8b5f71c03c63fe385f9563fa204d3c53ff476f28223507db9d76be51b6",
+      "bytes": 250
+    },
+    {
+      "path": "global_pose_settings/relative_pose/nominal.yaml",
+      "sha256": "92b4d90bec8113759b2fa281dd96bc95de703aaee642c09010d3938471ed45ae",
+      "bytes": 269
+    },
+    {
+      "path": "global_pose_settings/threading_release_start_pose_franka.yaml",
+      "sha256": "4414f4ef8c91ed52b3196c5069c3c281bf49d563b9ca551dc8b68659ffd9c677",
+      "bytes": 2406
+    },
+    {
+      "path": "global_pose_settings/waypoints_pickup_threading_handover.yaml",
+      "sha256": "2cccaf2b8870edda49c7d2fb4e0523c903e07e23869c49aef57c2da753612b72",
+      "bytes": 912
+    },
+    {
+      "path": "global_pose_settings/waypoints_release_and_reset_franka.yaml",
+      "sha256": "40bd6e3a8eeeada87f3b4544ebdede1e17a9c0b46789aba8e4e918229bbf20e5",
+      "bytes": 7937
+    },
+    {
+      "path": "nut_bolt/README.md",
+      "sha256": "46f5f3256559b28e762869c1b0be857f33e515a714b0ce05c4602851babdf59f",
+      "bytes": 1564
+    },
+    {
+      "path": "nut_bolt/author_visual_materials.py",
+      "sha256": "cb5ac0b7062ae7bf3add7308e65f46b64e3cc9b9f6e493257276853831a6c567",
+      "bytes": 3414
+    },
+    {
+      "path": "nut_bolt/m24/M24X35.usd",
+      "sha256": "993faab6babe37537efcb1dc4103ac920bac633d90c7c8eb4c850d1e3271b55a",
+      "bytes": 2877534,
+      "git_lfs_pointer_sha256": "611bb9ae608ecb53a75a3a4a6f418de1adf864274e014bf466c2c036eb7cedba",
+      "git_lfs_oid": "993faab6babe37537efcb1dc4103ac920bac633d90c7c8eb4c850d1e3271b55a"
+    },
+    {
+      "path": "nut_bolt/m24/M24_bolt35_sdf.usd",
+      "sha256": "42c7333b287191c27bc6699c05bba19242ef6c2b435298c81b1929b782876400",
+      "bytes": 450340,
+      "git_lfs_pointer_sha256": "fda5a949b4439f091175a3110967644b9caab9cdc8cc88453dc21fe59ead3eae",
+      "git_lfs_oid": "42c7333b287191c27bc6699c05bba19242ef6c2b435298c81b1929b782876400"
+    },
+    {
+      "path": "nut_bolt/m24/M24_nut.usd",
+      "sha256": "5319999dfdbaeba4f052929734cae2c27d12c66413e30b8787f9478c6e0d063c",
+      "bytes": 2973056,
+      "git_lfs_pointer_sha256": "c72cb9b9a9212fd294a08f7bd4b2fb636e04f044f244d4974a457eedf4f77423",
+      "git_lfs_oid": "5319999dfdbaeba4f052929734cae2c27d12c66413e30b8787f9478c6e0d063c"
+    },
+    {
+      "path": "nut_bolt/m24/M24_nut_sdf.usd",
+      "sha256": "36e6282e3f5c54623e614f63c89dabf3202e62f1597c2cfb78bee4ac659f2375",
+      "bytes": 248671,
+      "git_lfs_pointer_sha256": "7a0574a39d0a452b53f8b99fffd54fec84298d30cfe4f5e153419d660c206f40",
+      "git_lfs_oid": "36e6282e3f5c54623e614f63c89dabf3202e62f1597c2cfb78bee4ac659f2375"
+    },
+    {
+      "path": "nut_bolt/m24/README.md",
+      "sha256": "da5fe56ed0b926d00eee0175aeae542f6b00c065cc8beb0994470fe41fc6e991",
+      "bytes": 3319
+    },
+    {
+      "path": "nut_bolt/m30/M30X35.usd",
+      "sha256": "61cbea094e62b41b415799554aab93f06da862a2db9af57468a4939b926f81de",
+      "bytes": 3319659,
+      "git_lfs_pointer_sha256": "0c442dd577973b3b9f1192914580de50e48585a42bd11c7ba85d9c6c86d9a647",
+      "git_lfs_oid": "61cbea094e62b41b415799554aab93f06da862a2db9af57468a4939b926f81de"
+    },
+    {
+      "path": "nut_bolt/m30/M30_bolt35_sdf.usd",
+      "sha256": "b12b9beb494d99a3b6d43a7a83520acca7859e44d6d992faa48365711d571d55",
+      "bytes": 443359,
+      "git_lfs_pointer_sha256": "ff03d1ba8c31a2ec526ce520a80824275713804ce8a61bd31f9dcad5b0974c78",
+      "git_lfs_oid": "b12b9beb494d99a3b6d43a7a83520acca7859e44d6d992faa48365711d571d55"
+    },
+    {
+      "path": "nut_bolt/m30/M30_nut.usd",
+      "sha256": "f94db96f285985c2a248ca8026b63a42e64a1cdbd3a6082cf7c8336b4be14197",
+      "bytes": 2943571,
+      "git_lfs_pointer_sha256": "6d26fd12b1d33aea35a553a7139bcc4e6c992c5378264999abd95e8c40a5bc55",
+      "git_lfs_oid": "f94db96f285985c2a248ca8026b63a42e64a1cdbd3a6082cf7c8336b4be14197"
+    },
+    {
+      "path": "nut_bolt/m30/M30_nut_sdf.usd",
+      "sha256": "50369fe7d0941958f5e72c9b27709ea2146650fd5971cf9da7c57fbf9d421898",
+      "bytes": 248688,
+      "git_lfs_pointer_sha256": "44471dd2465245ef2abde406dfc9d50e0b20b27ffecfa928f9ae299c453ea002",
+      "git_lfs_oid": "50369fe7d0941958f5e72c9b27709ea2146650fd5971cf9da7c57fbf9d421898"
+    },
+    {
+      "path": "nut_bolt/m36/M36X35.usd",
+      "sha256": "e596fb228c22efa7fd0824be59d1360069d8e8c2bc00c693f9a0f7996ce80d0e",
+      "bytes": 3560974,
+      "git_lfs_pointer_sha256": "a63785854fd66d323a06ace4ba18fa25a515388d01fb2a1aa88fc6e568af9cc4",
+      "git_lfs_oid": "e596fb228c22efa7fd0824be59d1360069d8e8c2bc00c693f9a0f7996ce80d0e"
+    },
+    {
+      "path": "nut_bolt/m36/M36_bolt35_sdf.usd",
+      "sha256": "b66d09db2d829e2dcd5ac366e9a37844a38c1219acc5c06ad004a87f6a75477f",
+      "bytes": 443213,
+      "git_lfs_pointer_sha256": "c457e11c1a81682b570bd91e76682ab9662c87acf721d07cf0b38d46bdd24f08",
+      "git_lfs_oid": "b66d09db2d829e2dcd5ac366e9a37844a38c1219acc5c06ad004a87f6a75477f"
+    },
+    {
+      "path": "nut_bolt/m36/M36_nut.usd",
+      "sha256": "ed1a6bdf3700a11967b96bda45fdb3c54ba17ce84640f431e6c7da4ee4192e46",
+      "bytes": 2952360,
+      "git_lfs_pointer_sha256": "6026f6db1589d8cca187b6e06620d765067662b6b847c6fd9907318288c774dc",
+      "git_lfs_oid": "ed1a6bdf3700a11967b96bda45fdb3c54ba17ce84640f431e6c7da4ee4192e46"
+    },
+    {
+      "path": "nut_bolt/m36/M36_nut_sdf.usd",
+      "sha256": "6057f8054f9539fd6cfcfd4767f39143f9876307e84a63e389f3f351a73672f9",
+      "bytes": 249191,
+      "git_lfs_pointer_sha256": "6173523a7c02557912c968fc650fceea2c35b40bc27067973923d019c76c3d93",
+      "git_lfs_oid": "6057f8054f9539fd6cfcfd4767f39143f9876307e84a63e389f3f351a73672f9"
+    },
+    {
+      "path": "table/README.md",
+      "sha256": "6032e2b325a6a433c6b7c020433e98c1441cec36f66a6940a36343ad7ac4c30c",
+      "bytes": 1555
+    },
+    {
+      "path": "table/author_lab_bench_table.py",
+      "sha256": "af3eb66869a3f9999a319f7d8cb0829d4c0454487432e29b429c48d2c3710df8",
+      "bytes": 9836
+    },
+    {
+      "path": "table/author_walnut_table.py",
+      "sha256": "c054e3c1a6a2c472af9a3062a559857d7cd700a4a5f19e379630cf843c18f981",
+      "bytes": 7170
+    },
+    {
+      "path": "table/lab_bench_60x80.usd",
+      "sha256": "e8a32c99053960d69faa9ac93492f53f0bb9deb22794c1e7ab449758e93bd306",
+      "bytes": 3511,
+      "git_lfs_pointer_sha256": "24551c5113e4826a67ea96e1f329a409fa463c4145559baae87c7f2bdd475d07",
+      "git_lfs_oid": "e8a32c99053960d69faa9ac93492f53f0bb9deb22794c1e7ab449758e93bd306"
+    },
+    {
+      "path": "table/textures/walnut_albedo.png",
+      "sha256": "46bdaa47d3aa598f622a64b64d38d4ca417b5b63a681e14a5b7fd809e94d97b5",
+      "bytes": 1447203
+    },
+    {
+      "path": "table/walnut_table.usd",
+      "sha256": "ee9522b3504975d9d634e91746b1ae3aafe2910898cf8a97ef626ba907282527",
+      "bytes": 3417,
+      "git_lfs_pointer_sha256": "e84495a97ed90f6861d7bf8d17bd21a3741ad322cfe08e505f96fe2517c8cf50",
+      "git_lfs_oid": "ee9522b3504975d9d634e91746b1ae3aafe2910898cf8a97ef626ba907282527"
+    }
+  ],
+  "status": "source_asset_bundle_only_not_a_mujoco_conversion",
+  "git_lfs_payloads_materialized": 37
+}

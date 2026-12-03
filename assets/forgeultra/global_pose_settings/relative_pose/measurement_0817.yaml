@@ -1,0 +1,14 @@
+schema_version: 1
+name: measurement_0817
+
+# Calibrated bench frame measured on 2026-08-17.
+robot_base:
+  position_m: [1.2, 0.0, 0.68]
+
+table:
+  center_xy_m: [0.55, 0.0]
+  surface_z_m: 0.55
+  ground_z_m: 0.0
+
+bolt:
+  base_position_m: [0.6, 0.0, 0.61]

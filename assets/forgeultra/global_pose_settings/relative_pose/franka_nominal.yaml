@@ -1,0 +1,20 @@
+schema_version: 1
+name: franka_nominal
+
+# Franka FR3 workcell (2026-09-09 bench spec): robot vertical axis 46.5 cm from
+# the near table ledge, 60 x 80 cm table with the 60 cm edge facing the robot,
+# table top level with the FR3 base mounting origin.
+# TG2 nominal-frame conventions kept: tabletop = z 0, robot at x 1.2 facing -x,
+# so near ledge x = 0.735 and the 0.8 m table depth puts the center at x = 0.335.
+# The robot root/base and tabletop are both z = 0; joint 1 is 0.333 m above
+# them. The ground plane is the 0.75 m tabletop/base mounting height.
+robot_base:
+  position_m: [1.2, 0.0, 0.0]
+
+table:
+  center_xy_m: [0.335, 0.0]
+  surface_z_m: 0.0
+  ground_z_m: -0.75
+
+bolt:
+  base_position_m: [0.61, 0.0, 0.05]

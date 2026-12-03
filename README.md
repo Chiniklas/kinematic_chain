@@ -61,6 +61,54 @@ supported definition. Default output is `analysis/` beside a definition. Mechani
 Use `--output-dir DIR` for one definition, `--finger NAME` to narrow its targets,
 or pass several files/a directory tree.
 
+The simplified right-hand 3D model is `assets/human_hand.xml`. The visualization
+entry point lives in `tests/`; it builds the XML from the recorded lengths and
+keeps unmeasured transverse placement in `assets/human_hand_layout.yaml`.
+
+```bash
+python tests/visualize_human_hand.py             # Interactive MuJoCo viewer
+python tests/visualize_human_hand.py --render    # Save the 3D demonstration
+python tests/visualize_human_hand.py --check     # Verify segment lengths, no window
+```
+
+Rendered views and the measurement analysis are saved under
+`designs/mechanism_3/nominal/human_measurement/`.
+
+The human viewer opens its right sidebar: **Control** contains independent finger
+curl sliders and joint-marker visibility; **Joint** edits individual hinges.
+The thumb follows the extracted Inspire MJCF: longitudinal base rotation/opposition
+and three flexion hinges coupled 1:1:0.8 (two independent thumb DOFs).
+The thumb rotation slider uses degrees relative to the palm plane: **0° open
+(parallel)** to **90° closed/opposed (perpendicular)**. Both sliders and manual
+edits respect the joint ranges. Human thumb phalanx lengths remain 30/40 mm. Larger charcoal spheres sit at the actual joint pivots, with thin hinge
+axes attached to the same bodies. They use normal depth occlusion and do not move with the camera. Back/palm views use a consistent
+right-hand convention; positive flexion bends toward the palm. Manual edits persist.
+
+Additional hand entries:
+
+```bash
+python tests/visualize_leap_hand.py              # 16-actuator LEAP Hand
+python tests/visualize_leap_hand.py --check      # Stepped control validation
+python tests/visualize_inspire_hand.py           # Existing extracted 6-control MJCF
+python tests/visualize_tiangong_upperbody.py      # Existing upper-body MJCF
+```
+
+`assets/leap_hand/` contains pinned upstream Menagerie files and their MIT license;
+its `analysis/` records the control tests. The Inspire hand is extracted directly
+from the existing `tiangong_infra_ws` half-body XML, without USD/URDF conversion:
+
+- `assets/inspire_hand/right_hand.xml`: six independent hand controls; source
+  transforms, gains, ranges and mimic couplings retained.
+- `assets/tiangong_upperbody/upperbody.xml`: the supplied upper body (head and
+  right arm articulated, left arm static), with only its mesh lookup path changed.
+- `assets/tiangong2pro/meshes/`: shared verified STL payloads;
+  `assets/tiangong2pro/source.json` records source revision and hashes.
+
+Both entries accept `--check`, `--render` and `--smoke-seconds`. They load the MJCF
+files directly and never rebuild from USD. The stopped draft USD converter has
+been removed from the active source tree. `assets/forgeultra/` remains a separate
+historical source bundle, not the active Inspire visualization asset.
+
 ## Continue optimization from V7
 
 ```bash
