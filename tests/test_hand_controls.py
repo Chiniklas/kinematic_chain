@@ -166,26 +166,24 @@ class HandControlsTests(unittest.TestCase):
         controls.reset()
         self.assertAlmostEqual(data.qpos[cmc], model.joint("thumb_cmc").range[0])
 
-    def test_thumb_stays_clear_of_main_palm_across_control_range(self):
+    def test_thumb_attaches_directly_to_palm_and_distal_links_stay_clear(self):
         model, data = self.model, self.data
         controls = FingerControls(model, data)
-        hand_rotation = data.body("right_hand").xmat.reshape(3, 3).T
-        def vertices_in_hand(name):
-            geom = model.geom(name)
-            mesh = model.geom_dataid[geom.id]
-            start, count = model.mesh_vertadr[mesh], model.mesh_vertnum[mesh]
-            points = model.mesh_vert[start:start + count] @ data.geom_xmat[geom.id].reshape(3, 3).T + data.geom_xpos[geom.id]
-            return points @ hand_rotation.T
-        palm_bottom = vertices_in_hand("palm")[:, 2].min()
-        # Separation of actual mesh vertices by the palmar plane is a
-        # conservative clearance check, independent of collision filtering.
-        for rotation in np.linspace(0., 1., 25):
+        self.assertNotIn("thumb_socket", [model.geom(i).name for i in range(model.ngeom)])
+        root = model.body("thumb_cmc_body")
+        self.assertEqual(root.parentid[0], model.body("right_hand").id)
+        palm = model.geom("palm").id
+        for rotation in np.linspace(0., 90., 25):
             for flexion in np.linspace(0., 1., 25):
-                data.ctrl[controls.rotation_control] = rotation * 90.
+                data.ctrl[controls.rotation_control] = rotation
                 data.ctrl[model.actuator("thumb_flexion").id] = flexion
                 controls.update()
-                for name in ("thumb_base_visual", "thumb_metacarpal_shape", "thumb_proximal_shape", "thumb_distal_shape"):
-                    self.assertLess(vertices_in_hand(name)[:, 2].max(), palm_bottom - .0015)
+                # The adjacent root skin must meet the palm throughout motion.
+                root_distance = mujoco.mj_geomDistance(model, data, model.geom("thumb_base_visual").id, palm, 1., None)
+                self.assertLessEqual(root_distance, 1e-6)
+                for name in ("thumb_metacarpal_shape", "thumb_proximal_shape", "thumb_distal_shape"):
+                    distance = mujoco.mj_geomDistance(model, data, model.geom(name).id, palm, 1., None)
+                    self.assertGreaterEqual(distance, -1e-6, (rotation, flexion, name))
 
     def test_leap_position_actuators_track_small_steps_under_gravity(self):
         for side in ("right", "left"):

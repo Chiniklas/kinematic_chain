@@ -17,18 +17,16 @@ finger_breadths_mm:
   ring: 18.0
   little: 16.0
 thumb:
-  # Robot-style kinematics; mounting/bridge dimensions below are illustrative.
+  # Robot-style kinematics; placement and breadths below are illustrative.
   reference_xml: inspire_hand/right_hand.xml
   # Thumb flexion-plane angle to the palm: parallel open, perpendicular closed.
   rotation_plane_range_deg: [0.0, 90.0]
-  cmc_position_mm: [-70.0, 15.0, -32.0]
-  socket_size_mm: [20.0, 20.0, 28.0]
-  socket_offset_mm: [0.0, -3.0, 10.0]
+  # Direct attachment at the palm radial/palmar surface; no spacer geometry.
+  cmc_position_mm: [-70.0, 8.0, -22.0]
   metacarpal_length_mm: 40.0
   breadth_mm: 20.0
   metacarpal_depth_mm: 16.0
-  mount_breadth_mm: 16.0
-  mount_depth_mm: 12.0
+  base_radius_mm: 6.0
 corner_radius_mm: 3.0
 mesh_corner_samples: 5
 joint_marker_radius_mm: 2.4

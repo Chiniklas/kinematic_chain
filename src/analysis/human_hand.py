@@ -149,9 +149,6 @@ def build_model_xml(root: Path):
     wrist = layout["wrist"]
     block(palm_body, "wrist", (wrist["length_mm"], wrist["breadth_mm"], wrist["depth_mm"]),
           (-palm_length - wrist["rear_extension_mm"], layout["palm_lateral_center_mm"], -palm_depth / 2), "0.93 0.69 0.53 1")
-    block(palm_body, "thumb_socket", layout["thumb"]["socket_size_mm"],
-          np.asarray(layout["thumb"]["cmc_position_mm"]) + layout["thumb"]["socket_offset_mm"],
-          "0.97 0.75 0.59 1")
     # Adapt the Inspire serial chain to a palm-relative 0–90 degree opposition.
     thumb_record = next(row for row in records if row["finger"] == "thumb")
     offsets = thumb_chain["offsets"]
@@ -171,12 +168,19 @@ def build_model_xml(root: Path):
         across /= np.linalg.norm(across)
         normal = np.cross(direction, across)
         orientation = np.column_stack((direction, across, normal))
-        if i < 2:
-            breadth = layout["thumb"]["mount_breadth_mm"] if i == 0 else layout["thumb"]["breadth_mm"]
-            depth = layout["thumb"]["mount_depth_mm"] if i == 0 else layout["thumb"]["metacarpal_depth_mm"]
+        if i == 0:
+            # A rounded joint base meets the palm directly, without a box spacer.
+            ET.SubElement(body, "geom", name="thumb_base_visual", type="capsule",
+                          fromto=vector([0., 0., 0., *(bone / 1000)]),
+                          size=str(layout["thumb"]["base_radius_mm"] / 1000), rgba="0.97 0.75 0.59 1")
+            parent = body
+            continue
+        if i == 1:
+            breadth = layout["thumb"]["breadth_mm"]
+            depth = layout["thumb"]["metacarpal_depth_mm"]
             colour = "0.97 0.75 0.59 1"
             radius = layout["corner_radius_mm"]
-            geom_name = "thumb_base_visual" if i == 0 else "thumb_metacarpal_shape"
+            geom_name = "thumb_metacarpal_shape"
         else:
             segment = "proximal" if i == 2 else "distal"
             breadth = layout["thumb"]["breadth_mm"] * (1 if i == 2 else .75)
