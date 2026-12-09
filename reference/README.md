@@ -9,3 +9,8 @@ and V8 design. Its README and topology note are historical source documents;
 commands and requests inside them describe that original project state.
 
 The recovered history remains under `docs/design_history/`.
+
+See [the side-by-side comparison](comparison/README.md) for the actual original
+and V8 geometry, matching body colors, and an animation isolating the different
+grounded body. The comparison can be regenerated with
+`python tools/compare_mechanisms.py`.

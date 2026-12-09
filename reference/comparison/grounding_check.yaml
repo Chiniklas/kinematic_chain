@@ -1,0 +1,5 @@
+frames_forward: 32
+maximum_reframing_length_error_mm: 1.7763568394002505e-14
+maximum_AB_fixed_point_motion_mm: 3.0935061319636416e-11
+scope: Same V8 index dimensions on both sides; isolates grounding only. Left is not
+  original Mecha1 geometry.

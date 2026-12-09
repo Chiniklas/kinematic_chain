@@ -1,0 +1,9 @@
+mecha1,mecha2,role
+R01,A,revolute joint
+P0,B,revolute joint
+B2,C,revolute joint
+R12,D,revolute joint
+A1,E,revolute joint
+C3,F,revolute joint
+R23,G,revolute joint
+T3,H,output reference

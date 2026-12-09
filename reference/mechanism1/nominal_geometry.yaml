@@ -1,0 +1,30 @@
+source:
+  commit: 5cfa699
+  path: src/plot_linkage.py
+  sha256: c87bd07943c226385b6a5d42a5d67b3002c27848f45e17fde25bcba8db5c6e6e
+  scope: Original nominal defaults; not an optimized historical candidate.
+parameters:
+  r01:
+  - 0.0
+  - 0.0
+  link_1_length: 40.0
+  link_2_length: 24.0
+  link_3_length: 20.0
+  link_1_angle_deg: -179.657
+  link_2_angle_deg: 180.0
+  link_3_angle_deg: 178.254
+  a1_on_link_1:
+  - 34.783
+  - 8.774
+  b2_on_link_2:
+  - 4.192
+  - -10.179
+  c3_on_link_3:
+  - 3.774
+  - -9.829
+  p0_on_base:
+  - 13.892
+  - 14.251
+  base_vertex_on_base:
+  - 37.604
+  - -19.521
