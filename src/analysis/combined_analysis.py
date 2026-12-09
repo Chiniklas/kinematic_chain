@@ -104,7 +104,7 @@ def _mechanism_frame(
 
 def _distal_contact_geometry(
     objective: dict[str, Any], progress: float, distal_width_mm: float,
-    dorsal_clearance_mm: float,
+    dorsal_clearance_mm: float, surface: str = "distal_phalanx_upper_dorsal",
 ) -> tuple[Point, Point, Point]:
     lengths = objective["phalanx_lengths_mm"]
     ranges = objective["joint_flexion_ranges_deg"]
@@ -134,6 +134,9 @@ def _distal_contact_geometry(
         (distal_start[0] + distal_end[0]) / 2.0,
         (distal_start[1] + distal_end[1]) / 2.0,
     )
+    if surface == "distal_phalanx_lower_palmar":
+        normal = (-math.sin(headings[-1]), math.cos(headings[-1]))
+        contact = (contact[0] - distal_width_mm * normal[0], contact[1] - distal_width_mm * normal[1])
     return distal_start, distal_end, contact
 
 
@@ -203,7 +206,7 @@ def analyze_combined(
                 else (pose.q_deg - q_start) / q_span
             )
             distal_start, distal_end, contact = _distal_contact_geometry(
-                objective, progress, distal_width, clearance,
+                objective, progress, distal_width, clearance, output_rod.get("surface", "distal_phalanx_upper_dorsal"),
             )
             h = transform(pose.positions["h"])
             error = _fixed_contact_closure(h, contact, rod_length)
@@ -212,7 +215,7 @@ def analyze_combined(
                 contact, error, pose.max_residual_mm,
             ))
         _, _, curled_contact = _distal_contact_geometry(
-            objective, 1.0, distal_width, clearance,
+            objective, 1.0, distal_width, clearance, output_rod.get("surface", "distal_phalanx_upper_dorsal"),
         )
         curled_results = [
             (_fixed_contact_closure(

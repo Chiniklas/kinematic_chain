@@ -10,14 +10,16 @@ FINGERS = ("thumb", "index", "middle", "ring", "little")
 
 
 class FingerControls:
-    """Four independent fingers plus separate thumb flexion and rotation."""
+    """Independent finger curl and spread, plus thumb flexion and rotation."""
     def __init__(self, model, data):
         self.model, self.data = model, data
         self.groups = {}
         for name in FINGERS:
-            joints = [i for i in range(model.njnt) if model.joint(i).name.startswith(name + "_") and model.joint(i).name != "thumb_cmc"]
+            joints = [i for i in range(model.njnt) if model.joint(i).name.startswith(name + "_") and model.joint(i).name != "thumb_cmc" and not model.joint(i).name.endswith("_spread")]
             actuator = "thumb_flexion" if name == "thumb" else name + "_curl"
             self.groups[name] = (model.actuator(actuator).id, np.asarray(joints))
+        self.spreads = {name: (model.actuator(name + "_spread_deg").id, model.joint(name + "_spread").id)
+                        for name in FINGERS if name != "thumb"}
         self.rotation_control = model.actuator("thumb_rotation_deg").id
         self.cmc = model.joint("thumb_cmc").id
         self.flexion_root = model.joint("thumb_metacarpal").id
@@ -31,8 +33,8 @@ class FingerControls:
         self.previous_qpos = data.qpos.copy()
 
     def set_finger(self, name, value):
-        value = float(np.clip(value, 0, 1))
         actuator, joints = self.groups[name]
+        value = float(np.clip(value, *self.model.actuator_ctrlrange[actuator]))
         self.data.ctrl[actuator] = value
         self.data.qpos[self.model.jnt_qposadr[joints]] = self.model.jnt_range[joints, 0] + value * np.diff(self.model.jnt_range[joints], axis=1).ravel()
 
@@ -43,6 +45,9 @@ class FingerControls:
         self.remember()
 
     def reset(self):
+        for actuator, joint in self.spreads.values():
+            self.data.ctrl[actuator] = 0.
+            self.data.qpos[self.model.jnt_qposadr[joint]] = 0.
         self.data.ctrl[self.rotation_control] = np.rad2deg(self.model.jnt_range[self.cmc, 0])
         self.data.qpos[self.model.jnt_qposadr[self.cmc]] = self.model.jnt_range[self.cmc, 0]
         self.set_all(0.)
@@ -64,6 +69,13 @@ class FingerControls:
         if abs(self.data.ctrl[self.rotation_control] - self.previous_ctrl[self.rotation_control]) > 1e-10:
             self.data.qpos[cmc_address] = np.deg2rad(self.data.ctrl[self.rotation_control])
             group_edit = True
+        for actuator, joint in self.spreads.values():
+            address = self.model.jnt_qposadr[joint]
+            if abs(self.data.ctrl[actuator] - self.previous_ctrl[actuator]) > 1e-10:
+                self.data.qpos[address] = np.deg2rad(self.data.ctrl[actuator])
+                group_edit = True
+            elif edited[address]:
+                self.data.ctrl[actuator] = np.rad2deg(self.data.qpos[address])
         # A manual edit to either dependent flexion hinge moves the same
         # single flexion input, preserving both Inspire coupling equations.
         if not group_edit:
@@ -87,19 +99,21 @@ class FingerControls:
 def run_human_viewer(model, data, layout, smoke_seconds=0):
     import mujoco.viewer
     from robot_hand_viewer import managed_viewer
-    from human_hand import HAND_TO_WORLD
+    from human_hand import HAND_TO_WORLD, apply_opposition_pose
     controls = FingerControls(model, data)
-    state = {"animate": False, "start": time.monotonic(), "reset": False}
+    state = {"animate": False, "start": time.monotonic(), "reset": False, "opposition": None}
 
     def on_key(key):
         if key == 32:
             state["animate"] = not state["animate"]
             state["start"] = time.monotonic()
+        elif key in (49, 50):
+            state["opposition"] = "index" if key == 49 else "middle"
         elif key in (82, 114):
             state["reset"] = True
 
-    print("RIGHT SIDEBAR: Control = per-finger curl + joint-ball visibility; Joint = individual hinges.")
-    print("Thumb controls: rotation 0–90 degrees relative to palm plane; separate coupled metacarpal/MCP/IP flexion. Positive flexion closes toward the palm. Space: animate; R: reset. Drag: rotate; scroll: zoom.")
+    print("RIGHT SIDEBAR: Control = per-finger curl and spread + joint-ball visibility; Joint = individual hinges.")
+    print("Thumb controls: rotation 0–90 degrees relative to palm plane; separate coupled metacarpal/MCP/IP flexion. Positive flexion closes toward the palm. Space: animate; R: reset; 1: index opposition; 2: middle opposition. Drag: rotate; scroll: zoom.")
     started = time.monotonic()
     with managed_viewer(model, data, key_callback=on_key,
                                      show_left_ui=False, show_right_ui=True) as viewer:
@@ -114,7 +128,7 @@ def run_human_viewer(model, data, layout, smoke_seconds=0):
             viewer.cam.elevation = math.degrees(math.asin(-direction[2] / viewer.cam.distance))
             viewer.opt.sitegroup[:] = 0
             viewer.opt.geomgroup[3] = int(controls.show_markers)
-        print("Viewer ready: 4 finger sliders + 2 thumb controls; 16 hinges, 14 independent DOFs; joint-pivot spheres and attached axes.", flush=True)
+        print("Viewer ready: 4 curl + 4 spread sliders + 2 thumb controls; 20 hinges, 18 independent DOFs; joint-pivot spheres and attached axes.", flush=True)
         while viewer.is_running():
             viewer.sync()
             with viewer.lock():
@@ -123,6 +137,11 @@ def run_human_viewer(model, data, layout, smoke_seconds=0):
                 if state["reset"]:
                     controls.reset()
                     state.update(animate=False, reset=False)
+                if state["opposition"]:
+                    finger = state["opposition"]
+                    apply_opposition_pose(model, data, finger, layout["opposition_poses"][finger])
+                    controls.remember()
+                    state.update(animate=False, opposition=None)
                 if state["animate"]:
                     controls.set_all(.5 - .5 * math.cos((time.monotonic() - state["start"]) * math.pi / 3))
                 viewer.opt.geomgroup[3] = int(controls.show_markers)

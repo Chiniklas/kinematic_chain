@@ -4,6 +4,14 @@ handedness: right
 units: mm
 status: illustrative_3d_layout_not_measured_anatomy
 knuckle_pad_length_mm: 16.0
+# Illustrative sideways pose range; not a measured anatomical limit.
+finger_spread_range_deg: [-20.0, 20.0]
+# Maximum normalized curl commands requested by the user.
+finger_curl_max:
+  index: 0.845
+  middle: 1.0
+  ring: 1.0
+  little: 0.705
 palm_breadth_mm: 88.0
 palm_lateral_center_mm: -32.0
 finger_lateral_positions_mm:
@@ -21,12 +29,12 @@ thumb:
   reference_xml: inspire_hand/right_hand.xml
   # Thumb flexion-plane angle to the palm: parallel open, perpendicular closed.
   rotation_plane_range_deg: [0.0, 90.0]
-  # Direct attachment at the palm radial/palmar surface; no spacer geometry.
-  cmc_position_mm: [-70.0, 8.0, -22.0]
-  metacarpal_length_mm: 40.0
+  # Direct palm attachment; no separate mounting link or spacer.
+  # Shift toward the palm centre for opposition, with palmar clearance.
+  cmc_position_mm: [-66.0, -12.5, -35.0]
   breadth_mm: 20.0
   metacarpal_depth_mm: 16.0
-  base_radius_mm: 6.0
+  metacarpal_heel_mm: 5.0
 corner_radius_mm: 3.0
 mesh_corner_samples: 5
 joint_marker_radius_mm: 2.4
@@ -69,3 +77,16 @@ wrist:
   depth_mm: 22.0
   rear_extension_mm: 9.0
 joint_axis_length_mm: 10.0
+
+# Reproducible fingertip opposition poses, using only the pose controls.
+opposition_poses:
+  index:
+    thumb_rotation_deg: 69.03205652
+    thumb_flexion: 0.54707017
+    spread_deg: 1.48854907
+    curl: 0.65985164
+  middle:
+    thumb_rotation_deg: 89.96972415
+    thumb_flexion: 0.53337504
+    spread_deg: 18.9523401
+    curl: 0.76247736

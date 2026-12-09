@@ -1,5 +1,5 @@
 digit,finger,proximal_mm,middle_mm,distal_mm,total_mm,root_x_mm,root_y_mm,mount_group,mount_offset_x_mm,mount_reference_x_mm,calculated_mount_reference_x_mm,mount_reference_error_mm,straight_tip_x_mm
-1,thumb,30.0,,40.0,70.0,,,,,,,,
+1,thumb,30.0,,30.0,60.0,,,,,,,,
 2,index,40.0,25.0,25.0,90.0,0.0,,short,0.0,0.0,0.0,0.0,90.0
 3,middle,49.0,27.0,27.0,103.0,6.0,,long,-50.0,-44.0,-44.0,0.0,109.0
 4,ring,44.0,26.0,26.0,96.0,2.0,,short,0.0,2.0,2.0,0.0,98.0

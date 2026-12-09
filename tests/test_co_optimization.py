@@ -10,8 +10,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRY_POINT = ROOT / "run_optimization.sh"
-CONFIG = ROOT / "src" / "co-optimization" / "config"
+ENTRY_POINT = ROOT / "run_optimization_legacy.sh"
+CONFIG = ROOT / "src" / "co-optimization" / "config" / "mechanism2"
 VARIABLES = CONFIG / "long_ad" / "optimizable_variables.yaml"
 OBJECTIVES = CONFIG / "long_ad" / "objectives.yaml"
 NOMINAL = ROOT / "designs" / "mechanism_2" / "nominal" / "mechanism.yaml"

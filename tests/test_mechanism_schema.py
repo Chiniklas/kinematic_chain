@@ -33,7 +33,7 @@ from workspace_sweep import sweep_workspace  # noqa: E402
 NOMINAL_SOURCE = ROOT / "designs" / "mechanism_2" / "nominal"
 ABSTRACTION = NOMINAL_SOURCE / "mechanism.yaml"
 DIMENSION_CSV = NOMINAL_SOURCE / "analysis" / "abstraction" / "dimensions.csv"
-OBJECTIVES_DIR = ROOT / "src" / "co-optimization" / "config" / "objectives"
+OBJECTIVES_DIR = ROOT / "src" / "co-optimization" / "config" / "mechanism2" / "objectives"
 
 
 class MechanismSchemaTests(unittest.TestCase):
@@ -210,7 +210,7 @@ class MechanismSchemaTests(unittest.TestCase):
         }
         for finger, lengths in expected_lengths.items():
             objective_path = (
-                ROOT / "src" / "co-optimization" / "config" / "objectives"
+                ROOT / "src" / "co-optimization" / "config" / "mechanism2" / "objectives"
                 / f"{finger}.yaml"
             )
             data = apply_finger_objective(

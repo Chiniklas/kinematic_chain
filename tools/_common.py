@@ -16,7 +16,7 @@ from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG_ROOT = ROOT / "src" / "co-optimization" / "config"
+CONFIG_ROOT = ROOT / "src" / "co-optimization" / "config" / "mechanism2"
 DESIGNS = sorted(p.name for p in CONFIG_ROOT.iterdir()
                  if p.is_dir() and (p / "objectives.yaml").exists())
 

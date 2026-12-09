@@ -1,0 +1,142 @@
+availability: frozen_input_snapshot
+configuration:
+  schema_version: 1
+  design: mechanism2
+  seed_directory: designs/mechanism_2/per_finger
+  hand_definition: designs/hand.yaml
+  fixed_parameters:
+    HR4_mm: 10.0
+  initial_condition:
+    finger_flexion_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    spread_deg: 0.0
+    rod_alignment: surface_normal
+    motor_relative_angle_deg: 0.0
+  curl_limits:
+    index: 0.845
+    middle: 1.0
+    ring: 1.0
+    little: 0.705
+  objective:
+    primary: minimize_maximum_rod_tangent_component
+    rod_length_is_variable: false
+  link_bounds_mm:
+    L_ab:
+    - 8.0
+    - 45.0
+    L_bc:
+    - 15.0
+    - 100.0
+    L_cd:
+    - 12.5
+    - 45.0
+    L_de:
+    - 7.0
+    - 35.0
+    L_cg:
+    - 15.0
+    - 90.0
+    L_dg:
+    - 20.0
+    - 100.0
+    L_ef:
+    - 10.0
+    - 60.0
+    L_fg:
+    - 10.0
+    - 60.0
+    L_gh:
+    - 15.0
+    - 100.0
+    L_fh:
+    - 20.0
+    - 110.0
+  bounds_note: AE upper bound is max(60, AD + 30) mm. AD, installed phase, mount tilt and clearance remain
+    fixed. V8 bounds replace the legacy profiles to accommodate the fixed 10 mm interface.
+  short_mount_alternate_starts:
+  - - 22.0
+    - -4.0
+    - 12.0
+    - 12.0
+    - 6.0
+    - 27.0
+    - 54.0
+    - -17.0
+    - 44.0
+  - - 23.0
+    - -6.0
+    - 14.0
+    - 15.0
+    - 8.0
+    - 31.0
+    - 55.0
+    - -13.0
+    - 62.0
+  solver:
+    starts: 3
+    collocation_samples: 41
+    alignment_evaluations: 200
+    clearance_evaluations: 200
+    minimax_iterations: 200
+    validation_samples: 1001
+    coordinate_lower_bounds:
+    - 8
+    - -80
+    - 1
+    - -65
+    - 0.3
+    - -30
+    - -10
+    - -40
+    - 10
+    coordinate_upper_bounds:
+    - 45
+    - 55
+    - 55
+    - 65
+    - 55
+    - 120
+    - 110
+    - 110
+    - 145
+    maximum_input_deg: 89.0
+    collocation_clearance_mm: 0.35
+optimizer_source:
+  path: /home/chi/projects/kinematic_chain/src/co-optimization/optimizer.py
+  sha256: d74ad10696f7d924df9c6649360fef99d6f78ce460af628f59bed80d3fba9d56
+adapter_source:
+  path: /home/chi/projects/kinematic_chain/src/co-optimization/design_adapters.py
+  sha256: 08ea68951f6a4ea85a8a9806a07e61503fe5b1a3ea2bbb10c4d2a3227c50d9be
+reference_definition:
+  path: /home/chi/projects/kinematic_chain/designs/mechanism_2/per_finger/little/mechanism.yaml
+  sha256: 3e1f3a11f90c3cd0fd958ac3ea93c602ef13b6fa41464fa678234e520308b872
+anatomy:
+  path: /home/chi/projects/kinematic_chain/designs/hand.yaml
+  sha256: 242c88dea8ed141818dcc0da2e48039951b314cee4c3005d98526fdf7702eeaf
+initial_coordinate_parameters:
+- 36.568083952508275
+- -16.553196105771242
+- 18.441667191294883
+- 14.742806297228196
+- 0.773906429278458
+- 24.811336790608983
+- 34.44368370586291
+- 17.29046492014947
+- 63.187202489606655
+coordinate_order:
+- AB
+- Cx
+- Cy
+- Ex
+- Ey
+- Fx
+- Fy
+- Gx
+- Gy
+fixed_mount:
+  AD_mm: 65.10379983396894
+  tilt_deg: 11.268200503401262
+  phase_deg: -1.8307269489733156
+  dorsal_clearance_mm: 7.0

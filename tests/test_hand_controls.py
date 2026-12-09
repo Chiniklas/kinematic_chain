@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src/analysis"))
-from human_hand import apply_pose
+from human_hand import apply_pose, apply_opposition_pose
 from hand_controls import FingerControls
 from leap_hand import load_model, check_controls
 
@@ -42,8 +42,8 @@ class HandControlsTests(unittest.TestCase):
         data.qpos[model.joint("thumb_cmc").qposadr[0]] = .4
         mujoco.mj_forward(model, data)
         self.assertGreater(np.linalg.norm(data.site("thumb_mcp_site").xpos - initial), .005)
-        points = [data.site(name).xpos.copy() for name in ("thumb_mcp_site", "thumb_ip_site", "thumb_tip")]
-        np.testing.assert_allclose(np.linalg.norm(np.diff(points, axis=0), axis=1), [.03, .04], atol=1e-10)
+        points = [data.site(name).xpos.copy() for name in ("thumb_metacarpal_site", "thumb_mcp_site", "thumb_ip_site", "thumb_tip")]
+        np.testing.assert_allclose(np.linalg.norm(np.diff(points, axis=0), axis=1), [.06, .03, .03], atol=1e-10)
 
     def test_joint_balls_and_axes_stay_at_actual_pivots_from_every_view(self):
         model, data = self.model, self.data
@@ -100,7 +100,7 @@ class HandControlsTests(unittest.TestCase):
     def test_right_hand_views_and_positive_flexion_follow_the_palm_normal(self):
         model, data = self.model, self.data
         rotation = data.body("right_hand").xmat.reshape(3, 3)
-        thumb = data.site("thumb_cmc_site").xpos.copy()
+        thumb = data.site("thumb_tip").xpos.copy()
         index = data.site("index_mcp_site").xpos.copy()
         for name, sign in (("dorsal", -1), ("palmar", 1)):
             camera = data.camera(name)
@@ -116,7 +116,7 @@ class HandControlsTests(unittest.TestCase):
         from tiangong_models import load_model as load_inspire
         model = self.model
         source, _ = load_inspire("hand")
-        self.assertEqual((model.njnt, model.neq), (16, 2))
+        self.assertEqual((model.njnt, model.neq), (20, 2))
         np.testing.assert_allclose(model.eq_data[:, :5], source.eq_data[-2:, :5])
         for i, name in enumerate(("thumb_metacarpal", "thumb_mcp", "thumb_ip"), 1):
             np.testing.assert_allclose(model.joint(name).range, source.joint(f"thumb_joint_{i}").range, atol=1e-11)
@@ -170,8 +170,15 @@ class HandControlsTests(unittest.TestCase):
         model, data = self.model, self.data
         controls = FingerControls(model, data)
         self.assertNotIn("thumb_socket", [model.geom(i).name for i in range(model.ngeom)])
-        root = model.body("thumb_cmc_body")
+        root = model.body("thumb_metacarpal_body")
         self.assertEqual(root.parentid[0], model.body("right_hand").id)
+        self.assertEqual(model.joint("thumb_cmc").bodyid[0], root.id)
+        self.assertEqual(model.joint("thumb_metacarpal").bodyid[0], root.id)
+        np.testing.assert_array_equal(model.joint("thumb_cmc").pos, model.joint("thumb_metacarpal").pos)
+        skin = [model.geom(i).name for i in range(model.ngeom)
+                if model.geom(i).name.startswith("thumb_") and model.geom_group[i] != 3]
+        self.assertCountEqual(skin, ["thumb_metacarpal_shape", "thumb_proximal_shape", "thumb_distal_shape"])
+        self.assertNotIn("thumb_cmc_body", [model.body(i).name for i in range(model.nbody)])
         palm = model.geom("palm").id
         for rotation in np.linspace(0., 90., 25):
             for flexion in np.linspace(0., 1., 25):
@@ -179,11 +186,97 @@ class HandControlsTests(unittest.TestCase):
                 data.ctrl[model.actuator("thumb_flexion").id] = flexion
                 controls.update()
                 # The adjacent root skin must meet the palm throughout motion.
-                root_distance = mujoco.mj_geomDistance(model, data, model.geom("thumb_base_visual").id, palm, 1., None)
+                root_distance = mujoco.mj_geomDistance(model, data, model.geom("thumb_metacarpal_shape").id, palm, 1., None)
                 self.assertLessEqual(root_distance, 1e-6)
-                for name in ("thumb_metacarpal_shape", "thumb_proximal_shape", "thumb_distal_shape"):
+                for name in ("thumb_proximal_shape", "thumb_distal_shape"):
                     distance = mujoco.mj_geomDistance(model, data, model.geom(name).id, palm, 1., None)
                     self.assertGreaterEqual(distance, -1e-6, (rotation, flexion, name))
+
+    def test_finger_spread_is_sideways_independent_and_preserves_lengths(self):
+        model, data = self.model, self.data
+        controls = FingerControls(model, data)
+        hand_rotation = data.body("right_hand").xmat.reshape(3, 3)
+        for name, (actuator, joint) in controls.spreads.items():
+            apply_pose(model, data, 0.)
+            controls.remember()
+            before = data.qpos.copy()
+            origin = data.site(name + "_mcp_site").xpos.copy()
+            initial = hand_rotation.T @ (data.site(name + "_tip").xpos - origin)
+            for degrees in (-20., 20.):
+                data.ctrl[actuator] = degrees
+                self.assertTrue(controls.update())
+                address = model.jnt_qposadr[joint]
+                self.assertAlmostEqual(data.qpos[address], np.deg2rad(degrees))
+                other = np.arange(model.nq) != address
+                np.testing.assert_array_equal(data.qpos[other], before[other])
+                vector = hand_rotation.T @ (data.site(name + "_tip").xpos - origin)
+                self.assertAlmostEqual(vector[2], initial[2], places=10)
+                self.assertAlmostEqual(np.linalg.norm(vector), np.linalg.norm(initial), places=10)
+                self.assertAlmostEqual(np.arctan2(vector[1], vector[0]), np.deg2rad(degrees), places=10)
+                controls.set_finger(name, .7)
+                controls.update()
+                self.assertAlmostEqual(data.qpos[address], np.deg2rad(degrees))
+                controls.set_finger(name, 0.)
+                controls.update()
+            controls.reset()
+
+    def test_spread_manual_edits_limits_animation_and_reset(self):
+        model, data = self.model, self.data
+        controls = FingerControls(model, data)
+        for actuator, joint in controls.spreads.values():
+            address = model.jnt_qposadr[joint]
+            for degrees in (-100., 100.):
+                data.ctrl[actuator] = degrees
+                controls.update()
+                self.assertAlmostEqual(data.qpos[address], np.deg2rad(np.clip(degrees, -20, 20)))
+            data.qpos[address] = .12
+            self.assertTrue(controls.update())
+            self.assertAlmostEqual(data.ctrl[actuator], np.rad2deg(.12))
+            self.assertFalse(controls.update())
+        controls.set_all(.8)
+        for actuator, joint in controls.spreads.values():
+            self.assertAlmostEqual(data.qpos[model.jnt_qposadr[joint]], .12)
+        controls.reset()
+        for actuator, joint in controls.spreads.values():
+            self.assertEqual(data.qpos[model.jnt_qposadr[joint]], 0.)
+            self.assertEqual(data.ctrl[actuator], 0.)
+
+    def test_curl_caps_apply_to_sliders_scripted_poses_and_animation(self):
+        model, data = self.model, self.data
+        controls = FingerControls(model, data)
+        for name, cap in (("index", .845), ("little", .705)):
+            actuator, joints = controls.groups[name]
+            self.assertEqual(model.actuator_ctrlrange[actuator, 1], cap)
+            controls.set_finger(name, 1.)
+            self.assertEqual(data.ctrl[actuator], cap)
+            np.testing.assert_allclose(data.qpos[model.jnt_qposadr[joints]], model.jnt_range[joints, 1] * cap)
+            data.ctrl[actuator] = 100.
+            controls.update()
+            self.assertEqual(data.ctrl[actuator], cap)
+        controls.set_all(1.)
+        self.assertEqual(data.ctrl[model.actuator("index_curl").id], .845)
+        self.assertEqual(data.ctrl[model.actuator("little_curl").id], .705)
+        apply_pose(model, data, 1.)
+        self.assertEqual(data.ctrl[model.actuator("index_curl").id], .845)
+        self.assertEqual(data.ctrl[model.actuator("little_curl").id], .705)
+
+    def test_index_and_middle_opposition_presets_touch_without_interpenetration(self):
+        import yaml
+        layout = yaml.safe_load((ROOT / "assets/human_hand_layout.yaml").read_text())
+        model, data = self.model, self.data
+        for name in ("index", "middle"):
+            apply_opposition_pose(model, data, name, layout["opposition_poses"][name])
+            gap = mujoco.mj_geomDistance(model, data, model.geom("thumb_distal_shape").id,
+                                        model.geom(name + "_distal_shape").id, 1., None)
+            self.assertGreaterEqual(gap, -1e-6)
+            self.assertLessEqual(gap, 1e-5)  # 0.01 mm geometric contact tolerance.
+            self.assertTrue(np.all(data.ctrl <= model.actuator_ctrlrange[:, 1]))
+            self.assertTrue(np.all(data.ctrl >= model.actuator_ctrlrange[:, 0]))
+            for thumb in ("metacarpal", "proximal", "distal"):
+                for finger in ("proximal", "middle", "distal"):
+                    distance = mujoco.mj_geomDistance(model, data, model.geom("thumb_" + thumb + "_shape").id,
+                                                    model.geom(name + "_" + finger + "_shape").id, 1., None)
+                    self.assertGreaterEqual(distance, -1e-6, (name, thumb, finger))
 
     def test_leap_position_actuators_track_small_steps_under_gravity(self):
         for side in ("right", "left"):

@@ -372,9 +372,9 @@ def validate_abstraction(data: dict[str, Any]) -> ValidationSummary:
                     raise AbstractionError(
                         f"rod attachment {attachment['id']} must use a fixed revolute"
                     )
-                if attachment.get("surface") != "distal_phalanx_upper_dorsal":
+                if attachment.get("surface") not in {"distal_phalanx_upper_dorsal", "distal_phalanx_lower_palmar"}:
                     raise AbstractionError(
-                        f"rod attachment {attachment['id']} must use upper distal surface"
+                        f"rod attachment {attachment['id']} must use a declared distal surface"
                     )
                 if not math.isclose(
                     float(attachment.get("longitudinal_fraction", math.nan)), 0.5,

@@ -22,7 +22,7 @@ Human Thumb Phalanx Lengths
 --------------------------
 
 Digit  Finger  MCP-IP (proximal)  IP-fingertip (distal)  Total length
-1      Thumb          30                  40                 70
+1      Thumb          30                  30                 60
 
 Human Finger Phalanx Lengths for Digits 2–5
 -----------------------------------------
@@ -37,13 +37,13 @@ Notes
 -----
 
 1. The lengths in this table are human finger phalanx lengths, not exoskeleton linkage lengths such as AB, BC, or CD.
-2. The thumb model contains only the proximal and distal phalanges; the metacarpal/CMC segment is not included in this table.
+2. The thumb metacarpal/CMC segment is 60 mm. Its three joint-to-joint links are 60/30/30 mm (120 mm total); the phalanx table above excludes the metacarpal. These dimensions were specified by the user.
 3. For digits 2–5, the index finger is the reference origin: the index and ring fingers belong to the short AD group, while the middle and little fingers belong to the long AD group. The long AD group adds 50 mm to the mounting span.
 4. Thumb X/Y coordinates are not recorded yet; add them once reliable measurements from the model assembly drawing are available.
 5. Once Y coordinates for digits 2–5 are available from the model assembly drawing, replace the pending-measurement entries in the table above with the actual values.
 6. Whenever a finger-base X/Y coordinate, AD type/mounting offset, or human phalanx length changes, update this file in the same set of changes and recalculate X total.
-7. Model inputs for the phalanx lengths of digits 2–5 are in src/co-optimization/config/objectives/; the current X-offset records are in
-   designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json. The thumb dimensions of 30/40 mm are recorded in
-   designs/mechanism_2/candidates/_archive/thumb_direct/README.md and thumb_nonreturn_v1/README.md.
+7. Model inputs for the phalanx lengths of digits 2–5 are in src/co-optimization/config/mechanism2/objectives/; the current X-offset records are in
+   designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json. Current thumb dimensions are defined in
+   designs/hand.yaml. Archived thumb candidates retain their historical 30/40 mm phalanges.
 
 The separate human hand dimension definition for Mechanism 3 is in designs/hand.yaml.

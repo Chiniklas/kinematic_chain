@@ -23,8 +23,8 @@ from tensorboard_logger import TensorBoardLogger
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[1]
-DEFAULT_OBJECTIVES = HERE / "config" / "long_ad" / "objectives.yaml"
-DEFAULT_VARIABLES = HERE / "config" / "long_ad" / "optimizable_variables.yaml"
+DEFAULT_OBJECTIVES = HERE / "config" / "mechanism2" / "long_ad" / "objectives.yaml"
+DEFAULT_VARIABLES = HERE / "config" / "mechanism2" / "long_ad" / "optimizable_variables.yaml"
 MECHANISM_DIMENSION_IDS = (
     "L_ab", "L_bc", "L_cd", "L_ad", "L_ae", "L_de",
     "L_cg", "L_dg", "L_ef", "L_fg", "L_gh", "L_fh",

@@ -1,0 +1,17 @@
+- stage: alignment
+  nfev: 200
+  cost: 1.3929949264776258
+  max_angle_deg: 2.775622935217346
+  max_rod_error_mm: 0.0007924688001725855
+- stage: clearance
+  nfev: 25
+  cost: 2.9874545357622444
+  max_angle_deg: 3.6040077728705433
+  max_rod_error_mm: 0.00384478321481474
+- stage: minimax
+  success: true
+  message: Optimization terminated successfully
+  iterations: 71
+  max_angle_deg: 2.6934549117610866
+  minimum_constraint: -8.832518050283511e-14
+  closure_error_mm: 2.518873998269555e-12

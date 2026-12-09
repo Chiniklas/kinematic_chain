@@ -1,0 +1,82 @@
+status: accepted_sampled_planar
+finger: index
+version: V8
+design: mechanism2
+fixed_HR4_mm: 10.0
+curl_limit: 0.845
+validation: &id001
+  samples: 1001
+  minimum_clearance_mm: 0.35000000001845066
+  maximum_normal_deviation_deg: 0.978681243445441
+  rms_normal_deviation_deg: 0.6911771288242302
+  maximum_rod_closure_error_mm: 8.526512829121202e-14
+  initial_normal_deviation_deg: 8.142219984546647e-14
+  input_range_deg:
+  - 0.0
+  - 37.78189217778849
+  monotonic_input: true
+  minimum_circle_height_squared_mm2: 22.43512164673038
+  maximum_link_bound_violation_mm: 3.424815986363683e-12
+  intended_side: true
+  normal_requirement_passed: true
+  accepted: true
+trials:
+- start: 0
+  minimax:
+    success: true
+    message: Optimization terminated successfully
+    iterations: 142
+    max_angle_deg: 0.9763428202226141
+    minimum_constraint: -1.7124079931818415e-13
+    closure_error_mm: 3.4585667663122877e-11
+  validation: *id001
+- start: 1
+  minimax:
+    success: true
+    message: Optimization terminated successfully
+    iterations: 100
+    max_angle_deg: 0.9763428637232269
+    minimum_constraint: -6.9819636183687805e-12
+    closure_error_mm: 1.453130948902981e-10
+  validation:
+    samples: 1001
+    minimum_clearance_mm: 0.35000000006761667
+    maximum_normal_deviation_deg: 0.9786812817822058
+    rms_normal_deviation_deg: 0.6911771633395851
+    maximum_rod_closure_error_mm: 8.171241461241152e-14
+    initial_normal_deviation_deg: 0.0
+    input_range_deg:
+    - 0.0
+    - 43.95909713077526
+    monotonic_input: true
+    minimum_circle_height_squared_mm2: 48.78247656396053
+    maximum_link_bound_violation_mm: 1.7415402453480056e-11
+    intended_side: true
+    normal_requirement_passed: true
+    accepted: true
+- start: 2
+  minimax:
+    success: false
+    message: Iteration limit reached
+    iterations: 200
+    max_angle_deg: 0.9880001273410995
+    minimum_constraint: -3.079937233362029e-05
+    closure_error_mm: 0.0003144073804541847
+  validation:
+    samples: 1001
+    minimum_clearance_mm: 0.3500034973744999
+    maximum_normal_deviation_deg: 0.9876920799232742
+    rms_normal_deviation_deg: 0.697919020805537
+    maximum_rod_closure_error_mm: 1.0658141036401503e-13
+    initial_normal_deviation_deg: 8.14221998454662e-14
+    input_range_deg:
+    - 0.0
+    - 35.58366749378444
+    monotonic_input: true
+    minimum_circle_height_squared_mm2: 49.23561464346051
+    maximum_link_bound_violation_mm: 0.0
+    intended_side: true
+    normal_requirement_passed: true
+    accepted: true
+global_optimum_certified: false
+scope: Independent planar geometry; normalized ideal force gain, without calibrated actuator/contact mechanics.

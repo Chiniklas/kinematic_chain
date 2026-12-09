@@ -7,6 +7,15 @@ phalanx_widths_mm:
   proximal: 20.0
   middle: 15.0
   distal: 10.0
+# User-specified thumb joint-to-joint dimensions, palm to tip: 60/30/30 mm.
+thumb:
+  metacarpal_length_mm: 60.0
+  phalanx_lengths_mm:
+    proximal: 30.0
+    distal: 30.0
+  phalanx_depths_mm:
+    proximal: 20.0
+    distal: 10.0
 fingers:
   index:
     phalanx_lengths_mm:

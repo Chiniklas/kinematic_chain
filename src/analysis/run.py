@@ -33,6 +33,11 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
             if not (output/kind/'status.yaml').exists():analysis_status(output,kind,'not_available','No compatible shared evaluator or archived report was supplied for this historical native model.')
         return output
     data=load_abstraction(definition)
+    provenance=data.get('optimization_provenance',{})
+    if provenance and provenance.get('hand_motion_feasible') is False:
+        for kind in ('abstraction','workspace','torque'):
+            analysis_status(output,kind,'rejected_motion','The optimizer rejected this motion; no valid monotonic input sweep is available for analysis.')
+        return output
     if data['mechanism']['id']=='mechanism_3':
         from mechanism3_analysis import load_definition, analyze, draw_definition, draw_checks
         data=load_definition(definition)

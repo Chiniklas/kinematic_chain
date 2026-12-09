@@ -1,0 +1,6 @@
+model: ideal quasistatic pin-ended rod, excluding friction, backlash and gravity
+normal_gain_N_per_Nm:
+- 7.4099853023251905
+- 11.409637555232909
+minimum_effective_arm_mm: 87.64520302762472
+maximum_tangential_to_normal_ratio: 0.03826208108261135

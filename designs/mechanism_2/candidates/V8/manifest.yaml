@@ -1,0 +1,31 @@
+version: V8
+updated_at_utc: '2026-12-09T10:48:42.545317+00:00'
+design: mechanism2
+title: Fixed-interface four-finger minimax optimization
+status: accepted_sampled_planar
+configuration: /home/chi/projects/kinematic_chain/src/co-optimization/config/mechanism2/optimization.yaml
+candidates:
+  index:
+    definition: index/mechanism.yaml
+    input: index/input
+    output: index/output
+    analysis: index/analysis
+    accepted: true
+  middle:
+    definition: middle/mechanism.yaml
+    input: middle/input
+    output: middle/output
+    analysis: middle/analysis
+    accepted: true
+  ring:
+    definition: ring/mechanism.yaml
+    input: ring/input
+    output: ring/output
+    analysis: ring/analysis
+    accepted: true
+  little:
+    definition: little/mechanism.yaml
+    input: little/input
+    output: little/output
+    analysis: little/analysis
+    accepted: true

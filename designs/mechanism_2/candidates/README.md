@@ -1,6 +1,6 @@
 # Retained candidates
 
-V7 is the current starting point for the four long fingers. Every version contains
+V8 is the current fixed-10-mm optimization for the four long fingers. V7 remains the preceding geometry reference. Every version contains
 one candidate directory per finger; no wrapper YAML or preview-only candidate is
 used as the supported definition.
 
@@ -39,13 +39,16 @@ validation instead of being forced into the long-finger evaluator.
 | V4 | 2026-11-09 | thumb | Direct attachment | historical |
 | V5 | 2026-11-16 | ring, little | Length and starting-phase search | historical |
 | V6 | 2026-11-16 | thumb | Straight output, relocated pivots | historical |
-| V7 | 2026-11-17 | index, middle, ring, little | Individual finger-root offsets | current |
+| V7 | 2026-11-17 | index, middle, ring, little | Individual finger-root offsets | previous |
+| V8 | 2026-12-09 | index, middle, ring, little | Fixed 10 mm dorsal rod, straight/normal start, minimax alignment | current |
 
-V7 retains the H–R4 output rod. Its selected link lengths, rod lengths and phases
+V8 fixes H–R4 at 10 mm and preserves both revolute joints. Its input snapshots, selected dimensions, rejected trials, dense validation and ideal force-gain reports are under `V8/<finger>/`. See `V8/README.md` for results and the main optimizer command.
+
+V7 retains its historical H–R4 output rod. Its selected link lengths, rod lengths and phases
 match the active per-finger optimizer profiles. Archived numerical records remain
 unaltered in `_archive/`; the retained records reference their exact sources.
 
-Rebuild all versions from the repository root:
+Rebuild archived versions V1–V7 from the repository root:
 
 ```bash
 python tools/normalize_candidate_versions.py
@@ -53,3 +56,5 @@ python tools/normalize_candidate_versions.py
 
 Use `--version V7` to rebuild only one version. Both retained and newly optimized
 candidates use `src/candidate_io.py` and `src/analysis/run.py`.
+
+Reproduce V8 with `./run_optimization.sh --design mechanism2 --version V8 --resume --iterations 200`. The archived-version normalizer does not overwrite these newly optimized records.
