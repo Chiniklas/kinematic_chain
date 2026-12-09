@@ -4,12 +4,15 @@ Use `./run_optimization.sh` from the repository root. It runs `optimizer.py` wit
 the selected design adapter from `design_adapters.py`:
 
 ```bash
+./run_optimization.sh --design mechanism1 --version V1
 ./run_optimization.sh --design mechanism2 --version V9
 ./run_optimization.sh --design mechanism3 --finger index --version V1
 ```
 
 Activate the `kinematic-chain` environment first. Settings live in
-`config/mechanism2/optimization.yaml` and `config/mechanism3/optimization.yaml`.
+`config/mechanism1/optimization.yaml`, `config/mechanism2/optimization.yaml` and
+`config/mechanism3/optimization.yaml`. Mecha1 uses fixed AB and driven ADE;
+Mecha2/3 use fixed ADE and driven AB. All use their configured fixed HR4 interface.
 The solver uses SciPy least squares followed by constrained SLSQP. Each finger
 has its own geometry and motor schedule; no variables are shared across fingers.
 

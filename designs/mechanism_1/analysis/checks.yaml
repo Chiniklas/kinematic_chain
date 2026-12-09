@@ -1,0 +1,6 @@
+maximum_dimension_error_mm: 6.394884621840902e-14
+maximum_input_deg: 16.25
+requested_maximum_deg: 90.0
+stopped_before_singularity: true
+minimum_input_deg: -90.0
+fixed_AB_motion_mm: 0.0

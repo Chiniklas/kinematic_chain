@@ -73,13 +73,20 @@ def _attachment(data: dict[str, Any], attachment_id: str) -> dict[str, Any]:
 
 
 def _mechanism_frame(
-    positions: dict[str, Point], ad_tilt_deg: float = 0.0,
+    positions: dict[str, Point], ad_tilt_deg: float = 0.0, data: dict | None = None,
 ) -> Callable[[Point], Point]:
     """Map mechanism coordinates into the hand frame with D at the origin.
 
     The A-to-D member is placed sloping downward by ``ad_tilt_deg`` from the
     hand's horizontal axis; zero keeps the historical horizontal mount.
+    Definitions already in the hand frame (Mecha1) use their fixed mount origin
+    directly, since D is a moving point in that inversion.
     """
+    if data is not None:
+        mount = _attachment(data, 'dorsal_input_mount')
+        if mount.get('coordinate_frame') == 'hand':
+            origin = positions[mount['mechanism_node']]
+            return lambda point: (point[0]-origin[0], point[1]-origin[1])
     a, d = positions["a"], positions["d"]
     dx, dy = d[0] - a[0], d[1] - a[1]
     length = math.hypot(dx, dy)
@@ -183,7 +190,7 @@ def analyze_combined(
         row["width_mm"] for row in data["human_hand_model"]["phalanges"]
         if row["id"] == "distal_phalanx"
     ))
-    transform = _mechanism_frame(sweep.poses[0].positions, ad_tilt)
+    transform = _mechanism_frame(sweep.poses[0].positions, ad_tilt, data)
     q_start, q_end = sweep.poses[0].q_deg, sweep.poses[-1].q_deg
     q_span = q_end - q_start
     results: list[FingerCombinedResult] = []
@@ -367,7 +374,7 @@ def _draw_combined_pose(
     pose = result.mechanism_sweep.poses[index]
     sample = finger.samples[index]
     transform = _mechanism_frame(
-        result.mechanism_sweep.poses[0].positions, result.ad_tilt_deg,
+        result.mechanism_sweep.poses[0].positions, result.ad_tilt_deg, result.mechanism_data,
     )
     mechanism_positions = {
         node_id: transform(point) for node_id, point in pose.positions.items()

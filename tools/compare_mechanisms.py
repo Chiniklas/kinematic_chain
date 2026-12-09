@@ -248,7 +248,7 @@ def main():
     args = parser.parse_args()
     if args.frames < 3: parser.error('--frames must be at least three')
     output = args.output_dir.resolve(); output.mkdir(parents=True, exist_ok=True)
-    nominal = yaml.safe_load((ROOT/'reference/mechanism1/nominal_geometry.yaml').read_text())
+    nominal = yaml.safe_load((ROOT/'designs/mechanism_1/nominal_geometry.yaml').read_text())
     document = yaml.safe_load((ROOT/'designs/mechanism_2/candidates/V8/index/mechanism.yaml').read_text())
     check_connectivity(document)
     original, base_vertex = original_geometry(nominal['parameters'])

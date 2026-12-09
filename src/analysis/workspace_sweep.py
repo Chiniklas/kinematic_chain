@@ -101,9 +101,12 @@ class DistanceConstraintSolver:
         bodies = {body["id"]: body for body in data["bodies"]}
         driven_body = bodies[self.actuator["body"]]
         driven_nodes = [node_id for node_id in driven_body["nodes"] if node_id != self.pivot]
-        if len(driven_nodes) != 1:
-            raise KinematicSolveError("the actuated body must currently be a binary link")
-        self.driven = driven_nodes[0]
+        selected = self.actuator.get('driven_node')
+        if selected is None and len(driven_nodes) != 1:
+            raise KinematicSolveError("a multi-point actuated body needs an explicit driven_node")
+        if selected is not None and selected not in driven_nodes:
+            raise KinematicSolveError("driven_node must belong to the actuated body and differ from its pivot")
+        self.driven = selected or driven_nodes[0]
         if self.driven not in self.index:
             raise KinematicSolveError("the driven endpoint must be a moving node")
 

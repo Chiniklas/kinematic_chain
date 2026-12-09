@@ -49,7 +49,7 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
         write_yaml(output/'workspace/summary.yaml',summary)
         save_figure(draw_definition(data,samples),output/'abstraction/combined.png')
         save_figure(draw_checks(data,rows),output/'workspace/combined.png')
-    else:
+    elif data.get('human_hand_model'):
         available=finger_analysis_targets(data)
         selected=tuple(available) if fingers is None else fingers
         if not selected or any(f not in available for f in selected):raise ValueError('select a finger defined in the mechanism')
@@ -57,7 +57,8 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
         images=[]
         for name in selected:
             sized=apply_finger_objective(data,available[name])
-            figure,_=draw_combined_abstraction(sized);figure.canvas.draw()
+            physical = {n['id']:n['initial_position_mm'] for n in sized['nodes']} if any(a.get('coordinate_frame')=='hand' for a in sized.get('exoskeleton_attachments',[])) else None
+            figure,_=draw_combined_abstraction(sized,physical_positions=physical);figure.canvas.draw()
             images.append(np.asarray(figure.canvas.buffer_rgba()).copy());plt.close(figure)
         save_figure(compose_overview(images,data['mechanism']['name']),output/'abstraction/combined.png')
         save_figure(draw_combined_report(combined),output/'workspace/combined.png')
@@ -84,6 +85,11 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
                    'model':'mechanism gravity only','includes_hand_contact_loads':False,
                    'peak_absolute_input_torque_Nm':float(np.max(np.abs(torque.total_nm)))})
     else:analysis_status(output,'torque','not_evaluated','No mass/load model is defined; no torque values are inferred.')
+    if data['mechanism']['id']=='mechanism_1' and not data.get('human_hand_model'):
+        from mechanism1_viewer import Mechanism1Viewer
+        viewer=Mechanism1Viewer(data)
+        viewer.export(output)
+        plt.close(viewer.figure)
     return output
 
 

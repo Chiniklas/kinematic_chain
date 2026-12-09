@@ -7,13 +7,17 @@ attachment geometry and a common A–H linkage core.
 
 All three anatomical flexion angles and finger spread start at zero. The initial
 H–R4 rod is surface-normal. AD, installed phase, mount tilt and mount clearance
-are fixed. Nine initial geometry parameters determine the eleven adjustable
+are fixed for Mecha2/3. Mecha1 instead fixes AB and drives ADE about A,
+retaining its initial input phase and mount clearance. Nine initial geometry parameters determine the eleven adjustable
 core dimensions. The motor angles at the remaining collocation poses are also
 optimized. Rod length is fixed, not a design variable.
 
 For Mechanism 2, H and R4 are revolute, HR4 = 10 mm, and R4 is the dorsal distal
 midpoint. Mechanism 3 uses its own palmar interface and fixed rod length from
 `designs/mechanism_3/mechanism.yaml`.
+
+Mecha1 uses the same fixed 10 mm dorsal HR4 objective as Mecha2. Its nominal
+interactive viewer preserves the original geometry without that added connector.
 
 ## Anatomical path
 

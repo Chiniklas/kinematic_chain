@@ -1,16 +1,8 @@
-# Original design reference
+# Design comparison references
 
-`mechanism1/` is a copy of the original biomimetic finger design recovered from
-commit `5cfa699`. It contains front/back CAD views, the annotated explanation,
-the original topology specification, and the original project README.
+The original Mecha1 design has moved to `designs/mechanism_1/`. Its source CAD
+images and historical topology notes are under `designs/mechanism_1/sources/`.
 
-This is the earlier Mechanism 1 concept, separate from the current Mechanism 2
-and V8 design. Its README and topology note are historical source documents;
-commands and requests inside them describe that original project state.
-
-The recovered history remains under `docs/design_history/`.
-
-See [the side-by-side comparison](comparison/README.md) for the actual original
-and V8 geometry, matching body colors, and an animation isolating the different
-grounded body. The comparison can be regenerated with
-`python tools/compare_mechanisms.py`.
+See [the side-by-side comparison](comparison/README.md) for Mecha1 and V8,
+matching A–H labels, and an animation isolating the different grounded body.
+Regenerate it with `python tools/compare_mechanisms.py`.

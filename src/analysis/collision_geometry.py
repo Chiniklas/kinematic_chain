@@ -134,14 +134,15 @@ def _mechanism_segments(
     problem: Problem, positions: dict[str, Point], mount_exclusion_mm: float,
 ) -> tuple[tuple[str, Point, Point], ...]:
     segments: list[tuple[str, Point, Point]] = []
+    mount = next(a for a in problem.nominal_design['exoskeleton_attachments'] if a['id']=='dorsal_input_mount')['mechanism_node']
     for dimension in problem.nominal_design["dimensions"]:
         if dimension["body"] == "ground":
             continue
         first_id, second_id = dimension["nodes"]
         start, end = positions[first_id], positions[second_id]
-        if first_id == "d":
+        if first_id == mount:
             trimmed = _trim_segment_endpoint(start, end, mount_exclusion_mm, True)
-        elif second_id == "d":
+        elif second_id == mount:
             trimmed = _trim_segment_endpoint(start, end, mount_exclusion_mm, False)
         else:
             trimmed = (start, end)
@@ -154,13 +155,14 @@ def _mechanism_polygons(
     problem: Problem, positions: dict[str, Point], mount_exclusion_mm: float,
 ) -> tuple[tuple[str, tuple[Point, ...]], ...]:
     polygons: list[tuple[str, tuple[Point, ...]]] = []
+    mount = next(a for a in problem.nominal_design['exoskeleton_attachments'] if a['id']=='dorsal_input_mount')['mechanism_node']
     for body in problem.nominal_design["bodies"]:
         node_ids = body["nodes"]
         if body["kind"] == "ground" or len(node_ids) < 3:
             continue
         points = [positions[node_id] for node_id in node_ids]
-        if "d" in node_ids:
-            index = node_ids.index("d")
+        if mount in node_ids:
+            index = node_ids.index(mount)
             previous_point = points[index - 1]
             d_point = points[index]
             next_point = points[(index + 1) % len(points)]

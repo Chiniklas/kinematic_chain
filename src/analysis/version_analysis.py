@@ -44,7 +44,7 @@ def _sample_rows(name, document, combined):
     target=next(t for t in document['finger_analysis_targets'] if t['objective']['finger']==name)
     objective=SimpleNamespace(data=target)
     problem=SimpleNamespace(nominal_design=document, dorsal_clearance_mm=combined.dorsal_clearance_mm)
-    transform=_mechanism_frame(combined.mechanism_sweep.poses[0].positions,combined.ad_tilt_deg)
+    transform=_mechanism_frame(combined.mechanism_sweep.poses[0].positions,combined.ad_tilt_deg,combined.mechanism_data)
     samples=combined.fingers[0].samples
     q=np.array([s.q_deg for s in samples]);progress=np.array([s.progress for s in samples])
     h=np.array([s.h for s in samples]);r4=np.array([s.contact for s in samples])
@@ -91,7 +91,7 @@ def _sample_rows(name, document, combined):
 
 
 def _bounds(combined):
-    transform=_mechanism_frame(combined.mechanism_sweep.poses[0].positions,combined.ad_tilt_deg)
+    transform=_mechanism_frame(combined.mechanism_sweep.poses[0].positions,combined.ad_tilt_deg,combined.mechanism_data)
     points=[transform(p) for pose in combined.mechanism_sweep.poses for p in pose.positions.values()]
     points.extend([(-90,-combined.dorsal_clearance_mm-25),(0,-combined.dorsal_clearance_mm)])
     for sample in combined.fingers[0].samples:

@@ -131,13 +131,21 @@ Activate the `kinematic-chain` environment, then use the shared entry point:
 ```
 
 The main implementation is `src/co-optimization/optimizer.py`; interface adapters
-are in `src/co-optimization/design_adapters.py`. Both supplied designs share the
-A–H six-bar core. Their attachment surface, fixed rod length, required alignment
+are in `src/co-optimization/design_adapters.py`. All three supplied designs share the
+A–H six-bar connectivity; Mecha1 changes the grounded and driven bodies. Their attachment surface, fixed rod length, required alignment
 tolerance and eligibility for axial-force analysis belong to the design adapter.
 A different linkage topology needs its own kinematic adapter.
 
+Mecha1 is also selectable through `--design mechanism1` or `--design mecha1`.
+Its original design and draggable test viewer are documented in
+[`designs/mechanism_1/README.md`](designs/mechanism_1/README.md).
+Unlike Mecha2, it fixes AB and drives ADE; optimization uses the requested
+fixed 10 mm dorsal HR4 objective. The original nominal viewer has no added rod.
+
 Configurations are grouped by design:
 
+- `src/co-optimization/config/mechanism1/optimization.yaml`: fixed AB, driven
+  ADE, and the 10 mm dorsal HR4 optimization interface.
 - `src/co-optimization/config/mechanism2/optimization.yaml`: fixed 10 mm HR4,
   dorsal distal-midpoint R4, revolute H and R4, and straight/normal initialization.
 - `src/co-optimization/config/mechanism3/optimization.yaml`: palmar R4 and fixed
@@ -149,7 +157,8 @@ then minimizes the maximum rod/tangent component with fixed-length closure,
 monotonic motor motion, length bounds and hand-clearance constraints. Nine
 initial coordinate parameters derive the eleven adjustable core dimensions;
 the straight, normal starting attachment eliminates two free parameters.
-AD, mount tilt, installed crank phase and mount clearance stay fixed.
+The grounded member stays fixed: AB for Mecha1, AD within ADE for Mecha2/3.
+Mount tilt, installed input phase and mount clearance also stay fixed.
 The index curl cap is 0.845; little is 0.705; middle/ring are 1.0.
 
 Three deterministic starts are compared using 41 collocation poses and an
@@ -192,3 +201,6 @@ PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg python -m unittest discover -s tests -v
 
 [handover.md](handover.md) preserves the historical modeling rationale; this README
 and the candidate index define the current file layout.
+
+The user-supplied Mechanism 2 assembly photograph and provenance are stored in
+[`designs/mechanism_2/sources/`](designs/mechanism_2/sources/README.md).

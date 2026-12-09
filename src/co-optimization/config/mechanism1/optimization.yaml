@@ -1,0 +1,91 @@
+schema_version: 1
+design: mechanism1
+seed_directory: designs/mechanism_2/per_finger
+hand_definition: designs/hand.yaml
+fixed_parameters:
+  HR4_mm: 10.0
+initial_condition:
+  finger_flexion_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  spread_deg: 0.0
+  rod_alignment: surface_normal
+  motor_relative_angle_deg: 0.0
+curl_limits:
+  index: 0.845
+  middle: 1.0
+  ring: 1.0
+  little: 0.705
+objective:
+  primary: minimize_maximum_rod_tangent_component
+  rod_length_is_variable: false
+link_bounds_mm:
+  L_bc:
+  - 15.0
+  - 100.0
+  L_cd:
+  - 12.5
+  - 45.0
+  L_de:
+  - 7.0
+  - 35.0
+  L_cg:
+  - 15.0
+  - 90.0
+  L_dg:
+  - 20.0
+  - 100.0
+  L_ef:
+  - 10.0
+  - 60.0
+  L_fg:
+  - 10.0
+  - 60.0
+  L_gh:
+  - 15.0
+  - 100.0
+  L_fh:
+  - 20.0
+  - 110.0
+  L_ad:
+  - 8.0
+  - 80.0
+  L_ae:
+  - 8.0
+  - 110.0
+bounds_note: AB length and ground coordinates remain fixed. AD and the other moving-body
+  dimensions may vary. HR4 stays 10 mm.
+solver:
+  starts: 3
+  collocation_samples: 41
+  alignment_evaluations: 400
+  clearance_evaluations: 400
+  minimax_iterations: 350
+  validation_samples: 1001
+  coordinate_lower_bounds:
+  - 8.0
+  - -50.0
+  - -60.0
+  - -60.0
+  - -40.0
+  - -50.0
+  - -80.0
+  - -50.0
+  - -70.0
+  coordinate_upper_bounds:
+  - 80.0
+  - 110.0
+  - 90.0
+  - 100.0
+  - 110.0
+  - 150.0
+  - 110.0
+  - 140.0
+  - 130.0
+  maximum_input_deg: 120.0
+  collocation_clearance_mm: 0.35
+analysis:
+  gif_frames: 32
+  gif_fps: 8
+definition: designs/mechanism_1/mechanism.yaml
