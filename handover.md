@@ -8,9 +8,9 @@ the current output layout. The earlier optimization workflow has been removed.
 ## Design and anatomy
 
 - Mechanism 1 now lives in `designs/mechanism_1/`: fixed AB, ADE driven about A,
-  same A–H connectivity. `tests/visualize_mechanism1.py` provides a slider,
+  same A–H connectivity. `tests/visualize_mechanism.py --mechanism mecha1` provides a slider,
   draggable moving joints, playback, reset and standalone HTML export. Its
-  optimization adapter uses the explicitly selected 10 mm HR4 objective.
+  optimization adapter tracks human-like MCP/PIP/DIP downward flexion.
 
 - Mechanism 2: one-input A–H six-bar, loops A–B–C–D–A and D–G–F–E–D.
   ADE is ground; CDG and FGH are rigid ternary bodies. H–R4 is fixed at 10 mm,

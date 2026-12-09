@@ -1,0 +1,71 @@
+availability: frozen_input_snapshot
+configuration:
+  schema_version: 1
+  design: mechanism1
+  definition: designs/mechanism_1/mechanism.yaml
+  hand_definition: designs/hand.yaml
+  fixed_parameters:
+    ground_body: AB
+    input_body: ADE
+    input_joint: A
+    serial_spans: anatomical_phalanx_lengths
+  initial_condition:
+    finger_flexion_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    AD_DG_GH: horizontal_collinear
+    positive_input: clockwise
+  curl_limits:
+    index: 0.845
+    middle: 1.0
+    ring: 1.0
+    little: 0.705
+  objective:
+    primary: human_joint_flexion_tracking
+    reference: measured_joint_maxima_times_curl_progress
+    joints:
+    - A_MCP
+    - D_PIP
+    - G_DIP
+  solver:
+    starts: 3
+    collocation_samples: 61
+    validation_samples: 1001
+    fit_evaluations: 350
+    refinement_iterations: 300
+  acceptance:
+    maximum_tracking_error_deg: 5.0
+    minimum_nonadjacent_bone_clearance_mm: 2.0
+  analysis:
+    gif_frames: 32
+    gif_fps: 8
+reference_definition:
+  path: /home/chi/projects/kinematic_chain/designs/mechanism_1/mechanism.yaml
+  sha256: 469f8f4e9fa236e162f3154d00309432270f2c1f146aec2b1cdf4cb9cd70a857
+anatomy:
+  path: /home/chi/projects/kinematic_chain/designs/hand.yaml
+  sha256: 242c88dea8ed141818dcc0da2e48039951b314cee4c3005d98526fdf7702eeaf
+optimizer_source:
+  path: /home/chi/projects/kinematic_chain/src/co-optimization/human_finger_optimizer.py
+  sha256: 5d020e82addcb20daf555e9318b102ee04b9406285baa36366ac11c4ef9e7a6f
+kinematics_source:
+  path: /home/chi/projects/kinematic_chain/src/analysis/mechanism1.py
+  sha256: 723bbfe9025062b2fcd87b17ff4510a61caeb5407db92ec0755ca898769ac0bc
+coordinate_order:
+- C_local_x
+- C_local_y
+- E_x
+- E_y
+- F_local_x
+- F_local_y
+initial_parameters:
+- -5.800711996164683
+- 3.446973780710265
+- 52.110874152366776
+- 0.39368553679127816
+- -0.18928826665376453
+- -9.907250855271979
+fixed_AB:
+- -13.892
+- -14.251

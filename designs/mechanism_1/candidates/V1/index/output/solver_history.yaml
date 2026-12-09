@@ -1,0 +1,8 @@
+- stage: joint_tracking_fit
+  evaluations: 71
+  cost: 0.14443556309987016
+  success: true
+- stage: constrained_joint_tracking
+  iterations: 19
+  success: true
+  message: Optimization terminated successfully

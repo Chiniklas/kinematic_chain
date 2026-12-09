@@ -1,4 +1,4 @@
-"""Shared constrained minimax optimizer for registered planar mechanism designs."""
+"""Shared constrained optimizer for finger motion and rod-interface designs."""
 from pathlib import Path
 import sys, copy, json, time, argparse
 from datetime import datetime, timezone
@@ -11,7 +11,6 @@ import collision_geometry
 from types import SimpleNamespace
 from candidate_io import write_outputs, write_yaml, file_record
 from design_adapters import adapter_from_config
-from mechanism1 import propagate, DIMENSION_PAIRS
 DEFAULT_CONFIG = Path(__file__).with_name('config') / 'mechanism2' / 'optimization.yaml'
 CAPS = {'index': 0.845, 'middle': 1.0, 'ring': 1.0, 'little': 0.705}
 NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
@@ -43,8 +42,9 @@ class MechanismOptimizer:
         self.cap = float(self.config['curl_limits'][finger])
         self.n = n
         self.adapter = adapter_from_config(ROOT, self.config)
+        if self.adapter.name=='mechanism1':
+            raise ValueError('Use HumanFingerOptimizer for Mecha1 joint-motion synthesis')
         self.rod_length = self.adapter.rod_length_mm
-        self.is_mechanism1 = self.adapter.name == 'mechanism1'
         self.source = self.adapter.source_definition(ROOT, self.config, finger)
         hand = yaml.safe_load((ROOT / self.config['hand_definition']).read_text())
         mount = next((a for a in self.source['exoskeleton_attachments'] if a['id'] == 'dorsal_input_mount'))
@@ -69,14 +69,10 @@ class MechanismOptimizer:
         h0 = self.r4[0] + self.rod_length * self.normal[0]
         self.h0 = complex(*h0) / self.rot
         pos = {r['id']: complex(*r['initial_position_mm']) for r in self.source['nodes']}
-        self.a0 = pos['a']
-        self.b0 = pos['b']
-        self.drive_angle = np.angle(pos['d']-pos['a'])
-        first_length = self.lengths0['L_ad' if self.is_mechanism1 else 'L_ab']
+        first_length = self.lengths0['L_ab']
         self.x0 = np.array([first_length, pos['c'].real, pos['c'].imag, pos['e'].real, pos['e'].imag, pos['f'].real, pos['f'].imag, pos['g'].real, pos['g'].imag])
         self.bounds_len = {key: tuple(value) for key, value in self.config['link_bounds_mm'].items()}
-        if not self.is_mechanism1:
-            self.bounds_len['L_ae'] = (15.0, max(60.0, self.ad + 30.0))
+        self.bounds_len['L_ae'] = (15.0, max(60.0, self.ad + 30.0))
         self.qend = float(self.source.get('optimization_provenance', {}).get('terminal_input_deg', 40)) * self.cap
         self.edge_pairs = [tuple(d['nodes']) for d in self.source['dimensions'] if d['body']!='ground']
         self.plate_nodes = [b['nodes'] for b in self.source['bodies'] if b['kind']!='ground' and len(b['nodes'])>=3]
@@ -93,14 +89,6 @@ class MechanismOptimizer:
 
     def geometry(self, x):
         """Close both loops on the chosen initial branch; H stays rigid on FGH."""
-        if self.is_mechanism1:
-            initial = {'a': self.a0, 'b': self.b0,
-                'c': complex(x[1],x[2]), 'd': self.a0+x[0]*np.exp(1j*self.drive_angle),
-                'e': complex(x[3],x[4]), 'f': complex(x[5],x[6]),
-                'g': complex(x[7],x[8]), 'h': self.h0}
-            points, valid = propagate({n:(p.real,p.imag) for n,p in initial.items()}, np.r_[0.,x[9:]])
-            lengths=np.array([abs(initial[a]-initial[b]) for a,b in (DIMENSION_PAIRS[k] for k in LKEYS)])
-            return points, lengths, valid
         ab = x[0]
         c0 = complex(x[1], x[2])
         e = complex(x[3], x[4])
@@ -207,7 +195,7 @@ class MechanismOptimizer:
     def solve(self, seed=0):
         rng = np.random.default_rng(seed)
         geometry = self.x0.copy()
-        if seed and self.ad < 40 and not self.is_mechanism1:
+        if seed and self.ad < 40:
             variants = self.config['short_mount_alternate_starts']
             geometry = np.array(variants[(seed - 1) % len(variants)], float)
             geometry += rng.normal(0, 0.025, 9) * np.maximum(abs(geometry), 5)
@@ -335,8 +323,6 @@ def mechanism_document(fit, x, q, progress, report, version):
                 body.pop(key, None)
     doc['mechanism'].update(id=f'{fit.adapter.name}_{fit.finger}_{version}', name=f'{version} {fit.adapter.name} — {fit.finger}', status='accepted_sampled_planar_candidate' if report.get('accepted') else 'rejected_hard_constraint_candidate' if 'accepted' in report else 'unvalidated_initialization')
     doc['mechanism']['notes'] = ['Independent per-finger optimization; initial straight finger and surface-normal rod.', 'Input phase, AD, mount tilt and dorsal clearance retained from the reference mount.', 'Recorded normalized task progress is 0–1; anatomical curl equals task progress times curl_limit.', 'Planar sampled geometry only; no calibrated contact-force or full-hand 3D validation.']
-    if fit.is_mechanism1:
-        doc['mechanism']['notes'][1] = 'AB is fixed; ADE is driven about A. Its ground coordinates and initial drive phase stay fixed.'
     doc['human_hand_model']['nominal_flexion_deg'] = {'mcp': 0.0, 'pip': 0.0, 'dip': 0.0}
     doc = apply_finger_objective(doc, fit.objective.data)
     doc['finger_analysis_targets'] = [copy.deepcopy(fit.objective.data)]
@@ -355,7 +341,7 @@ def mechanism_document(fit, x, q, progress, report, version):
     if fit.adapter.surface == 'palmar':
         site = next((j for j in doc['human_hand_model']['joints'] if j['id'] == 'hand_distal_contact'))
         site['position_mm'][1] -= 10.0
-    provenance = {'version': version, 'optimizer': 'scipy least_squares + SLSQP constrained minimax', 'design_adapter': fit.adapter.name, 'parent_definition': str(ROOT / fit.config['definition']) if fit.is_mechanism1 else str(ROOT / fit.config['seed_directory'] / fit.finger / 'mechanism.yaml'), 'fixed_rod_length_mm': fit.rod_length, 'curl_limit': fit.cap, 'collision_free': report.get('minimum_clearance_mm', -1) >= 0, 'minimum_signed_clearance_mm': report.get('minimum_clearance_mm'), 'rod_closure_feasible': report.get('maximum_rod_closure_error_mm', 1) < 1e-05, 'maximum_rod_closure_error_mm': report.get('maximum_rod_closure_error_mm'), 'rod_closure_tolerance_mm': 1e-05, 'hand_motion_feasible': report.get('monotonic_input', False), 'prescribed_input_schedule_deg': q.tolist(), 'passive_hand_progress_schedule': progress.tolist(), 'anatomical_curl_schedule': (progress * fit.cap).tolist(), 'terminal_input_deg': float(q[-1]), 'collision_evaluation_poses': len(q), 'intended_workspace_mapping': 'exact_rod_closure_monotone_branch', 'maximum_perpendicular_deviation_deg': report.get('maximum_normal_deviation_deg'), 'promoted_to_nominal': False}
+    provenance = {'version': version, 'optimizer': 'scipy least_squares + SLSQP constrained minimax', 'design_adapter': fit.adapter.name, 'parent_definition': str(ROOT / fit.config['seed_directory'] / fit.finger / 'mechanism.yaml'), 'fixed_rod_length_mm': fit.rod_length, 'curl_limit': fit.cap, 'collision_free': report.get('minimum_clearance_mm', -1) >= 0, 'minimum_signed_clearance_mm': report.get('minimum_clearance_mm'), 'rod_closure_feasible': report.get('maximum_rod_closure_error_mm', 1) < 1e-05, 'maximum_rod_closure_error_mm': report.get('maximum_rod_closure_error_mm'), 'rod_closure_tolerance_mm': 1e-05, 'hand_motion_feasible': report.get('monotonic_input', False), 'prescribed_input_schedule_deg': q.tolist(), 'passive_hand_progress_schedule': progress.tolist(), 'anatomical_curl_schedule': (progress * fit.cap).tolist(), 'terminal_input_deg': float(q[-1]), 'collision_evaluation_poses': len(q), 'intended_workspace_mapping': 'exact_rod_closure_monotone_branch', 'maximum_perpendicular_deviation_deg': report.get('maximum_normal_deviation_deg'), 'promoted_to_nominal': False}
     doc['optimization_provenance'] = provenance
     doc['analysis'] = {'workspace_sweep': {'q_min_deg': 0.0, 'q_max_deg': float(q[-1]), 'steps': 181, 'solver_tolerance_mm': 1e-09, 'max_iterations': 200}}
     return doc
@@ -366,10 +352,8 @@ def export_record(folder, fit, x, validation, trials, version):
     initial = fit.initial_full_vector
     seed_doc = mechanism_document(fit, initial, np.r_[0.0, initial[9:]], fit.s, {}, version)
     result = {'status': 'accepted_sampled_planar' if report['accepted'] else 'rejected_hard_constraint_candidate', 'finger': fit.finger, 'version': version, 'design': fit.adapter.name, 'fixed_HR4_mm': fit.rod_length, 'curl_limit': fit.cap, 'validation': report, 'trials': trials, 'global_optimum_certified': False, 'scope': 'Independent planar geometry; normalized ideal force gain, without calibrated actuator/contact mechanics.'}
-    inputs = {'availability': 'frozen_input_snapshot', 'configuration': fit.config, 'optimizer_source': file_record(Path(__file__)), 'adapter_source': file_record(Path(__file__).with_name('design_adapters.py')), 'kinematics_source': file_record(ROOT/'src/analysis/mechanism1.py') if fit.is_mechanism1 else file_record(Path(__file__)), 'reference_definition': file_record(ROOT / fit.config['definition']) if fit.is_mechanism1 else file_record(ROOT / fit.config['seed_directory'] / fit.finger / 'mechanism.yaml'), 'anatomy': file_record(ROOT / fit.config['hand_definition']), 'initial_coordinate_parameters': initial[:9].tolist(), 'coordinate_order': ['AD' if fit.is_mechanism1 else 'AB', 'Cx', 'Cy', 'Ex', 'Ey', 'Fx', 'Fy', 'Gx', 'Gy'], 'fixed_mount': {'fixed_dimension': fit.adapter.fixed_dimension, 'fixed_length_mm': fit.lengths0[fit.adapter.fixed_dimension], 'tilt_deg': fit.problem.ad_tilt_deg, 'phase_deg': fit.problem.input_phase_deg, 'dorsal_clearance_mm': fit.mount}}
+    inputs = {'availability': 'frozen_input_snapshot', 'configuration': fit.config, 'optimizer_source': file_record(Path(__file__)), 'adapter_source': file_record(Path(__file__).with_name('design_adapters.py')), 'kinematics_source': file_record(Path(__file__)), 'reference_definition': file_record(ROOT / fit.config['seed_directory'] / fit.finger / 'mechanism.yaml'), 'anatomy': file_record(ROOT / fit.config['hand_definition']), 'initial_coordinate_parameters': initial[:9].tolist(), 'coordinate_order': ['AB', 'Cx', 'Cy', 'Ex', 'Ey', 'Fx', 'Fy', 'Gx', 'Gy'], 'fixed_mount': {'fixed_dimension': fit.adapter.fixed_dimension, 'fixed_length_mm': fit.lengths0[fit.adapter.fixed_dimension], 'tilt_deg': fit.problem.ad_tilt_deg, 'phase_deg': fit.problem.input_phase_deg, 'dorsal_clearance_mm': fit.mount}}
     inputs['fixed_mount'][fit.adapter.fixed_dimension[2:].upper()+'_mm'] = fit.lengths0[fit.adapter.fixed_dimension]
-    if fit.is_mechanism1:
-        inputs['fixed_mount']['initial_driver_angle_deg'] = float(np.rad2deg(fit.drive_angle))
     if (folder / 'analysis').exists():
         import shutil
         shutil.rmtree(folder / 'analysis')
@@ -385,6 +369,9 @@ def validate_configuration(config):
     if config.get('schema_version') != 1:
         raise ValueError('Unsupported optimization configuration version')
     adapter_from_config(ROOT, config)
+    if config['design']=='mechanism1':
+        from human_finger_optimizer import validate_finger_configuration
+        return validate_finger_configuration(config)
     expected = {'finger_flexion_deg': [0.0, 0.0, 0.0], 'spread_deg': 0.0, 'rod_alignment': 'surface_normal', 'motor_relative_angle_deg': 0.0}
     if config.get('initial_condition') != expected:
         raise ValueError('The current engine supports a straight, zero-spread, surface-normal initialization')
@@ -403,7 +390,7 @@ def validate_configuration(config):
         raise ValueError('Coordinate lower bounds must be below upper bounds')
 
 def main():
-    parser = argparse.ArgumentParser(description='Design-adaptable, fixed-interface planar mechanism optimization.')
+    parser = argparse.ArgumentParser(description='Shared planar optimization: human finger motion or fixed rod interface.')
     parser.add_argument('--design', choices=['mechanism1', 'mechanism2', 'mechanism3', 'mecha1', 'mecha2', 'mecha3'], default='mechanism2')
     parser.add_argument('--config', type=Path)
     parser.add_argument('--finger', action='append', choices=list(CAPS))
@@ -424,6 +411,9 @@ def main():
         parser.error('--starts must be positive')
     if args.iterations is not None and args.iterations < 1:
         parser.error('--iterations must be positive')
+    if design=='mechanism1':
+        from human_finger_optimizer import run_finger_optimization
+        return run_finger_optimization(config,args.version,args.output_dir,args.finger,args.starts,args.iterations,args.resume)
     if args.iterations:
         config['solver']['alignment_evaluations'] = args.iterations
         config['solver']['clearance_evaluations'] = args.iterations

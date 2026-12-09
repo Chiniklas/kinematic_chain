@@ -1,67 +1,54 @@
-# Mechanism 1
+# Mecha1 — human-like finger linkage
 
-The original design now lives here, with the same A–H labels used by Mechanism 2.
-`mechanism.yaml` is the nominal definition; `nominal_geometry.yaml` preserves the
-original dimensions from commit `5cfa699`. Original CAD views, notes and the old
-project README are preserved under `sources/` as historical material.
+See [requirements.md](requirements.md) for the current design and optimization
+contract. AB is fixed. ADE is driven about A. The three finger bodies are
+**ADE / DCG / GFH**, with anatomical spans **AD / DG / GH** and flexion joints
+**A / D / G = MCP / PIP / DIP**.
 
-AB is the fixed base. ADE is the moving input body, driven about A. The other
-members are BC, CDG, EF and FGH. The six-body, seven-revolute-joint core has two
-closed loops and one planar DOF. H is the output reference on FGH.
+The objective is coordinated, monotonic downward flexion from a horizontal,
+straight pose. Mecha1's previous HR4 objective has been replaced by direct joint
+motion tracking. Mecha2/3 retain their own rod-interface objectives.
 
-## Manipulate the original mechanism
+## Manipulate and compare mechanisms
 
-Activate the `kinematic-chain` environment, then run:
-
-```bash
-python tests/visualize_mechanism1.py
-```
-
-The script opens an interactive plot when a graphical Matplotlib backend is
-available and otherwise serves the browser manipulator locally. Use `--browser`
-to choose the browser explicitly.
-
-Drag any moving joint (including H), scrub the motor-angle slider, or use Play,
-Reset and the step buttons. Space toggles playback, R resets, and the arrow keys
-step the input. All manipulation follows the same one-DOF loop solution; A and
-B cannot be dragged. The original nominal dimensions admit a connected range
-from -90 degrees to +16.25 degrees in the default requested window. Positive
-angles are clockwise. The viewer stops before loop closure is lost.
+Activate `kinematic-chain`, then run:
 
 ```bash
-python tests/visualize_mechanism1.py --check
-python tests/visualize_mechanism1.py --html
-python tests/visualize_mechanism1.py --render
+python tests/visualize_mechanism.py --mechanism mecha1 --browser
+python tests/visualize_mechanism.py --mechanism mecha2 --browser
+python tests/visualize_mechanism.py --mechanism mecha3 --browser
 ```
 
-`--html` writes `analysis/interactive.html`, a standalone browser viewer with
-the same slider, drag and playback controls. `--render` also generates a preview,
-motion GIF and invariant checks. This viewer uses the original geometry from
-the supplied diagram, with no added HR4 rod.
-
-## Optimize Mecha1 with the selected HR4 interface
+`--design` is an alias for `--mechanism`. The browser has a mechanism selector,
+draggable moving joints, input slider, play/pause, reset and step controls.
+Mecha1 shows MCP/PIP/DIP angles and highlights the three anatomical spans.
+Choose a finger with `--finger index|middle|ring|little`. Without `--browser`,
+the script uses a native interactive plot when a graphical backend is available.
 
 ```bash
-./run_optimization.sh --design mecha1 --version V1
-# Select one finger:
-./run_optimization.sh --design mechanism1 --finger index --version V1
+python tests/visualize_mechanism.py --mechanism mecha1 --check
+python tests/visualize_mechanism.py --mechanism mecha1 --render
 ```
 
-The grouped configuration is
-`src/co-optimization/config/mechanism1/optimization.yaml`. As requested, the
-objective is the same fixed 10 mm dorsal HR4 interface used for Mecha2:
-straight finger and surface-normal rod initially, followed by worst-case
-alignment minimization with closure, monotonic input and sampled clearance
-constraints. This is separate from the historical joint-mimicking objective.
+Viewer exports go under `interactive/`. The default Mecha1 view uses the accepted
+V1 joint-motion design. `--profile original` selects the unchanged nominal
+reference, whose counter-bending behavior does not satisfy the requirements.
+The original definition is `mechanism.yaml`; its parameters and source CAD remain
+in `nominal_geometry.yaml` and `sources/`. The optimized pivots are stored in the
+candidate definitions; the source geometry is preserved.
 
-AB coordinates and length remain fixed. AD and the other moving-body dimensions
-may change; motor angles prescribe ADE rotation about A. ADE is included as a
-moving plate in collision checks. D is moving and receives no ground-mount
-exemption. The intentional mounting neighborhood is around A.
+## Optimize Mecha1
 
-The shared hand definition supplies per-finger anatomy and curl caps. The
-Mecha2 per-finger input files supply the shared hand-context schema; their core
-geometry and placement references are replaced by Mecha1's own definition.
-Results go under `candidates/<version>/<finger>/{input,output}/`, with one shared
-`candidates/<version>/analysis/` and a default GIF for accepted motion.
-Rejected motions are recorded explicitly and do not produce force predictions.
+```bash
+./run_optimization.sh --design mecha1 --version V2
+```
+
+Configuration is grouped under
+`src/co-optimization/config/mechanism1/optimization.yaml`. The optimizer fixes
+AB and anatomical AD/DG/GH lengths, adjusts auxiliary pivots C/E/F, and compares
+the actual joint flexion to the per-finger human reference. It checks monotonic
+flexion, joint limits, loop closure, branch margins and nonadjacent bone clearance.
+
+V1 contains four independently synthesized finger motions, each validated at
+1,001 poses. Frozen inputs and numerical records remain per finger; all plots,+tables and the default GIF are combined under `candidates/V1/analysis/`.
+These are sampled planar kinematic results, with no force or load prediction.

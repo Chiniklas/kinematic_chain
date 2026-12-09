@@ -1,0 +1,102 @@
+design: mechanism1
+finger: ring
+version: V1
+objective: human_joint_flexion_tracking
+status: accepted_sampled_finger_motion
+validation: &id001
+  samples: 1001
+  maximum_tracking_error_deg: 0.7439367068287623
+  rms_tracking_error_deg: 0.30692110559443453
+  end_flexion_deg:
+  - 39.0
+  - 52.00100000000157
+  - 50.00100000000697
+  target_end_flexion_deg:
+  - 39.0
+  - 52.0
+  - 50.0
+  minimum_joint_increment_deg: 0.03899999999998727
+  minimum_flexion_deg: -5.256592056381299e-14
+  maximum_curl_cap_overshoot_deg: 0.0010000000069680937
+  minimum_circle_height_squared_mm2: 22.021292557787405
+  maximum_dimension_error_mm: 3.907985046680551e-14
+  minimum_nonadjacent_bone_clearance_mm: 25.999999999999986
+  fixed_AB_motion_mm: 0.0
+  straight_start_error_deg: 5.256592056381299e-14
+  accepted: true
+trials:
+- start: 0
+  validation: *id001
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 73
+    cost: 0.08873257706401957
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 17
+    success: true
+    message: Optimization terminated successfully
+- start: 1
+  validation:
+    samples: 1001
+    maximum_tracking_error_deg: 0.7439369155057207
+    rms_tracking_error_deg: 0.30692108637862453
+    end_flexion_deg:
+    - 39.0
+    - 52.00100000000195
+    - 50.00100000002949
+    target_end_flexion_deg:
+    - 39.0
+    - 52.0
+    - 50.0
+    minimum_joint_increment_deg: 0.03899999999998727
+    minimum_flexion_deg: -2.088209482498208e-14
+    maximum_curl_cap_overshoot_deg: 0.0010000000294922984
+    minimum_circle_height_squared_mm2: 22.021291058140292
+    maximum_dimension_error_mm: 4.263256414560601e-14
+    minimum_nonadjacent_bone_clearance_mm: 25.999999999999975
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 2.088209482498208e-14
+    accepted: true
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 68
+    cost: 0.08873257706394286
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 18
+    success: true
+    message: Optimization terminated successfully
+- start: 2
+  validation:
+    samples: 1001
+    maximum_tracking_error_deg: 0.745392910362547
+    rms_tracking_error_deg: 0.3081898590911441
+    end_flexion_deg:
+    - 39.0
+    - 52.00100000001191
+    - 50.00099996713712
+    target_end_flexion_deg:
+    - 39.0
+    - 52.0
+    - 50.0
+    minimum_joint_increment_deg: 0.03899999999998727
+    minimum_flexion_deg: -5.022609048157515e-15
+    maximum_curl_cap_overshoot_deg: 0.001000000011913471
+    minimum_circle_height_squared_mm2: 22.01083004950209
+    maximum_dimension_error_mm: 2.842170943040401e-14
+    minimum_nonadjacent_bone_clearance_mm: 25.999999999999982
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 7.457664091143881e-15
+    accepted: true
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 56
+    cost: 0.08717326461849201
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 32
+    success: true
+    message: Optimization terminated successfully
+global_optimum_certified: false
+scope: Sampled planar finger joint motion; no force/load claim.

@@ -1,4 +1,4 @@
-"""Mecha1 ground/input inversion, independent loop replay and manipulator controls."""
+"""Mecha1's human-like curl, preserved original reference and common manipulator."""
 from pathlib import Path
 import os
 os.environ.setdefault('MPLBACKEND','Agg')
@@ -11,88 +11,78 @@ from matplotlib.backend_bases import MouseEvent,KeyEvent
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src/co-optimization'),str(ROOT/'src/analysis')]
-from optimizer import MechanismOptimizer,mechanism_document,validate_configuration
+from design_adapters import adapter_from_config
+from human_finger_optimizer import HumanFingerOptimizer,bone_clearance,joint_flexion
 from mechanism1 import initial_positions,propagate,NAMES
-from mechanism1_viewer import Mechanism1Viewer
+from mechanism_viewer import MechanismViewer
 from workspace_sweep import sweep_workspace
-from combined_analysis import analyze_combined
-import collision_geometry
 
 class Mechanism1Tests(unittest.TestCase):
-    def definition(self):return yaml.safe_load((ROOT/'designs/mechanism_1/mechanism.yaml').read_text())
+    def original(self):return yaml.safe_load((ROOT/'designs/mechanism_1/mechanism.yaml').read_text())
+    def candidate(self,name='index'):return yaml.safe_load((ROOT/'designs/mechanism_1/candidates/V1'/name/'mechanism.yaml').read_text())
     def config(self):return yaml.safe_load((ROOT/'src/co-optimization/config/mechanism1/optimization.yaml').read_text())
 
-    def test_native_analytic_motion_matches_independent_distance_solver(self):
-        document=self.definition()
-        sweep=sweep_workspace(document,q_min=-70.,q_max=15.,steps=171)
-        self.assertEqual(len(sweep.poses),171)
-        points,margin=propagate(initial_positions(document),[p.q_deg for p in sweep.poses])
-        self.assertTrue(np.all(margin>0))
-        numerical=np.array([[p.positions[n] for n in NAMES] for p in sweep.poses])
-        np.testing.assert_allclose(points,numerical,atol=1e-7)
-        np.testing.assert_allclose(points[:,:2],np.broadcast_to(points[0,:2],points[:,:2].shape),atol=1e-12)
-        self.assertGreater(np.linalg.norm(points[0,3]-points[-1,3]),10.)
+    def test_original_and_finger_motion_match_independent_distance_solver(self):
+        for document,low,high in ((self.original(),-70.,15.),(self.candidate(),0.,38.87)):
+            sweep=sweep_workspace(document,q_min=low,q_max=high,steps=171)
+            self.assertEqual(len(sweep.poses),171)
+            points,margin=propagate(initial_positions(document),[p.q_deg for p in sweep.poses])
+            numerical=np.array([[p.positions[n] for n in NAMES] for p in sweep.poses])
+            np.testing.assert_allclose(points,numerical,atol=1e-7)
+            self.assertTrue(np.all(margin>0))
 
-    def test_optimizer_preserves_AB_and_starts_with_fixed_normal_rod_for_each_finger(self):
-        config=self.config();validate_configuration(config)
-        for finger in config['curl_limits']:
-            fit=MechanismOptimizer(finger,3,config)
-            p,lens,margin=fit.geometry(np.r_[fit.x0,1.,2.])
-            np.testing.assert_allclose(p[:,:2],np.broadcast_to(p[0,:2],p[:,:2].shape),atol=1e-12)
-            self.assertGreater(np.linalg.norm(p[-1,3]-p[0,3]),.1)
-            delta=p[0,7]-fit.r4[0]
-            self.assertAlmostEqual(np.linalg.norm(delta),10.,places=10)
-            self.assertAlmostEqual(float(delta@fit.tangent[0]),0.,places=10)
-            self.assertEqual(fit.adapter.fixed_dimension,'L_ab')
-            self.assertEqual(fit.source['actuators'][0]['driven_node'],'d')
-            self.assertEqual(len(fit.collisions(p)),sum(fit.collision_group_sizes))
+    def test_all_four_fingers_start_horizontal_and_curl_down_monotonically(self):
+        for name in self.config()['curl_limits']:
+            doc=self.candidate(name);q=doc['optimization_provenance']['prescribed_input_schedule_deg']
+            points,margin=propagate(initial_positions(doc),q);angles=joint_flexion(points)
+            np.testing.assert_allclose(angles[0],0.,atol=1e-8)
+            self.assertGreater(float(angles[-1].min()),10.)
+            self.assertGreaterEqual(float(np.diff(angles,axis=0).min()),-1e-5)
+            self.assertLess(float(points[-1,7,1]),-20.)
+            self.assertLess(float(abs(angles-np.linspace(0,1,len(q))[:,None]*doc['finger_motion']['target_end_flexion_deg']).max()),5.)
+            np.testing.assert_allclose(points[:,:2],np.broadcast_to(points[0,:2],points[:,:2].shape),atol=1e-12)
 
-    def test_moving_ADE_and_D_are_not_treated_as_ground_in_collision_checks(self):
-        fit=MechanismOptimizer('index',3,self.config())
-        points,_,_=fit.geometry(np.r_[fit.x0,1.,2.])
-        p={n:tuple(points[0,j]) for j,n in enumerate(NAMES)}
-        segments=dict((name,(a,b)) for name,a,b in collision_geometry._mechanism_segments(fit.problem,p,12.))
-        self.assertNotIn('L_ab',segments)
-        self.assertIn('L_ad',segments)
-        np.testing.assert_allclose(segments['L_ad'][1],p['d'],atol=1e-12)
-        self.assertAlmostEqual(np.linalg.norm(np.array(segments['L_ad'][0])-p['a']),12.)
-        np.testing.assert_allclose(segments['L_de'],[p['d'],p['e']],atol=1e-12)
-        plates=dict(collision_geometry._mechanism_polygons(fit.problem,p,12.))
-        self.assertIn('input_body',plates)
-        self.assertNotIn('ground',plates)
+    def test_synthesis_keeps_anatomical_spans_and_ground_coordinates_fixed(self):
+        adapter=adapter_from_config(ROOT,self.config())
+        self.assertFalse(adapter.supports_axial_force)
+        with self.assertRaises(ValueError):adapter.contact_geometry(None,None,None)
+        fit=HumanFingerOptimizer('index',self.config())
+        for x in (fit.seed,fit.seed+np.array([1.,2.,3.,1.,-2.,1.])):
+            p=fit.initial(x)
+            self.assertEqual(fit.config['objective']['primary'],'human_joint_flexion_tracking')
+            self.assertNotIn('HR4_mm',fit.config['fixed_parameters'])
+            for i,(a,b) in enumerate((('a','d'),('d','g'),('g','h'))):self.assertAlmostEqual(np.linalg.norm(p[b]-p[a]),fit.lengths[i])
+            np.testing.assert_allclose(p['b'],initial_positions(self.original())['b'])
+        straight=np.array([[p[n] for n in NAMES]])
+        self.assertAlmostEqual(bone_clearance(straight)[0],fit.lengths[1])
 
-    def test_exported_replay_stays_in_A_mounted_hand_frame(self):
-        fit=MechanismOptimizer('index',3,self.config());x=np.r_[fit.x0,1.,2.]
-        points,_,_=fit.geometry(x)
-        doc=mechanism_document(fit,x,np.array([0.,1.,2.]),fit.s,{'monotonic_input':True},'test')
-        combined=analyze_combined(doc,fingers=('index',))
-        np.testing.assert_allclose([s.h for s in combined.fingers[0].samples],points[:,7],atol=1e-7)
-        self.assertAlmostEqual(combined.fingers[0].samples[0].rod_error_mm,0.,places=9)
-        fixed={n['id'] for n in doc['nodes'] if n['fixed']}
-        self.assertEqual(fixed,{'a','b'})
-        values={r['id']:r for r in doc['dimensions']}
-        self.assertFalse(values['L_ab']['optimizable']);self.assertTrue(values['L_ad']['optimizable'])
-
-    def test_slider_pointer_drag_keys_and_playback_preserve_a_single_closed_motion(self):
-        viewer=Mechanism1Viewer(self.definition())
+    def test_drag_slider_keys_and_playback_use_the_closed_human_curl(self):
+        viewer=MechanismViewer(self.candidate())
         try:
-            viewer.slider.set_val(-45.)
-            self.assertAlmostEqual(viewer.q[viewer.index],-45.)
+            viewer.slider.set_val(viewer.q[-1]/2)
+            self.assertGreater(viewer.index,0)
             viewer.reset();viewer.figure.canvas.draw()
-            first=viewer.axis.transData.transform(viewer.points[viewer.index,7])
-            desired=int(np.argmin(abs(viewer.q+60.)))
-            last=viewer.axis.transData.transform(viewer.points[desired,7])
-            canvas=viewer.figure.canvas
-            canvas.callbacks.process('button_press_event',MouseEvent('button_press_event',canvas,*first,button=1))
-            canvas.callbacks.process('motion_notify_event',MouseEvent('motion_notify_event',canvas,*last,button=1))
-            canvas.callbacks.process('button_release_event',MouseEvent('button_release_event',canvas,*last,button=1))
-            self.assertAlmostEqual(viewer.q[viewer.index],-60.,delta=.5)
+            target=len(viewer.q)*3//4
+            start=viewer.axis.transData.transform(viewer.points[0,7])
+            end=viewer.axis.transData.transform(viewer.points[target,7]);canvas=viewer.figure.canvas
+            canvas.callbacks.process('button_press_event',MouseEvent('button_press_event',canvas,*start,button=1))
+            canvas.callbacks.process('motion_notify_event',MouseEvent('motion_notify_event',canvas,*end,button=1))
+            canvas.callbacks.process('button_release_event',MouseEvent('button_release_event',canvas,*end,button=1))
+            self.assertAlmostEqual(viewer.q[viewer.index],viewer.q[target],delta=.5)
             canvas.callbacks.process('key_press_event',KeyEvent('key_press_event',canvas,key='r'))
             self.assertEqual(viewer.index,viewer.zero)
-            viewer.toggle();self.assertTrue(viewer.running);viewer._tick()
-            self.assertNotEqual(viewer.index,viewer.zero)
-            viewer.pause();self.assertFalse(viewer.running)
-            self.assertLess(viewer.report['maximum_dimension_error_mm'],1e-8)
+            viewer.toggle();viewer._tick();viewer.pause();self.assertNotEqual(viewer.index,viewer.zero)
+            self.assertEqual(viewer.metadata['fixed_name'],'AB')
+        finally:plt.close(viewer.figure)
+
+    def test_mecha2_viewer_fixes_ADE_and_allows_driving_B(self):
+        doc=yaml.safe_load((ROOT/'designs/mechanism_2/candidates/V8/index/mechanism.yaml').read_text())
+        viewer=MechanismViewer(doc)
+        try:
+            self.assertEqual(set(viewer.fixed_nodes),{0,3,4})
+            viewer.drag_to('b',viewer.points[-1,1]);self.assertEqual(viewer.index,len(viewer.q)-1)
+            previous=viewer.index;viewer.drag_to('d',[200.,200.]);self.assertEqual(viewer.index,previous)
+            self.assertIsNone(viewer.metadata['angles'])
         finally:plt.close(viewer.figure)
 
 if __name__=='__main__':unittest.main()

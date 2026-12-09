@@ -1,0 +1,35 @@
+objective: human_joint_flexion_tracking
+fingers:
+- finger: index
+  maximum_tracking_error_deg: 0.9501803817700196
+  rms_tracking_error_deg: 0.39227739621075175
+  minimum_joint_increment_deg: 0.022729447562760186
+  end_MCP_deg: 38.86999999999999
+  end_PIP_deg: 56.61599999999953
+  end_DIP_deg: 22.816000000122216
+  samples: 1001
+- finger: middle
+  maximum_tracking_error_deg: 1.8830537540272196
+  rms_tracking_error_deg: 0.7757747270950012
+  minimum_joint_increment_deg: 0.026472402132270645
+  end_MCP_deg: 37.0
+  end_PIP_deg: 79.00099999999046
+  end_DIP_deg: 26.971000427311992
+  samples: 1001
+- finger: ring
+  maximum_tracking_error_deg: 0.7439367068287641
+  rms_tracking_error_deg: 0.3069211055944342
+  minimum_joint_increment_deg: 0.03899999999998727
+  end_MCP_deg: 39.0
+  end_PIP_deg: 52.00100000000157
+  end_DIP_deg: 50.00100000000697
+  samples: 1001
+- finger: little
+  maximum_tracking_error_deg: 0.435525634697683
+  rms_tracking_error_deg: 0.17938577707829798
+  minimum_joint_increment_deg: 0.02386628401668922
+  end_MCP_deg: 45.825
+  end_PIP_deg: 31.02100000007735
+  end_DIP_deg: 23.970999998819963
+  samples: 1001
+scope: Sampled planar motion of AD/DG/GH; no external HR4 attachment or force model.

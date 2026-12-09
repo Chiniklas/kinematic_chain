@@ -33,6 +33,12 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
             if not (output/kind/'status.yaml').exists():analysis_status(output,kind,'not_available','No compatible shared evaluator or archived report was supplied for this historical native model.')
         return output
     data=load_abstraction(definition)
+    if data.get('finger_motion'):
+        if data.get('optimization_provenance',{}).get('accepted') is False:
+            write_yaml(output/'status.yaml',{'status':'rejected_motion','reason':'This finger-motion candidate did not pass acceptance.'})
+            return output
+        from finger_analysis import run_finger_analysis
+        return run_finger_analysis([(data['finger_motion']['finger'],data)],output)
     provenance=data.get('optimization_provenance',{})
     if provenance and provenance.get('hand_motion_feasible') is False:
         for kind in ('abstraction','workspace','torque'):
@@ -86,8 +92,8 @@ def run_analysis(definition: Path, output: Path | None = None, fingers: tuple[st
                    'peak_absolute_input_torque_Nm':float(np.max(np.abs(torque.total_nm)))})
     else:analysis_status(output,'torque','not_evaluated','No mass/load model is defined; no torque values are inferred.')
     if data['mechanism']['id']=='mechanism_1' and not data.get('human_hand_model'):
-        from mechanism1_viewer import Mechanism1Viewer
-        viewer=Mechanism1Viewer(data)
+        from mechanism_viewer import MechanismViewer
+        viewer=MechanismViewer(data)
         viewer.export(output)
         plt.close(viewer.figure)
     return output

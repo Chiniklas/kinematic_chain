@@ -139,20 +139,20 @@ A different linkage topology needs its own kinematic adapter.
 Mecha1 is also selectable through `--design mechanism1` or `--design mecha1`.
 Its original design and draggable test viewer are documented in
 [`designs/mechanism_1/README.md`](designs/mechanism_1/README.md).
-Unlike Mecha2, it fixes AB and drives ADE; optimization uses the requested
-fixed 10 mm dorsal HR4 objective. The original nominal viewer has no added rod.
+Mecha1 fixes AB, drives ADE, and optimizes human-like flexion of the
+AD/DG/GH finger chain. See `designs/mechanism_1/requirements.md`.
 
 Configurations are grouped by design:
 
 - `src/co-optimization/config/mechanism1/optimization.yaml`: fixed AB, driven
-  ADE, and the 10 mm dorsal HR4 optimization interface.
+  ADE, fixed anatomical AD/DG/GH spans and human joint-flexion tracking.
 - `src/co-optimization/config/mechanism2/optimization.yaml`: fixed 10 mm HR4,
   dorsal distal-midpoint R4, revolute H and R4, and straight/normal initialization.
 - `src/co-optimization/config/mechanism3/optimization.yaml`: palmar R4 and fixed
   rod/alignment requirements read from `designs/mechanism_3/mechanism.yaml`.
   Its pending hardware joint definitions prevent an unsupported force prediction.
 
-Every finger is optimized independently. The engine first fits an assembly,
+Every finger is optimized independently. For Mecha2/3, the engine first fits an assembly,
 then minimizes the maximum rod/tangent component with fixed-length closure,
 monotonic motor motion, length bounds and hand-clearance constraints. Nine
 initial coordinate parameters derive the eleven adjustable core dimensions;
@@ -160,6 +160,8 @@ the straight, normal starting attachment eliminates two free parameters.
 The grounded member stays fixed: AB for Mecha1, AD within ADE for Mecha2/3.
 Mount tilt, installed input phase and mount clearance also stay fixed.
 The index curl cap is 0.845; little is 0.705; middle/ring are 1.0.
+Mecha1 instead fixes the anatomical AD/DG/GH spans and adjusts six C/E/F pivot
+coordinates to track MCP/PIP/DIP flexion, with its own acceptance checks.
 
 Three deterministic starts are compared using 41 collocation poses and an
 independent 1,001-pose exact-closure replay. Acceptance requires the complete
