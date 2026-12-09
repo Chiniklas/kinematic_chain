@@ -1,0 +1,24 @@
+Use case: scientific-educational.
+Create a precise engineering photo annotation and schematic from the supplied edit target photo. Output one wide PNG with two equal tall panels: left original photograph with small high-contrast A-H joint labels and fine colored linkage overlays; right a clean white-background abstraction of the SAME photographed pose, labeled A-H. Title: "MECHA2 — fixed ADE, driven AB". Preserve the original hardware, pose and background in the left photo exactly. Crop unused table margin only to fit the complete device; never change its geometry. All eight labels must be correct, legible, and appear once per panel.
+
+Joint centers in the original 3024 x 4032 portrait photo (origin top-left):
+A=(1345,820): motor rotation center, the center of the circular servo horn between its two small mounting screws (not either screw).
+B=(1930,800): right end of the horizontal motor crank, upper right large bolt.
+C=(1710,1800): right bolt at the first horizontal middle crosspiece.
+D=(1216,1796): left bolt at that crosspiece, on fixed long support.
+E=(1323,2036): the next bolt lower down on the fixed support, connecting the short left rod.
+F=(1249,2575): lower-left bolt, bottom of that short rod.
+G=(1730,2668): lower-right bolt joining the two moving plates.
+H=(1486,3464): terminal attachment bolt at the top of the black output tab, not the bottom of the black tab.
+
+Exact connectivity and body ownership:
+ADE is a SINGLE FIXED rigid triangular support, outline shaded slate blue with hatch; A,D,E fixed black joint dots.
+AB is the motor-driven crank: thick purple bar A to B.
+BC is the long right passive rod: orange bar B to C.
+DCG is the central rigid triangular body: green filled triangle D-C-G.
+EF is the short left passive rod: orange bar E to F.
+GFH is the output rigid triangular body: red filled triangle G-F-H.
+D-C is a triangle edge, not an extra body. F-G is a triangle edge, not an extra body.
+Exactly these six bodies, no extra links or joints. Put distinct readable labels "ADE · fixed", "AB · input", "BC", "DCG", "EF", "GFH · output" on the right schematic, with leader lines where helpful. Thin circle outlines at moving B,C,F,G. H an outlined diamond reference endpoint. A small rotation arc at A is optional. No measurements, axes or invented dimensions.
+Below right panel write: "Ground: ADE   |   Input: AB   |   Output: GFH" and "Photo-derived pose; not a dimensioned drawing."
+Use rigorous straight line geometry, translucent filled triangles, generous label spacing, crisp typography. Do not depict Mecha1: AB is NOT ground and ADE is NOT the input.
