@@ -1,3 +1,0 @@
-analysis: torque
-status: not_evaluated
-reason: No mass/load model is defined; no torque values are inferred.

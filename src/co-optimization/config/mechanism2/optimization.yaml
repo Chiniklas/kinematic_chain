@@ -102,3 +102,6 @@ solver:
   - 145
   maximum_input_deg: 89.0
   collocation_clearance_mm: 0.35
+analysis:
+  gif_frames: 32
+  gif_fps: 8

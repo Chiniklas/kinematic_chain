@@ -103,3 +103,6 @@ solver:
   maximum_input_deg: 89.0
   collocation_clearance_mm: 0.35
 definition: designs/mechanism_3/mechanism.yaml
+analysis:
+  gif_frames: 32
+  gif_fps: 8

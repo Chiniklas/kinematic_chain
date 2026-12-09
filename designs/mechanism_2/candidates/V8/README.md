@@ -29,13 +29,22 @@ Activate `kinematic-chain`, then run:
 
 The used configuration is frozen under each finger’s `input/optimization.yaml`. `input/configuration.yaml` records reference files and source hashes; input anatomy and actual initial geometry are frozen separately.
 
-## Analysis files
+## Overall analysis files
 
-- `analysis/overview.png`: direction error and signed clearance over the motion.
-- `analysis/assemblies.png`: initial and final assemblies.
-- `<finger>/analysis/workspace/`: complete sampled motion and closure reports.
-- `<finger>/analysis/torque/force_transmission.csv`: ideal normalized cuff force gain (N/N·m).
-- `<finger>/output/link_lengths.csv`: resulting core dimensions and the fixed 10 mm rod.
+- `analysis/motion.gif`: default animated four-finger motion with shaded triangular FGH output bodies.
+- `analysis/overview.png`: direction error and signed clearance for all fingers.
+- `analysis/assemblies.png`: initial and final assemblies together.
+- `analysis/workspace.csv`: all fingers, A–H and anatomical joint coordinates, closure, clearance and force-gain data.
+- `analysis/force_transmission.csv` / `.png`: combined ideal normalized cuff force gain (N/N·m).
+- `analysis/link_lengths.csv`: all finger core dimensions and the fixed 10 mm rods.
+- `analysis/summary.csv` / `.yaml`: overall results.
+- `<finger>/input/`, `mechanism.yaml`, `output/`: frozen inputs and numerical candidate records; analysis is stored once at version level.
+
+Regenerate these views without optimization:
+
+```bash
+./run_analysis.sh designs/mechanism_2/candidates/V8
+```
 
 The force calculation assumes a massless pin-ended rod and quasi-static motion. Friction, backlash, skin/cuff compliance, hardware tolerance and actual actuator load limits are not calibrated. Collision checks cover each planar hand–mechanism assembly, with explicit mounting/contact exemptions; cross-finger 3D packaging and continuous-between-samples clearance are not certified.
 

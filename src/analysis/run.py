@@ -104,7 +104,14 @@ def main():
     parser.add_argument('inputs',type=Path,nargs='*')
     parser.add_argument('--output-dir',type=Path)
     parser.add_argument('--finger',action='append')
+    parser.add_argument('--gif-frames',type=int,default=32)
     args=parser.parse_args()
+    if len(args.inputs)==1 and (args.inputs[0]/'manifest.yaml').is_file():
+        from version_analysis import run_version_analysis
+        out=run_version_analysis(args.inputs[0],args.output_dir,tuple(args.finger) if args.finger else None,gif_frames=args.gif_frames)
+        print(f'Overall analysis written to {out}')
+        return
+
     try:paths=discover_definitions(args.inputs or [DEFAULT_ABSTRACTION])
     except FileNotFoundError as error:parser.error(str(error))
     if not paths:parser.error('no mechanism.yaml found')

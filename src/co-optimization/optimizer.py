@@ -309,6 +309,10 @@ def mechanism_document(fit, x, q, progress, report, version):
     doc = copy.deepcopy(fit.source)
     doc.pop('optimization_provenance', None)
     doc.pop('mass_model', None)
+    for body in doc['bodies']:
+        if set(body['nodes']) == {'f','g','h'}:
+            for key in ('render_shape','render_corner_node','render_arm_nodes','render_flesh_scale'):
+                body.pop(key, None)
     doc['mechanism'].update(id=f'{fit.adapter.name}_{fit.finger}_{version}', name=f'{version} {fit.adapter.name} — {fit.finger}', status='accepted_sampled_planar_candidate' if report.get('accepted') else 'rejected_hard_constraint_candidate' if 'accepted' in report else 'unvalidated_initialization')
     doc['mechanism']['notes'] = ['Independent per-finger optimization; initial straight finger and surface-normal rod.', 'Input phase, AD, mount tilt and dorsal clearance retained from the reference mount.', 'Recorded normalized task progress is 0–1; anatomical curl equals task progress times curl_limit.', 'Planar sampled geometry only; no calibrated contact-force or full-hand 3D validation.']
     doc['human_hand_model']['nominal_flexion_deg'] = {'mcp': 0.0, 'pip': 0.0, 'dip': 0.0}
@@ -348,46 +352,8 @@ def export_record(folder, fit, x, validation, trials, version):
     write_yaml(folder / 'input/optimization.yaml', fit.config)
     write_yaml(folder / 'input/anatomy.yaml', yaml.safe_load((ROOT / fit.config['hand_definition']).read_text()))
     write_yaml(folder / 'output/solver_history.yaml', fit.history)
-    from run import run_analysis
-    run_analysis(folder / 'mechanism.yaml', folder / 'analysis', (fit.finger,))
-    force_transmission(folder, fit, validation)
     return result
 
-def force_transmission(folder, fit, validation):
-    import csv
-    import matplotlib.pyplot as plt
-    report, q, progress, p, angle, clearances, dense = validation
-    area = folder / 'analysis/torque'
-    area.mkdir(parents=True, exist_ok=True)
-    if not report['accepted']:
-        write_yaml(area / 'force_transmission_status.yaml', {'status':'not_evaluated','reason':'The geometric candidate was rejected; no valid force transmission is claimed.'})
-        return
-    if not fit.adapter.supports_axial_force:
-        write_yaml(area / 'force_transmission_status.yaml', {'status': 'not_evaluated', 'reason': 'Joint force model at H/R4 remains unspecified in this design.'})
-        return
-    dh = np.gradient(p[:, 7] / 1000, np.deg2rad(q), axis=0, edge_order=2)
-    delta = p[:, 7] - dense.r4
-    unit = delta / np.linalg.norm(delta, axis=1)[:, None]
-    arm = abs(np.sum(unit * dh, axis=1))
-    normal = abs(np.sum(unit * dense.normal, axis=1))
-    tangent = abs(np.sum(unit * dense.tangent, axis=1))
-    rod = 1 / np.maximum(arm, 1e-12)
-    ngain = rod * normal
-    tgain = rod * tangent
-    with (area / 'force_transmission.csv').open('w', newline='') as stream:
-        writer = __import__('csv').writer(stream, lineterminator='\n')
-        writer.writerow(['motor_deg', 'task_progress', 'curl_command', 'deviation_deg', 'effective_arm_mm', 'rod_N_per_Nm', 'normal_N_per_Nm', 'tangent_N_per_Nm', 'clearance_mm'])
-        writer.writerows(zip(q, progress, progress * fit.cap, angle, arm * 1000, rod, ngain, tgain, clearances))
-    write_yaml(area / 'force_transmission_summary.yaml', {'model': 'ideal quasistatic pin-ended rod, excluding friction, backlash and gravity', 'normal_gain_N_per_Nm': [float(ngain.min()), float(ngain.max())], 'minimum_effective_arm_mm': float(arm.min() * 1000), 'maximum_tangential_to_normal_ratio': float((tangent / np.maximum(normal, 1e-12)).max())})
-    fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(progress * fit.cap, ngain, label='Normal')
-    ax.plot(progress * fit.cap, tgain, label='Tangential')
-    ax.set(xlabel='Curl command', ylabel='Ideal cuff force / motor torque (N/N·m)', title=f'{fit.finger.title()} — normalized force transmission')
-    ax.grid(alpha=0.2)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(area / 'force_transmission.png', dpi=150)
-    plt.close(fig)
 
 def validate_configuration(config):
     """Reject configurations the supplied adapters cannot faithfully implement."""
@@ -443,6 +409,8 @@ def main():
     manifest_path = destination / 'manifest.yaml'
     existing_manifest = yaml.safe_load(manifest_path.read_text()) if manifest_path.exists() else {}
     entries = existing_manifest.get('candidates', {})
+    for entry in entries.values():
+        entry['analysis']='analysis'
     results = {}
     failed = []
     for finger in fingers:
@@ -466,8 +434,11 @@ def main():
         results[finger] = export_record(folder, fit, x, validation, trials, args.version)
         if not validation[0]['accepted']:
             failed.append(finger)
-        entries[finger] = {'definition': f'{finger}/mechanism.yaml', 'input': f'{finger}/input', 'output': f'{finger}/output', 'analysis': f'{finger}/analysis', 'accepted': validation[0]['accepted']}
-        write_yaml(destination / 'manifest.yaml', {'version': args.version, 'updated_at_utc': datetime.now(timezone.utc).isoformat(), 'design': design, 'title': 'Fixed-interface four-finger minimax optimization', 'status': 'accepted_sampled_planar' if all((e['accepted'] for e in entries.values())) else 'contains_rejected_candidates', 'configuration': str(config_path), 'candidates': entries})
+        entries[finger] = {'definition': f'{finger}/mechanism.yaml', 'input': f'{finger}/input', 'output': f'{finger}/output', 'analysis': 'analysis', 'accepted': validation[0]['accepted']}
+        write_yaml(destination / 'manifest.yaml', {'version': args.version, 'updated_at_utc': datetime.now(timezone.utc).isoformat(), 'design': design, 'title': 'Fixed-interface four-finger minimax optimization', 'status': 'accepted_sampled_planar' if all((e['accepted'] for e in entries.values())) else 'contains_rejected_candidates', 'configuration': str(config_path), 'analysis': 'analysis', 'motion': 'analysis/motion.gif', 'candidates': entries})
+    from version_analysis import run_version_analysis
+    settings=config.get('analysis',{})
+    run_version_analysis(destination,gif_frames=settings.get('gif_frames',32),gif_fps=settings.get('gif_fps',8))
     print(json.dumps({'output': str(destination), 'accepted': [f for f in results if f not in failed], 'rejected': failed}), flush=True)
     return 2 if failed else 0
 if __name__ == '__main__':

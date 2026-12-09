@@ -9,23 +9,25 @@ candidates:
     definition: index/mechanism.yaml
     input: index/input
     output: index/output
-    analysis: index/analysis
+    analysis: analysis
     accepted: true
   middle:
     definition: middle/mechanism.yaml
     input: middle/input
     output: middle/output
-    analysis: middle/analysis
+    analysis: analysis
     accepted: true
   ring:
     definition: ring/mechanism.yaml
     input: ring/input
     output: ring/output
-    analysis: ring/analysis
+    analysis: analysis
     accepted: true
   little:
     definition: little/mechanism.yaml
     input: little/input
     output: little/output
-    analysis: little/analysis
+    analysis: analysis
     accepted: true
+analysis: analysis
+motion: analysis/motion.gif

@@ -210,12 +210,6 @@ bodies:
   - g
   - h
   role: rigid FGH distal output body
-  render_shape: l_bracket
-  render_corner_node: g
-  render_arm_nodes:
-  - f
-  - h
-  render_flesh_scale: 1.8
   confidence: high
   draw_order: 1
   color: '#dc2626'

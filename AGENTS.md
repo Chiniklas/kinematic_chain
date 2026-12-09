@@ -9,4 +9,4 @@
 - Treat `designs/mechanism_2/candidates/_archive/` as provenance and reproduction material. Do not delete archived JSON, logs, CAD, or scripts when updating the standardized versions.
 - After changing an archived candidate used by a version, run `python3 tools/normalize_candidate_versions.py` and commit the regenerated YAML/PNG/GIF files in the same change.
 
-- Candidate records separate `input/`, `mechanism.yaml`, `output/`, and `analysis/{abstraction,workspace,torque}/`. Use the shared writer and analysis CLI; do not reintroduce preview-only wrappers or `artifacts/`.
+- New optimized versions keep per-finger `input/`, `mechanism.yaml`, and `output/`, with one version-level `analysis/` combining all fingers. Generate `analysis/motion.gif` by default. Historical candidate layouts remain available for provenance. Use the shared writer and analysis CLI; do not reintroduce preview-only wrappers or `artifacts/`.
