@@ -43,7 +43,7 @@ class MechanismOptimizer:
         self.n = n
         self.adapter = adapter_from_config(ROOT, self.config)
         if self.adapter.name=='mechanism1':
-            raise ValueError('Use HumanFingerOptimizer for Mecha1 joint-motion synthesis')
+            raise ValueError('Use the dedicated Mecha1 finger or HI synthesis engine')
         self.rod_length = self.adapter.rod_length_mm
         self.source = self.adapter.source_definition(ROOT, self.config, finger)
         hand = yaml.safe_load((ROOT / self.config['hand_definition']).read_text())
@@ -370,6 +370,9 @@ def validate_configuration(config):
         raise ValueError('Unsupported optimization configuration version')
     adapter_from_config(ROOT, config)
     if config['design']=='mechanism1':
+        if config['objective']['primary']=='minimize_maximum_HI_tangent_component':
+            from finger_interface_optimizer import validate_interface_configuration
+            return validate_interface_configuration(config)
         from human_finger_optimizer import validate_finger_configuration
         return validate_finger_configuration(config)
     expected = {'finger_flexion_deg': [0.0, 0.0, 0.0], 'spread_deg': 0.0, 'rod_alignment': 'surface_normal', 'motor_relative_angle_deg': 0.0}
@@ -412,6 +415,9 @@ def main():
     if args.iterations is not None and args.iterations < 1:
         parser.error('--iterations must be positive')
     if design=='mechanism1':
+        if config['objective']['primary']=='minimize_maximum_HI_tangent_component':
+            from finger_interface_optimizer import run_interface_optimization
+            return run_interface_optimization(config,args.version,args.output_dir,args.finger,args.starts,args.iterations,args.resume)
         from human_finger_optimizer import run_finger_optimization
         return run_finger_optimization(config,args.version,args.output_dir,args.finger,args.starts,args.iterations,args.resume)
     if args.iterations:

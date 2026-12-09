@@ -1,59 +1,47 @@
-# Mecha1 — human-like finger linkage
+# Mecha1 — dorsal HI hand coupling
 
-See [requirements.md](requirements.md) for the current design and optimization
-contract. AB is stationary during motion; its length and orientation are optimized.
-ADE is driven about A. The three finger bodies are
-**ADE / DCG / GFH**, with anatomical spans **AD / DG / GH** and flexion joints
-**A / D / G = MCP / PIP / DIP**.
+The active design has **AB fixed**, with moving **ADE / DCG / GFH** and passive
+rods **BC / EF**. A fixed **HI=10 mm** rod joins revolute H to revolute I at the
+human distal phalanx's upper midpoint. See [requirements.md](requirements.md).
 
-The objective is coordinated, monotonic downward flexion from a horizontal,
-straight pose. Mecha1's previous HR4 objective has been replaced by direct joint
-motion tracking. Mecha2/3 retain their own rod-interface objectives.
+The hand must travel from straight to its specified curl limit. Mechanical
+joint angles and initial articulation are free, so the mechanism can arch above
+the straight hand. The objective minimizes HI's worst normal-alignment error,
+subject to exact coupling and finite-size hand clearance. It does not match
+mechanical MCP/PIP/DIP angles to the hand. Input power and the rear motor drive
+are excluded from this round.
 
-## Manipulate and compare mechanisms
+AB=20 mm and A=10 mm above each MCP remain shared by all four fingers. Mechanical
+AD/DG/GH stay within ±5 mm of the full human phalanx measurements. All three
+triangles retain 6 mm minimum altitude and 15° minimum interior angles.
 
-Activate `kinematic-chain`, then run:
+## Run and inspect
 
 ```bash
+./run_optimization.sh --design mecha1 --version V5
 python tests/visualize_mechanism.py --mechanism mecha1 --browser
-python tests/visualize_mechanism.py --mechanism mecha2 --browser
-python tests/visualize_mechanism.py --mechanism mecha3 --browser
+python src/analysis/run.py designs/mechanism_1/candidates/V4
 ```
 
-`--design` is an alias for `--mechanism`. The browser has a mechanism selector,
-draggable moving joints, input slider, play/pause, reset and step controls.
-Mecha1 shows MCP/PIP/DIP angles and highlights the three anatomical spans.
-Choose a finger with `--finger index|middle|ring|little`. Without `--browser`,
-the script uses a native interactive plot when a graphical backend is available.
+Configuration is `src/co-optimization/config/mechanism1/optimization.yaml`.
+The common viewer selects the newest accepted candidate for each finger.
+Use the selector to switch fingers/mechanisms. Drag I/H or a linkage joint,
+use the ADE input slider, or play the motion. The hand position is solved from
+fixed HI closure on the selected passive branch. Separate readouts show hand
+flexion, mechanical articulation and hand clearance.
 
-```bash
-python tests/visualize_mechanism.py --mechanism mecha1 --check
-python tests/visualize_mechanism.py --mechanism mecha1 --render
-```
+The version's single `analysis/` contains the overall motion GIF, hand/assembly
+plots, interface closure and clearance checks, and all sample coordinates.
+Per-finger `input/` and `output/` retain settings, numerical starts and results.
 
-Viewer exports go under `interactive/`. The default Mecha1 view uses the
-latest accepted joint-motion design. `--profile original` selects the unchanged nominal
-reference, whose counter-bending behavior does not satisfy the requirements.
-The original definition is `mechanism.yaml`; its parameters and source CAD remain
-in `nominal_geometry.yaml` and `sources/`. The optimized pivots are stored in the
-candidate definitions; the source geometry is preserved.
+## Scope and history
 
-## Optimize Mecha1
+Capsule/filled-plate checks cover sagittal hand/link interference outside the
+declared 4 mm contact region at I, with 0.5 mm fitting and 0.25 mm dense
+acceptance clearances. Bearings, layered core rod/plate crossings, and full 3D
+packing still need assembly dimensions. There is no calibrated force prediction.
 
-```bash
-./run_optimization.sh --design mecha1 --version V3
-```
-
-Configuration is grouped under
-`src/co-optimization/config/mechanism1/optimization.yaml`. The optimizer adjusts
-B and auxiliary pivots C/E/F, allows E above or below AD,
-keeps anatomical AD/DG/GH lengths fixed, and compares
-the actual joint flexion to the per-finger human reference. It checks monotonic
-flexion, joint limits, loop closure, branch margins and nonadjacent bone clearance.
-
-V2 adds adjustable ground geometry and three distinct triangles (minimum altitude
-6 mm, minimum interior angle 15°). It contains four independently synthesized
-finger motions, each validated at 1,001 poses. Frozen inputs and numerical records
-remain per finger; all plots, tables and the default GIF are combined under
-`candidates/V2/analysis/`.
-These are sampled planar kinematic results, with no force or load prediction.
+The original definition and sources remain unchanged; `--profile original`
+selects the original reference. V1/V2/V3 retain historical joint-tracking trials.
+The rear-drive visualization is retained in `rear_drive.yaml` and is suppressed
+for HI candidates. It has not been included in this optimization.

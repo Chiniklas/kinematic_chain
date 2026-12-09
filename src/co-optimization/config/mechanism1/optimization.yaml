@@ -6,51 +6,78 @@ fixed_parameters:
   ground_body: AB
   input_body: ADE
   input_joint: A
-  serial_spans: anatomical_phalanx_lengths
+  serial_spans: anatomical_lengths_with_offsets
+  HI_mm: 10.0
 initial_condition:
-  finger_flexion_deg:
+  hand_flexion_deg:
   - 0.0
   - 0.0
   - 0.0
-  AD_DG_GH: horizontal_collinear
-  positive_input: clockwise
+  HI_alignment: surface_normal
+  mechanism_articulation: free
 curl_limits:
   index: 0.845
   middle: 1.0
   ring: 1.0
   little: 0.705
 objective:
-  primary: human_joint_flexion_tracking
-  reference: measured_joint_maxima_times_curl_progress
-  joints:
-  - A_MCP
-  - D_PIP
-  - G_DIP
+  primary: minimize_maximum_HI_tangent_component
+  rod_length_is_variable: false
+  hand_motion: complete_straight_to_curl_limit
+  mechanical_angle_matching: false
 solver:
-  starts: 8
-  collocation_samples: 61
+  starts: 2
+  collocation_samples: 31
   validation_samples: 1001
-  fit_evaluations: 350
-  refinement_iterations: 300
+  fit_evaluations: 150
+  refinement_iterations: 450
+  maximum_input_deg: 110.0
+  collocation_clearance_mm: 0.5
 acceptance:
-  maximum_tracking_error_deg: 5.0
   minimum_nonadjacent_bone_clearance_mm: 2.0
+  minimum_hand_clearance_mm: 0.25
 analysis:
   gif_frames: 32
   gif_fps: 8
 design_geometry:
   variables:
-  - B_x
-  - B_y
   - C_local_x
   - C_local_y
-  - E_x
-  - E_y
+  - E_local_x
+  - E_local_y
   - F_local_x
   - F_local_y
+  - AD_offset
+  - DG_offset
+  - GH_offset
   AB_length_mm:
   - 5.0
   - 60.0
   E_side_of_AD: either
   minimum_triangle_altitude_mm: 6.0
   minimum_triangle_angle_deg: 15.0
+  span_offset_bounds_mm:
+  - -5.0
+  - 5.0
+mounting:
+  mode: shared_palm_normal
+  A_hover_mm: 10.0
+  AB_length_mm: 20.0
+  B_direction: dorsal
+  palm_tangent:
+  - 1.0
+  - 0.0
+  palm_normal:
+  - 0.0
+  - 1.0
+  reference: per-finger MCP at [0,0]; sagittal plane
+  status: user-approved trial settings; not measured mounting dimensions
+collision_model:
+  link_radius_mm: 2.0
+  plate_edge_radius_mm: 2.0
+  HI_radius_mm: 1.5
+  I_contact_exclusion_mm: 4.0
+  contact_exemption_applies_to: final 4 mm of HI at I against all hand capsules, matching
+    Mecha2
+  self_collision_scope: Nonadjacent mechanical spans checked; projected link/plate
+    crossings require separated assembly layers; bearings and 3D packing pending.

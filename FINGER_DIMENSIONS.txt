@@ -7,7 +7,7 @@ Positive X direction: from the palm toward the fingertip
 Y coordinate source: the user's model assembly drawing (not yet recorded in this repository)
 Thumb coordinates: X/Y are not recorded yet; to be added from the model assembly drawing
 
-X Offsets and AD Mounting Groups for Digits 2–5
+Mecha2 X Offsets and AD Mounting Groups for Digits 2–5
 ---------------------------------------------
 
 Digit  Finger  Finger-base X offset  Mount type  Mounting X offset  X total  Y
@@ -17,6 +17,7 @@ Digit  Finger  Finger-base X offset  Mount type  Mounting X offset  X total  Y
 5      Little          -3           Long mount         -50           -47    Pending measurement from the model assembly drawing
 
 X total = finger-base X offset + AD mounting offset.
+This long/short AD grouping belongs to Mecha2; it is not applied to Mecha1 V3.
 
 Human Thumb Phalanx Lengths
 --------------------------
@@ -38,7 +39,7 @@ Notes
 
 1. The lengths in this table are human finger phalanx lengths, not exoskeleton linkage lengths such as AB, BC, or CD.
 2. The thumb metacarpal/CMC segment is 60 mm. Its three joint-to-joint links are 60/30/30 mm (120 mm total); the phalanx table above excludes the metacarpal. These dimensions were specified by the user.
-3. For digits 2–5, the index finger is the reference origin: the index and ring fingers belong to the short AD group, while the middle and little fingers belong to the long AD group. The long AD group adds 50 mm to the mounting span.
+3. For Mecha2 digits 2–5, the index finger is the reference origin: the index and ring fingers belong to the short AD group, while the middle and little fingers belong to the long AD group. The long AD group adds 50 mm to the mounting span.
 4. Thumb X/Y coordinates are not recorded yet; add them once reliable measurements from the model assembly drawing are available.
 5. Once Y coordinates for digits 2–5 are available from the model assembly drawing, replace the pending-measurement entries in the table above with the actual values.
 6. Whenever a finger-base X/Y coordinate, AD type/mounting offset, or human phalanx length changes, update this file in the same set of changes and recalculate X total.
@@ -47,3 +48,66 @@ Notes
    designs/hand.yaml. Archived thumb candidates retain their historical 30/40 mm phalanges.
 
 The separate human hand dimension definition for Mechanism 3 is in designs/hand.yaml.
+
+Mecha1 V3 Trial Mount and Mechanical Spans
+----------------------------------------
+
+The human measurements above are unchanged. Coordinates below are mounting
+settings relative to each MCP in the sagittal plane, not new measured root Y
+coordinates. A is elevated dorsally by 10 mm; B is another 20 mm above A.
+AB is the same 20 mm palm-normal ground link for all four fingers.
+
+Finger   Root X offset   A mount X offset X total   A hover above MCP   AB
+Index          0              0              0          10             20
+Middle        +6              0             +6          10             20
+Ring          +2              0             +2          10             20
+Little        -3              0             -3          10             20
+
+Mecha1 X total = recorded finger-root X offset + Mecha1 mounting X offset (0).
+Absolute root Y remains pending as above. Mount values are user-approved trial
+settings, not measured mounting dimensions. Mechanical AD/DG/GH may vary within
+±5 mm of human proximal/middle/distal lengths; these are not anatomy edits.
+
+Finger      AD       DG       GH       Offsets from human (AD / DG / GH)
+Index       40.786   30.000   20.000     +0.786 / +5.000 / -5.000
+Middle      54.000   29.621   22.000     +5.000 / +2.621 / -5.000
+Ring        39.000   31.000   21.000     -5.000 / +5.000 / -5.000
+Little      39.000   25.525   18.000     +5.000 / +2.525 / -5.000
+
+Full-precision results: designs/mechanism_1/candidates/V3/analysis/span_comparison.csv
+
+Mecha1 Rear-Motor Visualization Trial (M behind AB toward wrist)
+-------------------------------------------------------------
+
+These are illustrative viewer dimensions, not measured motor mounts. A and B
+retain the common V3 mounting above. The motor is at M, not at A or B.
+M has the same local height as A (10 mm above each MCP). Unknown absolute root
+Y coordinates remain pending. A dashed M–B line denotes the fixed support.
+
+Finger   Root X offset   Motor M X offset   Motor M X total   Group   MN   NP   AP
+Index          0              -35                -35         Near     8   24   12
+Middle        +6              -85                -79         Far      8   74   12
+Ring          +2              -35                -33         Near     8   24   12
+Little        -3              -85                -88         Far      8   74   12
+
+Motor M X total = recorded finger-root X offset + motor M X offset.
+MN is the motor crank; NP is the pushrod; AP is a rigid rear tab on ADE.
+Mecha2 long/short AD mounting groups and human phalanx measurements are unchanged.
+Source: designs/mechanism_1/rear_drive.yaml. Full motor packaging, clearance and
+force transmission are not certified by this visualization trial.
+
+Mecha1 V4 Dorsal HI Synthesis
+----------------------------
+
+Human measurements and root coordinates above are unchanged. A retains zero X
+mounting offset and a 10 mm relative hover; AB remains 20 mm, normal to the palm.
+HI is fixed at 10 mm and attaches at the upper distal midpoint I. The hand starts
+straight; mechanical starting articulation is free. The rear motor is excluded.
+
+Finger      AD       DG       GH       Offsets from human (AD / DG / GH)
+Index       45.000   30.000   29.569     +5.000 / +5.000 / +4.569
+Middle      54.000   32.000   32.000     +5.000 / +5.000 / +5.000
+Ring        49.000   31.000   31.000     +5.000 / +5.000 / +5.000
+Little      39.000   28.000   28.000     +5.000 / +5.000 / +5.000
+
+Full-precision results: designs/mechanism_1/candidates/V4/analysis/span_comparison.csv

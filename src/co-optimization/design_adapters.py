@@ -24,7 +24,7 @@ class DesignAdapter:
         return 'L_ab' if self.name == 'mechanism1' else 'L_ad'
 
     def contact_geometry(self, hand_points, distal_length, distal_width):
-        if self.name=='mechanism1':
+        if self.name=='mechanism1' and self.surface=='joint_chain':
             raise ValueError('Mecha1 tracks finger joints; it has no external HR4 contact model')
         tangent = (hand_points[:, 3] - hand_points[:, 2]) / distal_length
         dorsal = np.stack([-tangent[:, 1], tangent[:, 0]], axis=-1)
@@ -61,9 +61,10 @@ def adapter_from_config(root: Path, config: dict) -> DesignAdapter:
     if name not in ('mechanism1', 'mechanism2', 'mechanism3'):
         raise ValueError(f'No registered design adapter for {name}')
     if name == 'mechanism1':
-        if config.get('objective',{}).get('primary')!='human_joint_flexion_tracking':
-            raise ValueError('Mecha1 uses human joint-flexion tracking, not an HR4 objective')
-        return DesignAdapter(name,'joint_chain',None)
+        objective=config.get('objective',{}).get('primary')
+        if objective=='human_joint_flexion_tracking':return DesignAdapter(name,'joint_chain',None)
+        if objective=='minimize_maximum_HI_tangent_component' and config['fixed_parameters'].get('HI_mm')==10.:return DesignAdapter(name,'dorsal',10.)
+        raise ValueError('Unsupported Mecha1 objective or fixed HI setting')
     if name == 'mechanism2':
         length = float(config['fixed_parameters']['HR4_mm'])
         if length != 10.0:

@@ -139,13 +139,14 @@ A different linkage topology needs its own kinematic adapter.
 Mecha1 is also selectable through `--design mechanism1` or `--design mecha1`.
 Its original design and draggable test viewer are documented in
 [`designs/mechanism_1/README.md`](designs/mechanism_1/README.md).
-Mecha1 holds AB stationary during motion, optimizes its length/orientation, drives ADE, and optimizes human-like flexion of the
-AD/DG/GH finger chain. See `designs/mechanism_1/requirements.md`.
+Mecha1 holds one common palm-normal AB stationary, elevates A above the MCP,
+and rotates ADE with a fixed 10 mm dorsal HI attachment. It optimizes full hand
+travel and finite-size hand clearance; mechanical articulation is free. See `designs/mechanism_1/requirements.md`.
 
 Configurations are grouped by design:
 
 - `src/co-optimization/config/mechanism1/optimization.yaml`: fixed AB, driven
-  ADE, fixed anatomical AD/DG/GH spans and human joint-flexion tracking.
+  ADE, mechanical AD/DG/GH spans within ±5 mm of anatomy, fixed dorsal HI and hand-clearance synthesis.
 - `src/co-optimization/config/mechanism2/optimization.yaml`: fixed 10 mm HR4,
   dorsal distal-midpoint R4, revolute H and R4, and straight/normal initialization.
 - `src/co-optimization/config/mechanism3/optimization.yaml`: palmar R4 and fixed
@@ -158,12 +159,13 @@ monotonic motor motion, length bounds and hand-clearance constraints. Nine
 initial coordinate parameters derive the eleven adjustable core dimensions;
 the straight, normal starting attachment eliminates two free parameters.
 The grounded member stays fixed: AB for Mecha1, AD within ADE for Mecha2/3.
-Mount tilt, installed input phase and mount clearance also stay fixed.
+For Mecha2/3, mount tilt, installed input phase and mount clearance also stay fixed.
 The index curl cap is 0.845; little is 0.705; middle/ring are 1.0.
-Mecha1 fixes anatomical AD/DG/GH spans and adjusts eight B/C/E/F coordinates
-to track MCP/PIP/DIP flexion. E can lie above or below AD. Triangle shape checks
-require 6 mm altitude and 15° minimum interior angles. Its default search uses
-eight starts, 61 collocation poses and 1,001 validation poses.
+Mecha1 shares AB=20 mm normal to the palm and A=10 mm above each MCP. It
+optimizes C/E/F, three mechanical span offsets (±5 mm from full anatomical
+lengths), initial articulation and ADE input schedule for fixed HI=10 mm at the
+upper distal midpoint. Mechanical angles need not match the human finger. Its
+current engine uses 31 fitting poses and 1,001-pose exact-HI/clearance acceptance.
 
 For Mecha2/3, three deterministic starts are compared using 41 collocation poses and an
 independent 1,001-pose exact-closure replay. Acceptance requires the complete

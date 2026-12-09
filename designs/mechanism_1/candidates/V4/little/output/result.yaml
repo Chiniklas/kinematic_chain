@@ -1,0 +1,97 @@
+design: mechanism1
+finger: little
+version: V4
+objective: minimize_maximum_HI_tangent_component
+status: accepted_sampled_HI_attachment
+fixed_HI_mm: 10.0
+validation: &id001
+  samples: 1001
+  minimum_hand_clearance_mm: 2.4994638655207826
+  maximum_HI_closure_error_mm: 9.201528428093297e-13
+  initial_normal_deviation_deg: 8.142219984546617e-14
+  maximum_normal_deviation_deg: 0.9381004720578656
+  rms_normal_deviation_deg: 0.6660539017366803
+  input_range_deg:
+  - 0.0
+  - 48.58909391295111
+  monotonic_input: true
+  minimum_circle_height_squared_mm2: 0.0056916236863457925
+  maximum_rigid_dimension_error_mm: 1.1368683772161603e-13
+  minimum_shape_constraint: -1.545430450278218e-13
+  intended_dorsal_side: true
+  mechanical_end_flexion_deg:
+  - 21.869034899762788
+  - 58.41113003124274
+  - 18.55246142610875
+  human_end_flexion_deg:
+  - 45.824999999999996
+  - 31.02
+  - 23.97
+  accepted: true
+trials:
+- start: 0
+  validation: *id001
+  solver_history:
+  - stage: hand_loop_fit
+    nfev: 150
+    closure_mm: 0.0003818194884299686
+    loop_error_mm: 0.0005073608969752286
+    clearance_mm: 2.4982624154881137
+    normal_deviation_deg: 1.6888704056513428
+  - stage: hand_clearance_fit
+    nfev: 150
+    closure_mm: 0.0004048182213054474
+    loop_error_mm: 0.0008247642053760273
+    clearance_mm: 2.4988554499029068
+    normal_deviation_deg: 1.3706778480268886
+  - stage: HI_minimax
+    success: true
+    message: Optimization terminated successfully
+    iterations: 283
+    usable: true
+- start: 1
+  validation:
+    samples: 1001
+    minimum_hand_clearance_mm: -7.0
+    maximum_HI_closure_error_mm: 6.790190389361458
+    initial_normal_deviation_deg: 1.2592245552419699
+    maximum_normal_deviation_deg: 89.83847583115771
+    rms_normal_deviation_deg: 39.34074693919606
+    input_range_deg:
+    - 0.0
+    - 63.856859551340456
+    monotonic_input: false
+    minimum_circle_height_squared_mm2: -9.180062352262212
+    maximum_rigid_dimension_error_mm: 2.5221142947806854
+    minimum_shape_constraint: -0.6544883992625969
+    intended_dorsal_side: false
+    mechanical_end_flexion_deg:
+    - 48.50154405355219
+    - -12.337305986525976
+    - 69.78970761774787
+    human_end_flexion_deg:
+    - 45.824999999999996
+    - 31.02
+    - 23.97
+    accepted: false
+  solver_history:
+  - stage: hand_loop_fit
+    nfev: 45
+    closure_mm: 0.14317959628452748
+    loop_error_mm: 0.7882597187466587
+    clearance_mm: -7.0
+    normal_deviation_deg: 71.98887365126264
+  - stage: hand_clearance_fit
+    nfev: 15
+    closure_mm: 0.1431793453930048
+    loop_error_mm: 0.7882597280348662
+    clearance_mm: -7.0
+    normal_deviation_deg: 71.98887402215958
+  - stage: HI_minimax
+    success: false
+    message: Positive directional derivative for linesearch
+    iterations: 89
+    usable: false
+global_optimum_certified: false
+scope: Prescribed full hand travel with fixed dorsal HI and finite-size planar hand clearance; no power
+  transmission or physical 3D assembly certification.

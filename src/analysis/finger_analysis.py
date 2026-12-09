@@ -1,16 +1,17 @@
-"""Overall joint-motion analysis for Mecha1's three anatomical finger segments."""
+"""Overall Mecha1 motion analysis with separate mechanical and anatomical spans."""
 from pathlib import Path
 import csv
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon
+from matplotlib.patches import Polygon, Circle
 from matplotlib.animation import FuncAnimation,PillowWriter
 import yaml
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from candidate_io import write_yaml
 from mechanism1 import initial_positions,propagate,NAMES
+from finger_interface import document_interface
 
 
 def flexion(points):
@@ -19,7 +20,36 @@ def flexion(points):
     return -np.c_[headings[:,0],np.diff(headings,axis=1)]
 
 
-def draw_finger(axis,document,points,angles):
+def human_reference(document,progress):
+    """Independent anatomical reference at MCP=[0,0], without mechanical offsets."""
+    motion=document['finger_motion']
+    lengths=np.array([motion['phalanx_lengths_mm'][n] for n in ('proximal','middle','distal')])
+    angles=np.atleast_1d(progress)[:,None]*np.array(motion['target_end_flexion_deg'])
+    headings=-np.deg2rad(np.cumsum(angles,axis=1))
+    spans=lengths[None,:,None]*np.stack((np.cos(headings),np.sin(headings)),axis=-1)
+    origin=np.broadcast_to(motion.get('human_MCP_position_mm',[0.,0.]),(len(angles),1,2))
+    return np.concatenate((origin,origin+np.cumsum(spans,axis=1)),axis=1)
+
+
+def draw_mount_reference(axis,document,points,angles):
+    progress=float(angles[0])/document['finger_motion']['target_end_flexion_deg'][0]
+    human=human_reference(document,[progress])[0]
+    axis.plot(*human.T,'o--',color='#6b7280',lw=2,ms=3,zorder=1,label='Human reference')
+    axis.plot([-25,0],[0,0],color='#9ca3af',lw=6,alpha=.5,zorder=1)
+    axis.plot([0,points[0,0]],[0,points[0,1]],ls=':',color='#6b7280',lw=1,zorder=1)
+    axis.annotate('human MCP',human[0],xytext=(-8,-14),textcoords='offset points',ha='right',fontsize=7,color='#6b7280')
+
+
+def draw_finger(axis,document,points,angles,interface=None,frame=0):
+    if interface:
+        ca=np.asarray(interface['capsule_starts'][frame]);cb=np.asarray(interface['capsule_ends'][frame])
+        for a,b,r in zip(ca,cb,interface['capsule_radii_mm']):
+            delta=b-a;normal=np.array([-delta[1],delta[0]])/np.linalg.norm(delta)*r
+            axis.add_patch(Polygon([a+normal,b+normal,b-normal,a-normal],fc='#cbd5e1',ec='none',alpha=.6,zorder=.5))
+            for center in (a,b):axis.add_patch(Circle(center,r,fc='#cbd5e1',ec='none',alpha=.6,zorder=.5))
+        i=np.asarray(interface['I'][frame]);axis.plot(*np.array([points[7],i]).T,color='#7c3aed',lw=2,zorder=5)
+        axis.scatter(*i,s=18,fc='white',ec='#7c3aed',zorder=7);axis.annotate('I',i,xytext=(5,6),textcoords='offset points',fontsize=8,color='#7c3aed')
+    elif document.get('mounting'):draw_mount_reference(axis,document,points,angles)
     for body in document['bodies']:
         poly=np.array([points[NAMES.index(n)] for n in body['nodes']]);color=body['color']
         if body['kind']=='ground':poly=np.array(document['display']['ground_vertices_mm'])
@@ -43,45 +73,72 @@ def _csv(path,rows):
 
 def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion',gif_frames=32):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
-    series=[];rows=[];summaries=[];lengths=[]
+    series=[];rows=[];summaries=[];lengths=[];span_rows=[];mount_rows=[];interfaces={}
     for name,doc in documents:
         q=np.array(doc['optimization_provenance']['prescribed_input_schedule_deg'])
         points,margin=propagate(initial_positions(doc),q);angles=flexion(points);progress=q/q[-1]
+        interface=document_interface(doc,q,points)
+        if interface:progress=np.array(interface['progress']);interfaces[id(doc)]=interface
         target=progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
         summary={'finger':name,'maximum_tracking_error_deg':float(abs(angles-target).max()),
                  'rms_tracking_error_deg':float(np.sqrt(np.mean((angles-target)**2))),
                  'minimum_joint_increment_deg':float(np.diff(angles,axis=0).min()),
                  'end_MCP_deg':float(angles[-1,0]),'end_PIP_deg':float(angles[-1,1]),'end_DIP_deg':float(angles[-1,2]),
                  'samples':len(q)}
+        if interface:
+            summary['maximum_mechanical_vs_hand_angle_difference_deg']=summary.pop('maximum_tracking_error_deg')
+            summary['rms_mechanical_vs_hand_angle_difference_deg']=summary.pop('rms_tracking_error_deg')
+            summary.update(minimum_hand_clearance_mm=float(min(interface['clearance_mm'])),maximum_HI_closure_error_mm=float(max(interface['closure_error_mm'])),maximum_normal_deviation_deg=float(max(interface['normal_deviation_deg'])))
+        if doc.get('mounting'):
+            mount=doc['mounting'];a,b=points[0,:2]
+            summary.update(AB_length_mm=float(np.linalg.norm(b-a)),A_hover_mm=float(a[1]),AB_tangential_component_mm=float(b[0]-a[0]))
+            mount_rows.append({'finger':name,'A_x_mm':float(a[0]),'A_y_mm':float(a[1]),'B_x_mm':float(b[0]),'B_y_mm':float(b[1]),'AB_length_mm':float(np.linalg.norm(b-a))})
+            for span,anatomical in zip(('AD','DG','GH'),('proximal','middle','distal')):
+                human=float(doc['finger_motion']['phalanx_lengths_mm'][anatomical]);mechanical=float(doc['finger_motion']['mechanical_spans_mm'][span])
+                span_rows.append({'finger':name,'span':span,'human_length_mm':human,'mechanical_length_mm':mechanical,'offset_mm':mechanical-human})
         summaries.append(summary);series.append((doc,points,angles))
         lengths.extend({'finger':name,'dimension':d['id'],'length_mm':d['value']} for d in doc['dimensions'])
         for i in range(len(q)):
-            row={'finger':name,'progress':float(progress[i]),'motor_deg':float(q[i])}
+            row={'finger':name,'progress':float(progress[i]),'input_q_deg' if interface else 'motor_deg':float(q[i])}
+            if interface:row.update(I_x_mm=float(interface['I'][i][0]),I_y_mm=float(interface['I'][i][1]),HI_length_mm=float(np.linalg.norm(points[i,7]-interface['I'][i])),HI_closure_error_mm=float(interface['closure_error_mm'][i]),normal_deviation_deg=float(interface['normal_deviation_deg'][i]),hand_clearance_mm=float(interface['clearance_mm'][i]))
             row.update({joint+'_deg':float(angles[i,j]) for j,joint in enumerate(('MCP','PIP','DIP'))})
             row.update({joint+'_target_deg':float(target[i,j]) for j,joint in enumerate(('MCP','PIP','DIP'))})
             row.update({node.upper()+'_'+axis+'_mm':float(points[i,j,k]) for j,node in enumerate(NAMES) for k,axis in enumerate(('x','y'))})
             rows.append(row)
     if not series:
-        for name in ('motion.gif','joint_flexion.png','assemblies.png','workspace.csv','summary.csv','summary.yaml','link_lengths.csv'):
+        for name in ('motion.gif','joint_flexion.png','assemblies.png','workspace.csv','summary.csv','summary.yaml','link_lengths.csv','span_comparison.csv','mounting.csv','mounting.png','interface_checks.png'):
             (output/name).unlink(missing_ok=True)
         write_yaml(output/'status.yaml',{'status':'rejected_motion','reason':'No accepted human-like finger motion is available.'});return output
     (output/'status.yaml').unlink(missing_ok=True)
+    _csv(output/'span_comparison.csv',span_rows);_csv(output/'mounting.csv',mount_rows)
     _csv(output/'summary.csv',summaries);_csv(output/'workspace.csv',rows);_csv(output/'link_lengths.csv',lengths)
-    write_yaml(output/'summary.yaml',{'objective':'human_joint_flexion_tracking','fingers':summaries,
-        'scope':'Sampled planar motion of AD/DG/GH; no external HR4 attachment or force model.'})
+    write_yaml(output/'summary.yaml',{'objective':'minimize_maximum_HI_tangent_component' if interfaces else 'human_joint_flexion_tracking','fingers':summaries,
+        'scope':'Fixed 10 mm dorsal HI, revolute H/I, full hand travel and finite-size sampled sagittal hand/link clearance. Mechanical angles are free; input power, layered hardware and full 3D packing are not evaluated.' if interfaces else 'Sampled planar mechanical joint motion. Dashed human reference is independent; hover and span offsets do not enforce anatomical joint coincidence, cuff mechanics or full hand clearance.'})
     cols=min(2,len(series));nrows=(len(series)+cols-1)//cols
     figure,axes=plt.subplots(nrows,cols,figsize=(6*cols,3.8*nrows),squeeze=False,layout='constrained')
     for axis,(doc,points,angles) in zip(axes.flat,series):
-        progress=np.linspace(0,1,len(angles));target=progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
+        progress=np.array(interfaces[id(doc)]['progress']) if id(doc) in interfaces else np.linspace(0,1,len(angles));target=progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
         for j,(label,color) in enumerate(zip(('MCP / A','PIP / D','DIP / G'),('#64748b','#059669','#dc2626'))):
             axis.plot(progress,angles[:,j],color=color,label=label,lw=2);axis.plot(progress,target[:,j],color=color,ls='--',lw=1)
         axis.set(title=doc['finger_motion']['finger'].title(),xlabel='Curl progress',ylabel='Downward flexion (degrees)');axis.grid(alpha=.15);axis.legend(frameon=False,fontsize=8)
     for axis in list(axes.flat)[len(series):]:axis.set_visible(False)
-    figure.suptitle(title+' · solid: linkage · dashed: human reference',fontsize=13)
+    figure.suptitle(title+(' · mechanical articulation is free; dashed: hand reference' if interfaces else ' · solid: linkage · dashed: human reference'),fontsize=13)
     figure.savefig(output/'joint_flexion.png',dpi=150);plt.close(figure)
+    if interfaces:
+        fig,ax=plt.subplots(3,1,figsize=(10,9),layout='constrained')
+        for doc,_,_ in series:
+            detail=interfaces[id(doc)];progress=detail['progress'];label=doc['finger_motion']['finger']
+            for axis,key in zip(ax,('closure_error_mm','normal_deviation_deg','clearance_mm')):axis.plot(progress,detail[key],label=label)
+        for axis,label in zip(ax,('HI closure error (mm)','HI normal deviation (°)','Hand clearance (mm)')):axis.set(xlabel='Hand travel progress',ylabel=label);axis.grid(alpha=.15);axis.legend(frameon=False)
+        ax[-1].axhline(.25,color='#dc2626',ls='--',label='Acceptance clearance')
+        fig.suptitle(title+' · fixed HI and interference checks');fig.savefig(output/'interface_checks.png',dpi=150);plt.close(fig)
     limits=[]
     for doc,points,angles in series:
         allpoints=np.r_[points.reshape(-1,2),np.array(doc['display']['ground_vertices_mm'])]
+        if doc.get('mounting'):allpoints=np.r_[allpoints,human_reference(doc,np.linspace(0,1,len(points))).reshape(-1,2),[[-25,0]]]
+        if id(doc) in interfaces:
+            detail=interfaces[id(doc)];ca=np.array(detail['capsule_starts']);cb=np.array(detail['capsule_ends']);r=np.array(detail['capsule_radii_mm'])
+            allpoints=np.r_[allpoints,(ca-r[None,:,None]).reshape(-1,2),(ca+r[None,:,None]).reshape(-1,2),(cb-r[None,:,None]).reshape(-1,2),(cb+r[None,:,None]).reshape(-1,2)]
         limits.append((allpoints.min(axis=0)-13,allpoints.max(axis=0)+13))
     def figure_panels():
         fig,ax=plt.subplots(nrows,cols,figsize=(6*cols,4.6*nrows),squeeze=False,layout='constrained')
@@ -90,9 +147,15 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
     figure,axes=figure_panels()
     def draw(fraction):
         for axis,(doc,points,angles),(lo,hi) in zip(axes.flat,series,limits):
-            axis.clear();i=round(fraction*(len(points)-1));draw_finger(axis,doc,points[i],angles[i])
+            axis.clear();i=round(fraction*(len(points)-1));draw_finger(axis,doc,points[i],angles[i],interfaces.get(id(doc)),i)
             axis.set_xlim(lo[0],hi[0]);axis.set_ylim(lo[1],hi[1])
         figure.suptitle(title+f' · {fraction*100:.0f}% curl',fontsize=13)
+    if any(doc.get('mounting') for doc,_,_ in series):
+        draw(0.)
+        for axis,(doc,points,_) in zip(axes.flat,series):
+            if doc.get('mounting'):
+                axis.text(.03,.04,f"Shared AB = {doc['mounting']['AB_length_mm']:g} mm, normal to palm\nA hover = {doc['mounting']['A_hover_mm']:g} mm · dashed gray: human",transform=axis.transAxes,fontsize=8,bbox=dict(fc='white',ec='none',alpha=.9))
+        figure.savefig(output/'mounting.png',dpi=150)
     draw(1.);figure.savefig(output/'assemblies.png',dpi=150)
     timeline=np.r_[np.linspace(0,1,gif_frames),np.linspace(0,1,gif_frames)[-2:0:-1]]
     animation=FuncAnimation(figure,lambda i:draw(timeline[i]),frames=len(timeline),interval=125)

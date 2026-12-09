@@ -1,0 +1,24 @@
+schema_version: 1
+enabled: true
+status: illustrative_planar_transmission_trial
+source_motion: candidates/V3
+description: Two extra rods drive a rear tab rigidly attached to ADE; A is a bearing pivot.
+units: mm
+groups:
+  near:
+    motor_rear_offset_mm: 35.0
+    pushrod_length_mm: 24.0
+  far:
+    motor_rear_offset_mm: 85.0
+    pushrod_length_mm: 74.0
+finger_groups:
+  index: near
+  middle: far
+  ring: near
+  little: far
+motor_height_relative_to_A_mm: 0.0
+crank_length_mm: 8.0
+ADE_drive_pin_local_mm: [-12.0, 0.0]
+crank_assembly_branch: -1
+motor_positive: counterclockwise_from_open
+scope: Trial dimensions for visualization, not measured motor mounts or optimized hardware. No solid-body clearance or force certification.

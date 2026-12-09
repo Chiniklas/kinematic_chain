@@ -1,0 +1,186 @@
+schema_version: 1
+design: mechanism1
+definition: designs/mechanism_1/mechanism.yaml
+hand_definition: designs/hand.yaml
+fixed_parameters:
+  ground_body: AB
+  input_body: ADE
+  input_joint: A
+  serial_spans: anatomical_lengths_with_offsets
+  HI_mm: 10.0
+initial_condition:
+  hand_flexion_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  HI_alignment: surface_normal
+  mechanism_articulation: free
+curl_limits:
+  index: 0.845
+  middle: 1.0
+  ring: 1.0
+  little: 0.705
+objective:
+  primary: minimize_maximum_HI_tangent_component
+  rod_length_is_variable: false
+  hand_motion: complete_straight_to_curl_limit
+  mechanical_angle_matching: false
+solver:
+  starts: 2
+  collocation_samples: 31
+  validation_samples: 1001
+  fit_evaluations: 150
+  refinement_iterations: 450
+  maximum_input_deg: 110.0
+  collocation_clearance_mm: 0.5
+  initial_state_by_finger:
+    middle:
+    - -10.799020174638073
+    - -11.46796289264241
+    - 27.256154266832105
+    - 21.171603195360422
+    - -14.386185244240325
+    - 12.429140876160758
+    - 5.0
+    - 5.0
+    - 5.0
+    - -18.28881176897953
+    - -25.297647250751737
+    - 73.11115093939544
+    - -16.374950050401196
+    - -21.130374852849418
+    - 74.27325340022335
+    - -14.463473214000302
+    - -16.996301133101973
+    - 75.56917745236954
+    - -12.558539031650477
+    - -12.900756140060023
+    - 76.98210375863488
+    - -10.66302206804345
+    - -8.846038610112256
+    - 78.49796695689928
+    - -8.778903370867646
+    - -4.8323427120085025
+    - 80.10512148515497
+    - -6.907559176932083
+    - -0.8584155045991096
+    - 81.79399890162384
+    - -5.049971155010979
+    - 3.077990958318963
+    - 83.55679739436609
+    - -3.20687959331651
+    - 6.979816944344005
+    - 85.38721834532875
+    - -1.378897698842815
+    - 10.850497296251476
+    - 87.28025141769764
+    - 0.43339820703476134
+    - 14.693834798068863
+    - 89.23200336790616
+    - 2.2293905370848544
+    - 18.513919241362483
+    - 91.2395632458308
+    - 4.008344077752668
+    - 22.315072663623834
+    - 93.30089580662609
+    - 5.769322000913773
+    - 26.10180466672948
+    - 95.41475461728312
+    - 7.5110847046777565
+    - 29.878762813023425
+    - 97.58060570319351
+    - 9.231960879567687
+    - 33.650661759011705
+    - 99.79855106291087
+    - 10.929678280787654
+    - 37.42217074792434
+    - 102.06923841638151
+    - 12.601139221385099
+    - 41.19773196945646
+    - 104.39373855343473
+    - 14.242123653307129
+    - 44.98127199643855
+    - 106.77336423647866
+    - 15.846903092290546
+    - 48.77575632713155
+    - 109.2093951618695
+    - 17.407756392054512
+    - 52.582528180090556
+    - 111.70266495455152
+    - 18.9144026404478
+    - 56.40038114967498
+    - 114.252967541682
+    - 20.353421005148405
+    - 60.224370706929456
+    - 116.85827203601889
+    - 21.70782351090709
+    - 64.04451751714139
+    - 119.51383212089557
+    - 22.95706753616768
+    - 67.84482695947624
+    - 122.21146870856666
+    - 24.07784840130279
+    - 71.6033605895032
+    - 124.93955199808981
+    - 25.045822662754556
+    - 75.29412401901016
+    - 127.68429600400852
+    - 25.837885923928845
+    - 78.890853132722
+    - 130.4325750631039
+    - 26.434067551292703
+    - 82.3715139851676
+    - 133.17558847003016
+    - 26.81812238056014
+    - 85.72160806929635
+    - 135.91209168928143
+    - 26.97662014712854
+    - 88.93519229398507
+    - 138.65039814430406
+acceptance:
+  minimum_nonadjacent_bone_clearance_mm: 2.0
+  minimum_hand_clearance_mm: 0.25
+analysis:
+  gif_frames: 32
+  gif_fps: 8
+design_geometry:
+  variables:
+  - C_local_x
+  - C_local_y
+  - E_local_x
+  - E_local_y
+  - F_local_x
+  - F_local_y
+  - AD_offset
+  - DG_offset
+  - GH_offset
+  AB_length_mm:
+  - 5.0
+  - 60.0
+  E_side_of_AD: either
+  minimum_triangle_altitude_mm: 6.0
+  minimum_triangle_angle_deg: 15.0
+  span_offset_bounds_mm:
+  - -5.0
+  - 5.0
+mounting:
+  mode: shared_palm_normal
+  A_hover_mm: 10.0
+  AB_length_mm: 20.0
+  B_direction: dorsal
+  palm_tangent:
+  - 1.0
+  - 0.0
+  palm_normal:
+  - 0.0
+  - 1.0
+  reference: per-finger MCP at [0,0]; sagittal plane
+  status: user-approved trial settings; not measured mounting dimensions
+collision_model:
+  link_radius_mm: 2.0
+  plate_edge_radius_mm: 2.0
+  HI_radius_mm: 1.5
+  I_contact_exclusion_mm: 4.0
+  contact_exemption_applies_to: final 4 mm of HI at I against all hand capsules, matching Mecha2
+  self_collision_scope: Nonadjacent mechanical spans checked; projected link/plate crossings require separated
+    assembly layers; bearings and 3D packing pending.

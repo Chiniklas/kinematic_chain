@@ -15,16 +15,18 @@ For Mechanism 2, H and R4 are revolute, HR4 = 10 mm, and R4 is the dorsal distal
 midpoint. Mechanism 3 uses its own palmar interface and fixed rod length from
 `designs/mechanism_3/mechanism.yaml`.
 
-Mecha1 instead tracks human MCP/PIP/DIP flexion in its AD/DG/GH finger chain.
-Its complete contract is `designs/mechanism_1/requirements.md`; no HR4 objective
-is applied to Mecha1. It starts with AD/DG/GH horizontal and drives ADE clockwise
-at A, holding AB stationary during motion. Eight B/C/E/F coordinates are design
-variables; AB length/orientation may change, and E may be above or below AD.
-BC and EF remain constant-length rods. It minimizes mean squared joint-reference
-error, subject to monotonic flexion, curl caps, loop closure, anatomical-span
-clearance and three distinct triangles (default altitude ≥6 mm and every interior
-angle ≥15°). Defaults compare eight starts on 61 poses and accept on 1,001 poses.
-The rod-interface objective and force interpretation below apply to Mecha2/3.
+Mecha1 now uses the same fixed dorsal connector conditions, called HI. AB is
+fixed; ADE rotates about A. Its starting mechanical articulation, C/E/F pivots,
+AD/DG/GH offsets within ±5 mm of full anatomical lengths, and input schedule
+are optimization variables. The hand starts straight; HI=10 mm starts normal
+at the upper distal midpoint I. There is no mechanical angle-tracking objective.
+See `designs/mechanism_1/requirements.md` for all bounds and collision assumptions.
+
+Mecha1 fits three body orientations per collocation pose and enforces BC/EF/HI
+length equalities, assembly-branch signs and clearance inequalities. SLSQP
+minimizes the same maximum rod/tangent component below. Acceptance independently
+replays exact A–H circle closure and fixed-HI hand coupling over 1,001 poses.
+Motor transmission and force/power calculations are excluded for this round.
 
 ## Anatomical path
 

@@ -1,0 +1,17 @@
+- stage: hand_loop_fit
+  nfev: 150
+  closure_mm: 0.0003818194884299686
+  loop_error_mm: 0.0005073608969752286
+  clearance_mm: 2.4982624154881137
+  normal_deviation_deg: 1.6888704056513428
+- stage: hand_clearance_fit
+  nfev: 150
+  closure_mm: 0.0004048182213054474
+  loop_error_mm: 0.0008247642053760273
+  clearance_mm: 2.4988554499029068
+  normal_deviation_deg: 1.3706778480268886
+- stage: HI_minimax
+  success: true
+  message: Optimization terminated successfully
+  iterations: 283
+  usable: true
