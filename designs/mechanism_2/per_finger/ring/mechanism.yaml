@@ -395,7 +395,7 @@ outputs:
 human_hand_model:
   id: ring_finger
   reference_finger: ring
-  source_objective: /home/jianai/Documents/Codex/2026-11-10/new-chat/work/finger-offset-integration/src/co-optimization/config/objectives/ring.yaml
+  source_objective: designs/measurements/ring.yaml
   pose: horizontal_extension
   nominal_flexion_deg:
     mcp: 0.0

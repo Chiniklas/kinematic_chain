@@ -293,7 +293,7 @@ outputs:
 human_hand_model:
   id: nominal_middle_finger
   reference_finger: middle
-  source_objective: ../../../src/co-optimization/config/objectives/index.yaml
+  source_objective: designs/measurements/index.yaml
   pose: mildly_curled
   nominal_flexion_deg:
     mcp: 1.0

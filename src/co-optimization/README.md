@@ -1,9 +1,20 @@
-# Per-finger optimization
+# Shared mechanism optimization
 
-Use the root README for the active commands and file contract.
+Use `./run_optimization.sh` from the repository root. It runs `optimizer.py` with
+the selected design adapter from `design_adapters.py`:
 
-`run_adam.py` retains the bounded Adam evaluator and independent finger problems.
-All candidate persistence is delegated to `src/candidate_io.py`; all report
-generation uses `src/analysis/run.py`.
+```bash
+./run_optimization.sh --design mechanism2 --version V9
+./run_optimization.sh --design mechanism3 --finger index --version V1
+```
 
-The active objectives and ideal interface mathematics are in `objective_math.md`.
+Activate the `kinematic-chain` environment first. Settings live in
+`config/mechanism2/optimization.yaml` and `config/mechanism3/optimization.yaml`.
+The solver uses SciPy least squares followed by constrained SLSQP. Each finger
+has its own geometry and motor schedule; no variables are shared across fingers.
+
+`src/candidate_io.py` writes frozen inputs and numerical outputs. The shared
+`src/analysis/run.py` generates one version-level analysis with a default motion
+GIF. See `objective_math.md` for the current model and constraints, and the root
+README for the output contract. Historical design records are retained separately;
+they do not provide an alternative optimization entry point.

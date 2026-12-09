@@ -42,7 +42,7 @@ Notes
 4. Thumb X/Y coordinates are not recorded yet; add them once reliable measurements from the model assembly drawing are available.
 5. Once Y coordinates for digits 2–5 are available from the model assembly drawing, replace the pending-measurement entries in the table above with the actual values.
 6. Whenever a finger-base X/Y coordinate, AD type/mounting offset, or human phalanx length changes, update this file in the same set of changes and recalculate X total.
-7. Model inputs for the phalanx lengths of digits 2–5 are in src/co-optimization/config/mechanism2/objectives/; the current X-offset records are in
+7. Model inputs for the phalanx lengths of digits 2–5 are in designs/measurements/; the current X-offset records are in
    designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json. Current thumb dimensions are defined in
    designs/hand.yaml. Archived thumb candidates retain their historical 30/40 mm phalanges.
 

@@ -83,7 +83,7 @@ def load_measurements(root: Path):
         record["calculated_mount_reference_x_mm"] = record["root_x_mm"] + record["mount_offset_x_mm"]
         record["mount_reference_error_mm"] = record["mount_reference_x_mm"] - record["calculated_mount_reference_x_mm"]
         model = hand["fingers"][finger]
-        objective = yaml.safe_load((root / f"src/co-optimization/config/mechanism2/objectives/{finger}.yaml").read_text())
+        objective = yaml.safe_load((root / f"designs/measurements/{finger}.yaml").read_text())
         if record["lengths_mm"] != model["phalanx_lengths_mm"] or record["lengths_mm"] != objective["phalanx_lengths_mm"]:
             raise ValueError(f"Phalanx lengths disagree between the index, hand YAML and objective for {finger}")
         for joint, angle in model["joint_flexion_max_deg"].items():
@@ -150,7 +150,7 @@ def write_analysis(output: Path, records, hand):
               "The generator validates phalanx sums and reports X-offset arithmetic discrepancies, compares the four finger lengths against both `designs/hand.yaml` and the per-finger objective YAMLs, compares reference angles against those objectives, and compares thumb lengths against the shared hand definition and root/mount offsets against archived records. It stops on disagreement between length/angle inputs or archived offsets, records the table-total discrepancy separately, and leaves missing coordinates unassigned.", "",
               "- `FINGER_DIMENSIONS.txt`: human-readable length and signed-offset index.",
               "- `designs/hand.yaml`: Mechanism 3 anatomy and reference flexion parameters.",
-              "- `src/co-optimization/config/mechanism2/objectives/<finger>.yaml`: length and reference-angle inputs and measurement method.",
+              "- `designs/measurements/<finger>.yaml`: length and reference-angle inputs and measurement method.",
               "- `designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json`: root offsets and mount-offset magnitudes.",
               "- `designs/hand.yaml` / `thumb`: user-specified 60/30/30 mm thumb link lengths and retained skin depths.", "",
               ]

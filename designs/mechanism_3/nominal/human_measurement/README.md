@@ -56,7 +56,7 @@ The generator validates phalanx sums and reports X-offset arithmetic discrepanci
 
 - `FINGER_DIMENSIONS.txt`: human-readable length and signed-offset index.
 - `designs/hand.yaml`: Mechanism 3 anatomy and reference flexion parameters.
-- `src/co-optimization/config/mechanism2/objectives/<finger>.yaml`: length and reference-angle inputs and measurement method.
+- `designs/measurements/<finger>.yaml`: length and reference-angle inputs and measurement method.
 - `designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json`: root offsets and mount-offset magnitudes.
 - `designs/hand.yaml` / `thumb`: user-specified 60/30/30 mm thumb link lengths and retained skin depths.
 

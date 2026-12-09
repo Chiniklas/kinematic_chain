@@ -165,9 +165,9 @@ The version-level `analysis/force_transmission.csv` combines ideal normalized cu
 force gains for all confirmed pin-ended rods; it does not infer a real motor load.
 The same version-level analysis includes `motion.gif` by default, with FGH drawn
 as a shaded three-point body.
-The old Adam runner remains available through `run_optimization_legacy.sh` for
-historical reproduction. Its profiles and target drawings are grouped under
-`src/co-optimization/config/mechanism2/`.
+Anatomical measurement drawings and their estimates are in `designs/measurements/`.
+The original biomimetic concept and transition to Mechanism 2 are documented in
+[the design history](docs/design_history/README.md).
 
 Rebuild retained records without rerunning optimization:
 

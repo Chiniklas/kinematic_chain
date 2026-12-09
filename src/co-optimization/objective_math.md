@@ -1,163 +1,67 @@
-# Ideal fixed-contact objective mathematics
+# Fixed-interface optimization model
 
-There are four independent optimization problems, one for each long finger. Every
-problem starts from the same nominal Mechanism 2 dimensions but owns its own design
-vector and Adam state.
+The shared optimizer solves each finger independently, using design-specific
+attachment geometry and a common A–H linkage core.
 
-## Ideal mechanism–hand interface
+## Initial condition and variables
 
-The current interface deliberately ignores cuff compliance, skin motion, attachment
-pressure, backlash, and out-of-plane motion. The distal phalanx is a rigid body. `R4`
-is an exact revolute joint fixed at the longitudinal midpoint of its upper surface,
-and `H–R4` is an ideal rigid two-force rod.
+All three anatomical flexion angles and finger spread start at zero. The initial
+H–R4 rod is surface-normal. AD, installed phase, mount tilt and mount clearance
+are fixed. Nine initial geometry parameters determine the eleven adjustable
+core dimensions. The motor angles at the remaining collocation poses are also
+optimized. Rod length is fixed, not a design variable.
 
-The crank angle `q` is the sole prescribed motion coordinate. The ideal compliant
-finger has one passive curl coordinate `s in [0,1]`, constrained to the measured
-horizontal-to-maximum-curl path:
+For Mechanism 2, H and R4 are revolute, HR4 = 10 mm, and R4 is the dorsal distal
+midpoint. Mechanism 3 uses its own palmar interface and fixed rod length from
+`designs/mechanism_3/mechanism.yaml`.
 
-```text
-a_fj(s) = s a_fj,max
-theta_f1(s) = -a_f1(s)
-theta_f2(s) = -(a_f1(s) + a_f2(s))
-theta_f3(s) = -(a_f1(s) + a_f2(s) + a_f3(s)).
-```
+## Anatomical path
 
-With `u(theta)=[cos(theta),sin(theta)]` and fixed dorsal mount clearance `c`,
+Let normalized progress be `s ∈ [0,1]`, curl cap `c_f`, measured joint maxima
+`a_j,max`, and segment lengths `l_j`. The finger path is
 
 ```text
-P_DIP,f(s) = l_f1 u(theta_f1) + l_f2 u(theta_f2) + [0,-c]
-P_tip,f(s) = P_DIP,f(s) + l_f3 u(theta_f3)
-R4_f(s) = 0.5 (P_DIP,f(s) + P_tip,f(s)).
+a_j(s) = s c_f a_j,max
+theta_j(s) = -sum_(i=1..j) a_i(s)
+P_j(s) = [0,-mount_clearance] + sum_(i=1..j) l_i [cos(theta_i),sin(theta_i)].
 ```
 
-There is no slider coordinate and no contact-point travel objective.
+Caps are index 0.845, middle 1, ring 1, little 0.705. For dorsal attachment,
+`R4(s) = (P_DIP(s) + P_tip(s))/2`. The palmar adapter offsets that point by the
+distal thickness toward the lower surface.
 
-This first idealization has zero hand stiffness and only one finger synergy DOF; it
-does not yet predict force. For every increasing crank sample, closure selects the
-nearest nondecreasing passive root `s_k`. The hard admissible-motion rule is
+## Objective and hard constraints
+
+At pose k, let `v_k = (H(q_k)-R4(s_k))/||H(q_k)-R4(s_k)||` and let `t_k` be the
+distal surface tangent. Minimize an auxiliary bound z:
 
 ```text
-s_0 = 0,   0 <= s_k <= 1,   s_(k+1) >= s_k,
-s_(K-1) >= 1 - 0.01.
+minimize z
+subject to -z ≤ v_k · t_k ≤ z for every collocation pose k.
 ```
 
-Because all measured flexion maxima are nonnegative and every joint angle is scaled
-by the same monotone `s`, no joint can bend dorsally or reverse midway through curl.
-There is no prescribed `s(q)` law and no hand/crank ratio.
+This minimizes the worst absolute tangential component of the rod direction,
+equivalently the worst angular deviation from the intended surface normal while
+the rod stays on the intended side. Reported angle error is
+`asin(|v_k · t_k|)`.
 
-Each design vector contains 11 mechanism lengths and `L_tip_rod`. The horizontal
-ground baseline `L_ad=54 mm`, finger geometry, palm geometry, and `D–J1` clearance are
-fixed inputs.
+Other constraints enforce fixed rod closure, monotonically increasing motor
+angles, valid circle-intersection assemblies, dimension bounds, intended-side
+attachment and sampled hand–mechanism clearance. FGH and CDG are rigid plates
+for collision checks. Deliberate mount/contact neighborhoods are exempted.
 
-## Hard constraint 1: intended-workspace rod closure
+SciPy least squares first fits an assembly and clearance, then SLSQP solves the
+constrained minimax problem. Defaults use three starts and 41 collocation poses,
+with a 0.35 mm collocation clearance target. Candidate selection and acceptance
+also use a denser 1,001-pose replay with exact fixed-rod closure. Dense acceptance
+requires nonpenetration; it is not continuous-between-samples certification.
+Mechanism 3 additionally checks its specified normal-alignment tolerance.
 
-For mechanism TCP `H(q;x)`, fixed-contact closure residual is
+## Force interpretation
 
-```text
-r_f(q,s;x) = abs(||H(q;x)-R4_f(s)|| - L_tip_rod).
-```
-
-A sampled static search selects a terminal crank angle where maximum curl can close:
-
-```text
-q_f,* = first forward root of r_f(q,1;x)=0,
-```
-
-or uses the minimum-residual sample when no root exists. The commanded crank samples
-are `K=31` increasing values from `0` to `q_f,*`. At each fixed `q_k`, the passive
-coordinate is the nearest nondecreasing root of
-
-```text
-r_f(q_k,s_k;x)=0.
-```
-
-Fallback residuals remain visible to the hard closure test; the solver cannot make an
-incompatible design feasible by silently moving the contact or reversing the finger.
-
-Adam receives differentiable feasibility guidance
-
-```text
-J_closure-guide,f = (1/K) sum_k (r_f,k / 5 mm)^2,
-```
-
-but candidate acceptance uses the hard rule
-
-```text
-max_k r_f,k <= 0.1 mm.
-```
-
-Both endpoints are included, so a low mean cannot hide a disconnected pose.
-
-## Hard constraint 2: hand–mechanism non-collision
-
-Mechanism edges are represented as 2 mm-radius capsules, the output rod as a
-1.5 mm-radius capsule, and rigid ternary bodies as expanded polygons. Palm and
-phalanges use their rounded-rectangle geometry. Only the intentional `D–J1` mount and
-the 4 mm neighborhood around fixed `R4` are excluded.
-
-For signed primitive clearance `d_f,k,p`, positive means separated and negative means
-penetration. The hard sampled rule is
-
-```text
-min_(k,p) d_f,k,p >= 0.
-```
-
-Adam is guided toward the configured `c_safe=2 mm` clearance through a smooth hinge:
-
-```text
-h_sigma(z) = sigma log(1+exp(z/sigma)), sigma=0.5 mm
-J_clearance-guide,f = SmoothMax_(k,p)
-    (h_sigma(c_safe-d_f,k,p)/c_safe)^2.
-```
-
-Collision is evaluated at all 31 poses but is not yet continuously certified between
-samples.
-
-## Sole design objective: output-rod perpendicularity
-
-Let
-
-```text
-v_f,k = (H(q_k;x)-R4_f(s_k)) / ||H(q_k;x)-R4_f(s_k)||
-t_f,k = u(theta_f3(s_k)).
-```
-
-The ideal rod is perpendicular to the distal surface when its tangential component is
-zero:
-
-```text
-e_perpendicular,f,k = (v_f,k dot t_f,k)^2
-J_perpendicular,f = SmoothMax_k e_perpendicular,f,k.
-```
-
-The loss is orientation-independent, equals zero for a normal rod, and equals one for
-a rod parallel to the distal surface. Reports also show
-
-```text
-delta_f,k = asin(clamp(abs(v_f,k dot t_f,k),0,1)),
-```
-
-the angular deviation from the surface normal.
-
-## Adam training loss and acceptance
-
-Perpendicularity is the only design-quality objective. Closure, hand-motion
-admissibility, and non-collision are hard constraints. Closure and collision retain
-smooth guidance terms because a Boolean rejection has no useful finite-difference
-gradient:
-
-```text
-L_Adam,f = (1 J_closure-guide,f
-            + 5 J_clearance-guide,f
-            + 1 J_perpendicular,f) / 7.
-```
-
-These coefficients do not turn feasibility terms into product objectives. Candidate
-ranking first counts passed hard constraints; only equally feasible candidates are
-compared by training loss. A promotable candidate must curl monotonically downward to
-the measured maximum, close the fixed `H–R4` rod, and avoid unintended hand penetration
-at every sampled pose.
-
-Force-transmission Jacobians, interface pressure, compliance, actuator limits,
-singularity margins, and a multi-DOF stiffness/equilibrium hand model are intentionally
-deferred.
+For a confirmed ideal pin-ended rod, motor virtual work gives
+`F_rod / torque = 1 / |v · dH/dq|`, using metres and radians. Projection onto the
+distal normal/tangent gives the reported normalized force gains. This is not a
+calibrated fingertip-contact force prediction. Unspecified hardware joint types
+produce no force prediction. Friction, compliance, backlash and actuator limits
+are outside this model.

@@ -5,6 +5,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import sys
@@ -15,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/analysis'),str(ROOT/'tools')]
 from candidate_io import write_outputs, write_yaml, analysis_status
 from run import run_analysis
-from _common import load_run_adam
+from workspace_sweep import DistanceConstraintSolver
 from plot_combined_abstraction import apply_finger_objective
 
 CANDIDATES=ROOT/'designs/mechanism_2/candidates'
@@ -37,16 +38,44 @@ def recorded_result(source):
             'optimizer_record_available':False}
 
 
+def reconstruct_initial_pose(template, lengths, phase_deg):
+    """Recover a recorded starting assembly without any optimization dependency."""
+    data = copy.deepcopy(template)
+    original = {node['id']: node['initial_position_mm'] for node in data['nodes']}
+    origin = np.asarray(original['d'])
+    ad = lengths['L_ad']
+    ex = (lengths['L_ae']**2 - lengths['L_de']**2 - ad**2) / (2*ad)
+    ey_squared = lengths['L_de']**2 - ex**2
+    if ey_squared < 0:
+        raise ValueError('Recorded ground triangle cannot assemble')
+    fixed = {'a': [-ad, 0.], 'b': [-ad, lengths['L_ab']],
+             'd': [0., 0.], 'e': [ex, math.sqrt(ey_squared)]}
+    for node in data['nodes']:
+        node['initial_position_mm'] = fixed.get(
+            node['id'], (np.asarray(original[node['id']]) - origin).tolist())
+    for dimension in data['dimensions']:
+        dimension['value'] = lengths[dimension['id']]
+    data.setdefault('analysis', {}).setdefault('workspace_sweep', {}).update(
+        solver_tolerance_mm=1e-10, max_iterations=200)
+    solver = DistanceConstraintSolver(data)
+    pose = solver.solve(0., solver.initial)
+    if pose is None:
+        raise ValueError('Recorded canonical assembly cannot close')
+    # Continuation from zero preserves the recorded branch for either phase sign.
+    steps = max(2, math.ceil(abs(phase_deg)/.25)+1)
+    for angle in np.linspace(0., phase_deg, steps)[1:]:
+        pose = solver.solve(float(angle), pose.positions)
+        if pose is None:
+            raise ValueError('Recorded installed-phase assembly cannot close')
+    return pose.positions
+
 def v5_mechanism(finger,parameters,result):
     """Materialize saved V5 lengths and phase, preserving its recorded motion."""
     data=read_record(ARCHIVE/f'ring_little_reoptimization/input_snapshot/{finger}/mechanism.yaml')
-    lengths=parameters['lengths_mm'];phase=parameters['phase_deg'];tilt=parameters['mount_tilt_deg']
-    module=load_run_adam()
-    poses=module._phase_workspace_poses(lengths,np.array([0.]),tilt,phase)
-    if len(poses)!=1:raise ValueError(f'Cannot reconstruct {finger} V5 starting pose')
-    angle=np.radians(tilt);rotation=np.array([[np.cos(angle),-np.sin(angle)],[np.sin(angle),np.cos(angle)]])
+    lengths=parameters['lengths_mm'];phase=parameters['phase_deg']
+    positions = reconstruct_initial_pose(data, lengths, phase)
     for node in data['nodes']:
-        point=rotation@np.array(poses[0][1][node['id']]);node['initial_position_mm']=point.tolist();node['layout']=(point/14).tolist()
+        point=np.asarray(positions[node['id']]);node['initial_position_mm']=point.tolist();node['layout']=(point/14).tolist()
     for dimension in data['dimensions']:dimension['value']=lengths[dimension['id']]
     for attachment in data['exoskeleton_attachments']:
         if attachment['id']=='distal_output_rod':attachment['assumed_length_mm']=lengths['L_tip_rod']
