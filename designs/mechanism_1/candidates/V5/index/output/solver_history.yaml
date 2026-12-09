@@ -1,0 +1,11 @@
+- stage: least_squares
+  nfev: 29
+  success: true
+- stage: hard_constraint_feasibility
+  iterations: 11
+  success: true
+  message: Optimization terminated successfully
+- stage: compactness_SLSQP
+  iterations: 500
+  success: false
+  message: Iteration limit reached

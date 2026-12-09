@@ -45,9 +45,9 @@ Notes
 6. Whenever a finger-base X/Y coordinate, AD type/mounting offset, or human phalanx length changes, update this file in the same set of changes and recalculate X total.
 7. Model inputs for the phalanx lengths of digits 2–5 are in designs/measurements/; the current X-offset records are in
    designs/mechanism_2/candidates/_archive/four_finger_offsets_2026_11_17/summary.json. Current thumb dimensions are defined in
-   designs/hand.yaml. Archived thumb candidates retain their historical 30/40 mm phalanges.
+   designs/measurements/hand.yaml. Archived thumb candidates retain their historical 30/40 mm phalanges.
 
-The separate human hand dimension definition for Mechanism 3 is in designs/hand.yaml.
+The separate human hand dimension definition for Mechanism 3 is in designs/measurements/hand.yaml.
 
 Mecha1 V3 Trial Mount and Mechanical Spans
 ----------------------------------------
@@ -111,3 +111,19 @@ Ring        49.000   31.000   31.000     +5.000 / +5.000 / +5.000
 Little      39.000   28.000   28.000     +5.000 / +5.000 / +5.000
 
 Full-precision results: designs/mechanism_1/candidates/V4/analysis/span_comparison.csv
+
+Mecha1 V5 Side-Mounted Direct H Pin
+---------------------------------
+
+Human anatomy and root coordinates above are unchanged. Shared A=[0,10] and
+B=[0,30] mm remain relative to each MCP; the tangential mounting offset remains
+zero. No rear motor position is changed. H is now pinned directly at the distal
+midpoint in side view, replacing the V4 HI attachment for this trial.
+
+Finger      AD       DG       GH       Offsets from human (AD / DG / GH)
+Index       35.000   21.087   30.000     -5.000 / -3.913 / +5.000
+Middle      44.196   29.916   27.699     -4.804 / +2.916 / +0.699
+Ring        39.000   21.000   30.728     -5.000 / -5.000 / +4.728
+Little      29.000   27.363   23.827     -5.000 / +4.363 / +0.827
+
+Full-precision results: designs/mechanism_1/candidates/V5/analysis/span_comparison.csv

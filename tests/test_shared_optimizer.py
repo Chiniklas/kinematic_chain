@@ -39,7 +39,7 @@ class SharedOptimizerTests(unittest.TestCase):
                 self.assertGreater(float(delta@fit.normal[0]),0.)
                 np.testing.assert_allclose(fit.hand[0,:,1],-fit.mount,atol=1e-12)
                 self.assertNotIn('L_tip_rod',fit.bounds_len)
-                maxima=np.array(list(yaml.safe_load((ROOT/'designs/hand.yaml').read_text())['fingers'][name]['joint_flexion_max_deg'].values()))
+                maxima=np.array(list(yaml.safe_load((ROOT/'designs/measurements/hand.yaml').read_text())['fingers'][name]['joint_flexion_max_deg'].values()))
                 np.testing.assert_allclose(np.rad2deg(fit.angles),maxima*cap)
 
     def test_mechanism3_contact_matches_its_original_anatomy_definition(self):

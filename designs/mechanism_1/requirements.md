@@ -1,93 +1,97 @@
-# Mecha1 requirements — dorsal HI synthesis
+# Mecha1 requirements — passive side-mounted hand
 
 Updated from the designer's instructions on 2026-12-09.
 
 ## Fixed conditions
 
-- Mecha1 retains fixed AB and moving ADE/DCG/GFH, connected by passive BC and EF.
-- Every finger uses the same AB=20 mm, normal to the palm. In each sagittal
-  frame the human MCP=[0,0], A=[0,10], and B=[0,30] mm. These mounting values
-  are user-approved trial settings; unknown absolute root Y values stay unknown.
-- Add a rigid **HI=10 mm** connector, with revolute joints at both H and I.
-  I is at the midpoint of the human distal phalanx's upper/dorsal surface,
-  using the same surface convention as Mecha2's R4 attachment.
-- The human finger starts straight, with zero MCP/PIP/DIP flexion. HI starts
-  exactly surface-normal, so H initially equals I+[0,10] mm.
-- The prescribed hand path reaches the measured flexion maxima times the curl
-  cap: index .845, middle 1, ring 1, little .705. Human anatomy is unchanged.
-- ADE q is a generalized input coordinate. Motor M, MN/NP, input power and
-  torque transmission are excluded from this optimization and its active view.
+- Fixed AB; moving ADE / DCG / GFH; passive push rods BC / EF.
+- Common mounting for all four fingers: MCP=[0,0], A=[0,10], B=[0,30] mm.
+  AB=20 mm is perpendicular to the palm. Test the original position first;
+  only introduce a minimal shared forward shift if palm clearance requires it;
+  unknown absolute anatomical root Y coordinates remain unknown.
+- H is a revolute pin directly on the distal/last phalanx, exactly 10 mm back
+  from the fingertip along that phalanx,
+  viewed from the side at its joint centerline. No HI rod or I joint.
+- The human hand is passive. MCP/PIP/DIP flexion starts at zero and ends at
+  measured maxima multiplied by curl caps: index .845, middle/ring 1, little .705.
+  Every joint is bounded by [0, its capped maximum] throughout travel.
+  No upward bending/hyperextension or reopening during the closing sweep.
+- No fixed DIP/PIP ratio is assumed. The solver chooses a compatible monotonic
+  hand path; the single H pin leaves one passive hand freedom. Stiffness,
+  contact and equilibrium are unspecified, so uniqueness is not claimed.
+- Side mounting permits sagittal projected overlap with the fingers, while
+  palm interference is forbidden.
+  Lateral spacers, bearings and actual 3D assembly clearances are unspecified.
+- ADE rotation is the generalized input. Rear motor M, MN/NP, input power
+  and force transmission are excluded for now.
 
-## Free mechanical design and bounds
+## Free design variables and bounds
 
-The mechanism does **not** have to match the human MCP/PIP/DIP angles. Its
-initial articulation is free, including an arched assembly above a straight
-hand. The mechanical input is clockwise ADE rotation relative to that initial
-pose. There is no mechanical-versus-human joint-angle tracking constraint.
-
-Let Lp/Lm/Ld be the full measured proximal/middle/distal phalanx lengths:
+Let Lp/Lm/Ld be the full measured proximal/middle/distal phalanx lengths.
+Local triangle coordinates rotate with their corresponding serial span.
 
 | Variable | Bound |
 |---|---|
 | AD / DG / GH | Lp / Lm / Ld plus separate offsets in [-5,+5] mm |
-| C coordinates relative to D, in the DCG body frame | x,y each in [-2Lp,+2Lp] |
-| E coordinates relative to A, in the ADE body frame | x in [-Lp,2.5Lp], y in [-2Lp,+2Lp] |
-| F coordinates relative to G, in the GFH body frame | x,y each in [-2Ld,+2Ld] |
-| Absolute AD heading, clockwise | [-65,110] degrees |
-| Absolute DG heading, clockwise | [-80,230] degrees |
-| Absolute GH heading, clockwise | [-80,260] degrees |
-| ADE input travel relative to initial pose | [0,110] degrees, strictly monotonic |
+| C relative to D, DCG body frame | x in [-Lm,+Lm], y in [-20,+20] mm |
+| E relative to A, ADE body frame | x in [0,Lp], y in [6,20] mm |
+| F relative to G, GFH body frame | x in [-Ld,+Ld], y in [-20,+20] mm |
+| AD clockwise heading | [0,110] degrees, initially zero |
+| DG clockwise heading | [-100,250] degrees; initial heading free |
+| GH clockwise heading | [-100,280] degrees; initial heading free |
+| ADE input travel | [0,110] degrees, strictly increasing |
 | Every rigid triangle | altitude >=6 mm, every interior angle >=15 degrees |
 
-Offsets alter mechanical dimensions only. GH still references the full distal
-measurement; the free starting articulation puts H above the distal midpoint.
-All synthesized dimensions remain constant during motion. Numerical pose
-variables enforce rigid ADE/DCG/GFH plus constant BC/EF; dense acceptance uses
-the separate exact circle-closure evaluator on one continuous assembly branch.
+E stays on the upper side of AD in the ADE body frame. Mechanical angles need not match anatomical
+angles. GH is bounded around the full distal length even though H attaches at
+a point 10 mm from its tip. All synthesized dimensions remain constant through motion.
 
-## Optimization objective
+## Objective and solver
 
-With t the human distal-surface tangent and u=(H-I)/10, minimize the worst
-absolute tangential component |u dot t| across the prescribed hand travel.
-Equivalently, minimize the maximum deviation of HI from the surface normal.
-HI length is fixed, never an optimization variable. Full hand travel and
-clearance are hard requirements; matching mechanical articulation is not.
+Minimize the sum of squared normalized C/E/F local coordinates, with weak
+smooth-path and span-offset penalties. Hand-path preference is a numerical
+selector, not an actuator or imposed anatomical coupling. Pin coincidence,
+loop closure, hand limits, full end travel and triangle quality are hard
+acceptance conditions; compactness is optimized within them.
 
-The solver fits loop closure and interference, then runs constrained minimax
-SLSQP. It compares independent starts; previous solver states can be supplied
-as frozen numerical warm starts. Rejected starts are retained in the output.
+Compare four automatic starts using 31 collocation poses. First fit feasibility,
+then polish hard constraints and compactness with constrained SLSQP. Frozen
+numerical warm starts can be supplied. Retain all trial reports and failures.
+Changing trial outcomes must not silently relax anatomical or geometric bounds.
 
-## Interference model and acceptance
+## Independent acceptance
 
-- Model palm/proximal/middle/distal flesh as capsules using the measured hand
-  dimensions. They extend from the dorsal reference toward the palmar side.
-- Check every core member (including AB) as a 2 mm radius capsule and the filled
-  ADE/DCG/GFH plates with a 2 mm edge inflation. Edges alone do not suffice.
-- Model HI with a 1.5 mm radius. Match Mecha2's explicit contact exemption:
-  the final 4 mm of HI at I is excluded against the hand capsules. No plate
-  interior or A-mount exemption is used. Interference outside that contact
-  region must be avoided.
-- Target at least 0.5 mm clearance on the 31-pose fitting grid. Require at least
-  0.25 mm clearance on the independent 1,001-pose exact-HI replay.
-- Require HI closure error <1e-5 mm, valid core closures with positive branch
-  margins, constant rigid dimensions, positive dorsal-side attachment and
-  strictly monotonic input through the complete hand path.
-- Check 2 mm clearance between the nonadjacent first and third mechanical
-  spans. Core projected rod/plate crossings require separated assembly layers.
-  This sagittal model does not certify bearing volumes, plate layer spacing,
-  lateral hardware, cross-finger 3D packing or calibrated contact forces.
+- Replay the mechanism with exact circle closure over 1,001 poses on a continuous
+  assembly branch. Require each circle-intersection height to remain at least 1 mm from
+  loop dead centre, plus rigid-length error <1e-7 mm.
+- Solve bounded sequential passive hand IK for those independently replayed H
+  positions. Require H-to-hand-attachment error <1e-5 mm throughout the sweep.
+- Check every hand joint against zero and its capped upper bound, check both
+  end poses, and reject decreases in flexion. Require each joint's sampled
+  increment <2 degrees to reject jumps on this validation grid.
+- Enforce triangle quality, monotonic input and a vertical initial H velocity
+  compatible with a straight, fully extended hand.
+- Check the conservative sagittal bounding rectangle of the existing rounded
+  3D palm: 90 mm long and 25 mm deep, below its dorsal surface y=0. Its local
+  front x coordinate is minus the measured finger-root X offset. Check it against every core member including AB with 2 mm member radius and
+  against filled ADE/DCG/GFH plates with 2 mm edge inflation. Require 0.5 mm
+  clearance on the fitting grid and at least 0.25 mm on dense replay. No palm contact exemption is applied. The box conservatively includes the
+  rounded corners. Depth and layer dimensions remain model assumptions.
+- Re-solve pin closure on different display grids. Never draw a stretched pin,
+  silently clip an impossible hand pose or substitute a prescribed hand actuator.
 
-These are broad design bounds, not a compactness objective or a global-optimum
-claim. A collision-free result within this model can still need packaging work.
+This establishes a sampled compatible path. It does not certify continuous
+motion between samples, a unique passive equilibrium, lateral hardware
+clearance, load capacity or reliable force feedback.
 
 ## Records and visualization
 
-Use the common `run_optimization.sh --design mecha1 --version Vn` entry point.
-Configuration stays under `src/co-optimization/config/mechanism1/`.
-Store frozen inputs and numerical outputs per finger, with one version-level
-analysis directory and a GIF by default. Keep original/V1/V2/V3 records intact.
+Use the common `run_optimization.sh --design mecha1 --version Vn` workflow.
+Keep configuration under `src/co-optimization/config/mechanism1/`, per-finger
+frozen inputs/outputs and one version-level analysis with a GIF by default.
+Preserve original and V1–V5 records unchanged.
 
-The interactive view must draw solid hand capsules, shaded ADE/DCG/GFH,
-passive BC/EF and the actual fixed HI rod, with revolute H and I. Show separate
-hand and mechanical angles and current clearance. Dragging I/H or using the
-ADE slider must solve passive hand progress from HI closure, not stretch HI.
+Draw shaded ADE/DCG/GFH, BC/EF, the passive hand and the direct H revolute pin.
+Show hand and mechanism angles separately, anatomical limits and pin error.
+The ADE slider and H dragging must select valid closed poses. No HI/I or rear
+motor overlay is shown for this side-mounted trial.

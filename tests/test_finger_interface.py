@@ -19,7 +19,7 @@ import collision_geometry as scalar
 
 
 class FingerInterfaceTests(unittest.TestCase):
-    def config(self):return yaml.safe_load((ROOT/'src/co-optimization/config/mechanism1/optimization.yaml').read_text())
+    def config(self):return yaml.safe_load((ROOT/'designs/mechanism_1/candidates/V4/index/input/optimization.yaml').read_text())
     def doc(self,finger):return yaml.safe_load((ROOT/'designs/mechanism_1/candidates/V4'/finger/'mechanism.yaml').read_text())
 
     def test_collinear_disjoint_segments_do_not_intersect(self):

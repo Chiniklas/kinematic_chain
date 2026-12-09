@@ -310,7 +310,7 @@ outputs:
   node: h
   body: distal_body
 hand:
-  definition: ../hand.yaml
+  definition: ../measurements/hand.yaml
   reference_finger: middle
   mount:
     mechanism_node: d

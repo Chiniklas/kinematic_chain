@@ -1,0 +1,65 @@
+objective: minimize_side_mount_size
+fingers:
+- finger: index
+  minimum_joint_increment_deg: -0.10584564311238154
+  end_MCP_deg: 46.14784738695849
+  end_PIP_deg: 13.794434263963197
+  end_DIP_deg: 53.59985405757787
+  samples: 1001
+  maximum_mechanical_vs_hand_angle_difference_deg: 63.64887930886558
+  rms_mechanical_vs_hand_angle_difference_deg: 32.486623964712514
+  maximum_H_pin_error_mm: 4.2143809649573155e-10
+  minimum_passive_hand_increment_deg: 5.7295779232191535e-09
+  minimum_passive_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 0.0
+  AB_length_mm: 20.0
+  A_hover_mm: 10.0
+  AB_tangential_component_mm: 0.0
+- finger: middle
+  minimum_joint_increment_deg: -0.10465912563680035
+  end_MCP_deg: 47.990313523726755
+  end_PIP_deg: 18.234758255131197
+  end_DIP_deg: 88.86997513884704
+  samples: 1001
+  maximum_mechanical_vs_hand_angle_difference_deg: 72.79461484260382
+  rms_mechanical_vs_hand_angle_difference_deg: 40.656840583519816
+  maximum_H_pin_error_mm: 9.747279425251391e-09
+  minimum_passive_hand_increment_deg: 5.7295777566857e-09
+  minimum_passive_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 0.0
+  AB_length_mm: 20.0
+  A_hover_mm: 10.0
+  AB_tangential_component_mm: 0.0
+- finger: ring
+  minimum_joint_increment_deg: -0.07978683790719998
+  end_MCP_deg: 42.03704474326473
+  end_PIP_deg: 21.38710606187435
+  end_DIP_deg: 55.205016096956
+  samples: 1001
+  maximum_mechanical_vs_hand_angle_difference_deg: 59.718052893369205
+  rms_mechanical_vs_hand_angle_difference_deg: 22.285372578122367
+  maximum_H_pin_error_mm: 9.240588472945513e-11
+  minimum_passive_hand_increment_deg: 0.013189995211997374
+  minimum_passive_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 0.0
+  AB_length_mm: 20.0
+  A_hover_mm: 10.0
+  AB_tangential_component_mm: 0.0
+- finger: little
+  minimum_joint_increment_deg: -0.21855342611983986
+  end_MCP_deg: 60.18217892938699
+  end_PIP_deg: -13.350284688150929
+  end_DIP_deg: 58.67537458684114
+  samples: 1001
+  maximum_mechanical_vs_hand_angle_difference_deg: 74.71277160235451
+  rms_mechanical_vs_hand_angle_difference_deg: 33.526047181888316
+  maximum_H_pin_error_mm: 6.194436447021794e-06
+  minimum_passive_hand_increment_deg: 5.5066852670641875e-09
+  minimum_passive_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 7.105427357601002e-15
+  AB_length_mm: 20.0
+  A_hover_mm: 10.0
+  AB_tangential_component_mm: 0.0
+scope: Direct H side pin with passive anatomical joint limits and monotonic flexion. Projected overlaps
+  are permitted. One passive hand freedom remains; unique equilibrium, lateral assembly spacing and input
+  power are not evaluated.

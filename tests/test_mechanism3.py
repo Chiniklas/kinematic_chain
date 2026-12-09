@@ -27,7 +27,7 @@ class Mechanism3Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory); (folder/'model').mkdir()
             (folder/'model/mechanism.yaml').write_text(yaml.safe_dump(definition))
-            hand = yaml.safe_load((ROOT/'designs/hand.yaml').read_text())
+            hand = yaml.safe_load((ROOT/'designs/measurements/hand.yaml').read_text())
             hand['fingers']['index']['phalanx_lengths_mm']['distal'] = 29.
             (folder/'hand.yaml').write_text(yaml.safe_dump(hand))
             loaded = load_definition(folder/'model/mechanism.yaml')

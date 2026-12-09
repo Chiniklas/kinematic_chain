@@ -1,0 +1,550 @@
+schema_version: 1
+mechanism:
+  id: mechanism1_ring_V5
+  name: V5 Mecha1 ring · side-mounted H pin
+  model_kind: planar_body_joint_graph
+  status: unvalidated_side_pin
+  dimension_units: mm
+  notes:
+  - AB=20 mm shared; A remains 10 mm above the human MCP.
+  - H is pinned directly to the midpoint of the distal phalanx with a revolute joint; there is no HI rod.
+  - Side mounting permits projected overlap with the hand. Input power and motor transmission are excluded.
+  - Hand joints are passive, bounded by anatomy, monotonic and nonnegative. No fixed DIP/PIP ratio is
+    imposed.
+  - One passive hand freedom remains; the recorded path is a compatible branch, not a unique equilibrium
+    claim.
+sources:
+- file: nominal_geometry.yaml
+  kind: frozen_original_parameters
+- file: sources/explanation.png
+  kind: original_CAD_topology
+display:
+  ground_vertices_mm:
+  - - -2.0
+    - 10.0
+  - - -2.0
+    - 30.0
+  - - 2.0
+    - 30.0
+  - - 2.0
+    - 10.0
+nodes:
+- id: a
+  kind: revolute
+  fixed: true
+  layout:
+  - 0.0
+  - 0.7142857142857143
+  initial_position_mm:
+  - 0.0
+  - 10.0
+- id: b
+  kind: revolute
+  fixed: true
+  layout:
+  - 0.0
+  - 2.142857142857143
+  initial_position_mm:
+  - 0.0
+  - 30.0
+- id: c
+  kind: revolute
+  fixed: false
+  layout:
+  - 2.6106891282027505
+  - -0.059413111314318305
+  initial_position_mm:
+  - 36.549647794838506
+  - -0.8317835584004563
+- id: d
+  kind: revolute
+  fixed: false
+  layout:
+  - 2.7857142864285716
+  - 0.7142857137995154
+  initial_position_mm:
+  - 39.00000001
+  - 9.999999993193216
+- id: e
+  kind: revolute
+  fixed: false
+  layout:
+  - 0.20599192158554572
+  - 0.023051190158759432
+  initial_position_mm:
+  - 2.88388690219764
+  - 0.32271666222263207
+- id: f
+  kind: revolute
+  fixed: false
+  layout:
+  - 4.3550206616067575
+  - 1.9783358018352128
+  initial_position_mm:
+  - 60.9702892624946
+  - 27.69670122569298
+- id: g
+  kind: revolute
+  fixed: false
+  layout:
+  - 4.164240380318293
+  - 1.3056111830700392
+  initial_position_mm:
+  - 58.2993653244561
+  - 18.278556562980548
+- id: h
+  kind: reference
+  fixed: false
+  layout:
+  - 5.928571429943403
+  - -2.0512277590764175e-10
+  initial_position_mm:
+  - 83.00000001920765
+  - -2.8717188627069845e-09
+  external_joint_type: revolute
+  role: direct distal midpoint side pin
+bodies:
+- id: ground
+  kind: ground
+  nodes:
+  - a
+  - b
+  color: '#2563eb'
+  draw_order: 1
+- id: input_body
+  kind: rigid_body
+  nodes:
+  - a
+  - d
+  - e
+  color: '#64748b'
+  draw_order: 3
+- id: central_body
+  kind: rigid_body
+  nodes:
+  - c
+  - d
+  - g
+  color: '#059669'
+  draw_order: 3
+- id: distal_body
+  kind: rigid_body
+  nodes:
+  - f
+  - g
+  - h
+  color: '#dc2626'
+  draw_order: 3
+- id: loop_1_coupler
+  kind: binary_link
+  nodes:
+  - b
+  - c
+  color: '#8b5cf6'
+  draw_order: 3
+- id: link_ef
+  kind: binary_link
+  nodes:
+  - e
+  - f
+  color: '#d97706'
+  draw_order: 3
+joints:
+- node: a
+  type: revolute
+  bodies:
+  - ground
+  - input_body
+- node: b
+  type: revolute
+  bodies:
+  - ground
+  - loop_1_coupler
+- node: c
+  type: revolute
+  bodies:
+  - central_body
+  - loop_1_coupler
+- node: d
+  type: revolute
+  bodies:
+  - input_body
+  - central_body
+- node: e
+  type: revolute
+  bodies:
+  - input_body
+  - link_ef
+- node: f
+  type: revolute
+  bodies:
+  - distal_body
+  - link_ef
+- node: g
+  type: revolute
+  bodies:
+  - central_body
+  - distal_body
+dimensions:
+- id: L_ab
+  body: ground
+  nodes:
+  - a
+  - b
+  value: 20.0
+  units: mm
+  value_source: shared_mount_setting
+  optimizable: false
+- id: L_ad
+  body: input_body
+  nodes:
+  - a
+  - d
+  value: 39.00000001
+  units: mm
+  value_source: anatomical_reference_plus_offset
+  optimizable: true
+- id: L_ae
+  body: input_body
+  nodes:
+  - a
+  - e
+  value: 10.09785207181659
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_de
+  body: input_body
+  nodes:
+  - d
+  - e
+  value: 37.390151626911795
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_bc
+  body: loop_1_coupler
+  nodes:
+  - b
+  - c
+  value: 47.81710605336542
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_cd
+  body: central_body
+  nodes:
+  - c
+  - d
+  value: 11.105483370251024
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_cg
+  body: central_body
+  nodes:
+  - c
+  - g
+  value: 28.952639122764253
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_dg
+  body: central_body
+  nodes:
+  - d
+  - g
+  value: 21.00000001
+  units: mm
+  value_source: anatomical_reference_plus_offset
+  optimizable: true
+- id: L_ef
+  body: link_ef
+  nodes:
+  - e
+  - f
+  value: 64.21343449811282
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_fg
+  body: distal_body
+  nodes:
+  - f
+  - g
+  value: 9.789549712349686
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+- id: L_gh
+  body: distal_body
+  nodes:
+  - g
+  - h
+  value: 30.728276626824112
+  units: mm
+  value_source: anatomical_reference_plus_offset
+  optimizable: true
+- id: L_fh
+  body: distal_body
+  nodes:
+  - f
+  - h
+  value: 35.38948169963521
+  units: mm
+  value_source: joint_motion_synthesis
+  optimizable: true
+loops:
+- id: loop_1
+  nodes:
+  - a
+  - b
+  - c
+  - d
+  bodies:
+  - ground
+  - loop_1_coupler
+  - central_body
+  - input_body
+- id: loop_2
+  nodes:
+  - d
+  - g
+  - f
+  - e
+  bodies:
+  - central_body
+  - distal_body
+  - link_ef
+  - input_body
+actuators:
+- id: motor_a
+  type: rotary
+  joint: a
+  body: input_body
+  reference_body: ground
+  driven_node: d
+  positive_direction: clockwise
+outputs:
+- id: tip
+  node: h
+  body: distal_body
+analysis:
+  workspace_sweep:
+    q_min_deg: 0.0
+    q_max_deg: 42.026927846874145
+    steps: 31
+    solver_tolerance_mm: 1.0e-09
+    max_iterations: 200
+finger_motion:
+  finger: ring
+  curl_limit: 1.0
+  target_end_flexion_deg:
+  - 39.0
+  - 52.0
+  - 50.0
+  phalanx_lengths_mm:
+    proximal: 44.0
+    middle: 26.0
+    distal: 26.0
+  body_chain:
+  - input_body
+  - central_body
+  - distal_body
+  bone_nodes:
+  - - a
+    - d
+  - - d
+    - g
+  - - g
+    - h
+  positive_flexion: clockwise_downward
+  objective: minimize_side_mount_size
+  mechanical_spans_mm:
+    AD: 39.00000001
+    DG: 21.00000001
+    GH: 30.728276626824115
+  span_offsets_mm:
+    AD: -4.999999989999999
+    DG: -4.999999989999999
+    GH: 4.728276626824115
+  human_MCP_position_mm:
+  - 0.0
+  - 0.0
+  mounting_note: A is aligned in x with MCP and elevated in y; anatomical joints and mechanical pivots
+    are distinct.
+  mechanical_initial_headings_deg:
+  - 1.0e-08
+  - -23.217148014386673
+  - 36.50157135725409
+  reference: bounded compatible passive hand path
+mounting:
+  mode: shared_palm_normal
+  A_hover_mm: 10.0
+  AB_length_mm: 20.0
+  B_direction: dorsal
+  palm_tangent:
+  - 1.0
+  - 0.0
+  palm_normal:
+  - 0.0
+  - 1.0
+  reference: per-finger MCP at [0,0]; sagittal plane
+  status: user-approved trial settings; not measured mounting dimensions
+optimization_provenance:
+  version: V5
+  design_adapter: mechanism1
+  objective: minimize_side_mount_size
+  accepted: false
+  prescribed_input_schedule_deg:
+  - 0.0
+  - 1.715491870695177
+  - 4.091411159997902
+  - 5.6905650188621735
+  - 6.441379633479088
+  - 7.958381650462153
+  - 9.348749304143306
+  - 10.77467184461034
+  - 12.013715726105671
+  - 14.711735167003122
+  - 16.01068541681112
+  - 17.251967323254245
+  - 19.40935519915453
+  - 20.75358123041332
+  - 21.765071632511408
+  - 23.230336399316748
+  - 24.700607304272587
+  - 26.151612387203546
+  - 27.687669199729235
+  - 28.911106337518515
+  - 30.350994730117435
+  - 32.83398237933929
+  - 34.16386074249356
+  - 35.6509601955028
+  - 36.76719348019524
+  - 36.857856181850224
+  - 37.95456011883417
+  - 39.12387440365159
+  - 39.84448255259961
+  - 40.7362721956701
+  - 42.026927846874145
+  terminal_input_deg: 42.026927846874145
+  global_optimum_certified: false
+  passive_hand_angles_deg:
+  - - 0.0
+    - 0.0
+    - 0.0
+  - - 0.4724332352445875
+    - 3.9966451026348877
+    - 0.5623768759333141
+  - - 1.5491447360288282
+    - 7.803100590879417
+    - 4.318507718841997
+  - - 2.648715942447792
+    - 9.148686871839244
+    - 8.40978845550419
+  - - 3.051567014024378
+    - 10.4550791503719
+    - 9.096859307273267
+  - - 3.972767508846366
+    - 12.812689347285874
+    - 10.787393433786052
+  - - 4.820401572081042
+    - 15.191138399327667
+    - 11.804895668250905
+  - - 5.799271498637685
+    - 17.331311858076262
+    - 13.200652074474558
+  - - 6.597711767701142
+    - 19.61634712624967
+    - 13.555386988287959
+  - - 8.696065538910284
+    - 23.35548732144497
+    - 16.171156428076845
+  - - 9.731085725389573
+    - 25.2711834289605
+    - 17.084724440975474
+  - - 11.01880339804685
+    - 25.827220727587616
+    - 20.138275583213527
+  - - 12.852165075611106
+    - 28.978418834253166
+    - 21.456843667934052
+  - - 14.07896467673535
+    - 30.729682077147267
+    - 22.561717326854854
+  - - 15.303188957815173
+    - 30.808622809944026
+    - 25.5162999298548
+  - - 16.820291553875027
+    - 32.19877675355157
+    - 27.520193251604756
+  - - 18.30479202702069
+    - 33.89576458754146
+    - 28.969807504860267
+  - - 19.900473070031456
+    - 35.17449803110782
+    - 31.037266337767296
+  - - 21.80189689666992
+    - 35.8590548935176
+    - 34.31484583099965
+  - - 23.01526540835968
+    - 37.67674497072753
+    - 34.78274191547132
+  - - 24.511157359330845
+    - 39.66380980715922
+    - 35.56659101008617
+  - - 27.33291176648989
+    - 42.453268131626025
+    - 38.01067217440439
+  - - 29.26176923851541
+    - 42.596280052245106
+    - 41.665327648227624
+  - - 30.893053486241488
+    - 44.78227145424315
+    - 42.33469687126782
+  - - 32.30270875902042
+    - 45.86389275793473
+    - 43.83534445012826
+  - - 32.416323255599224
+    - 45.95859738287842
+    - 43.94743698252685
+  - - 33.7372694613036
+    - 47.33025461983615
+    - 44.93819940122758
+  - - 35.24174272755026
+    - 48.55962026636547
+    - 46.465961451448834
+  - - 36.17851561530337
+    - 49.33732247505417
+    - 47.41465500552159
+  - - 37.32315904375562
+    - 50.404517702171304
+    - 48.457306244240876
+  - - 39.0
+    - 52.0
+    - 50.0
+  hand_motion_feasible: false
+  intended_workspace_mapping: direct_distal_midpoint_pin_with_bounded_passive_hand
+  maximum_pin_error_mm: null
+  projected_hand_clearance_required: false
+  unique_passive_hand_state: false
+side_mount_attachment:
+  type: direct_revolute
+  mechanism_node: h
+  hand_segment: distal
+  longitudinal_fraction: 0.5
+  frame: joint_centerline_side_view
+  projected_overlap_allowed: true
+  HI_present: false
+  human_widths_mm:
+    proximal: 20.0
+    middle: 15.0
+    distal: 10.0
+  palm:
+    length_mm: 90.0
+    width_mm: 25.0
+  passive_hand_freedom_remaining: 1
+  fixed_DIP_PIP_ratio: false
+  equilibrium_model: not_specified
+  path_selector: least-change monotonic inverse kinematics inside anatomical joint limits

@@ -18,8 +18,8 @@ the current output layout. The earlier optimization workflow has been removed.
 - Mechanism 3: the same core, with the palmar attachment, rod length and alignment
   requirement from `designs/mechanism_3/mechanism.yaml`. Hardware joint
   definitions are pending, so its force model is unavailable.
-- `designs/hand.yaml` is the current anatomy input. `designs/measurements/`
-  retains the finger drawings and measurement estimates. `FINGER_DIMENSIONS.txt`
+- `designs/measurements/hand.yaml` is the current anatomy input. `designs/measurements/`
+  retains the finger drawings and measurement estimates. `designs/measurements/FINGER_DIMENSIONS.txt`
   records lengths and root/mount offsets; unknown measurements remain pending.
 - The human thumb has exactly three links, 60/30/30 mm. Four long fingers have
   independent spread controls; index/little curl caps are 0.845/0.705.

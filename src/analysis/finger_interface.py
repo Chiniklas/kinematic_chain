@@ -83,6 +83,9 @@ def hand_clearances(points,attachment,capsules,settings,gradients=False):
 
 
 def document_interface(document,q,points):
+    if document.get('side_mount_attachment'):
+        from side_mount import document_side_mount
+        return document_side_mount(document,q,points)
     if not document.get('distal_interface'):return None
     motion=document['finger_motion'];lengths=[motion['phalanx_lengths_mm'][n] for n in ('proximal','middle','distal')]
     provenance=document['optimization_provenance']

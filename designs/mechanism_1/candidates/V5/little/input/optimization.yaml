@@ -1,0 +1,103 @@
+schema_version: 1
+design: mechanism1
+definition: designs/mechanism_1/mechanism.yaml
+hand_definition: designs/hand.yaml
+fixed_parameters:
+  ground_body: AB
+  input_body: ADE
+  input_joint: A
+  serial_spans: anatomical_lengths_with_offsets
+initial_condition:
+  hand_flexion_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  AD_heading_deg: 0.0
+  other_mechanical_articulation: free
+curl_limits:
+  index: 0.845
+  middle: 1.0
+  ring: 1.0
+  little: 0.705
+objective:
+  primary: minimize_side_mount_size
+  compactness_weight: 1.0
+  passive_path_preference_weight: 0.05
+  passive_path_smoothing_weight: 0.02
+  span_offset_penalty: 0.001
+  mechanical_angle_matching: false
+solver:
+  starts: 8
+  collocation_samples: 31
+  validation_samples: 1001
+  fit_evaluations: 200
+  refinement_iterations: 500
+  maximum_input_deg: 110.0
+acceptance:
+  maximum_H_pin_error_mm: 1.0e-05
+  maximum_validation_joint_step_deg: 2.0
+  require_full_anatomical_travel: true
+analysis:
+  gif_frames: 32
+  gif_fps: 8
+design_geometry:
+  variables:
+  - C_local_x
+  - C_local_y
+  - E_local_x
+  - E_local_y
+  - F_local_x
+  - F_local_y
+  - AD_offset
+  - DG_offset
+  - GH_offset
+  AB_length_mm:
+  - 5.0
+  - 60.0
+  E_side_of_AD: either
+  minimum_triangle_altitude_mm: 6.0
+  minimum_triangle_angle_deg: 15.0
+  span_offset_bounds_mm:
+  - -5.0
+  - 5.0
+  maximum_auxiliary_offset_mm: 20.0
+  absolute_heading_bounds_deg:
+    AD:
+    - 0.0
+    - 110.0
+    DG:
+    - -100.0
+    - 250.0
+    GH:
+    - -100.0
+    - 280.0
+mounting:
+  mode: shared_palm_normal
+  A_hover_mm: 10.0
+  AB_length_mm: 20.0
+  B_direction: dorsal
+  palm_tangent:
+  - 1.0
+  - 0.0
+  palm_normal:
+  - 0.0
+  - 1.0
+  reference: per-finger MCP at [0,0]; sagittal plane
+  status: user-approved trial settings; not measured mounting dimensions
+attachment:
+  type: direct_revolute
+  mechanism_node: h
+  hand_segment: distal
+  longitudinal_fraction: 0.5
+  frame: joint_centerline_side_view
+passive_hand:
+  forbid_hyperextension: true
+  monotonic_flexion: true
+  fixed_DIP_PIP_ratio: false
+  remaining_passive_freedom: 1
+  equilibrium_model: not_specified
+side_mount:
+  projected_overlap_allowed: true
+  lateral_spacing_mm: not_specified
+  HI_present: false
+  input_power_model: excluded

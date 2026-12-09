@@ -370,6 +370,9 @@ def validate_configuration(config):
         raise ValueError('Unsupported optimization configuration version')
     adapter_from_config(ROOT, config)
     if config['design']=='mechanism1':
+        if config['objective']['primary']=='minimize_side_mount_size':
+            from side_mount_optimizer import validate_side_configuration
+            return validate_side_configuration(config)
         if config['objective']['primary']=='minimize_maximum_HI_tangent_component':
             from finger_interface_optimizer import validate_interface_configuration
             return validate_interface_configuration(config)
@@ -415,6 +418,9 @@ def main():
     if args.iterations is not None and args.iterations < 1:
         parser.error('--iterations must be positive')
     if design=='mechanism1':
+        if config['objective']['primary']=='minimize_side_mount_size':
+            from side_mount_optimizer import run_side_optimization
+            return run_side_optimization(config,args.version,args.output_dir,args.finger,args.starts,args.iterations,args.resume)
         if config['objective']['primary']=='minimize_maximum_HI_tangent_component':
             from finger_interface_optimizer import run_interface_optimization
             return run_interface_optimization(config,args.version,args.output_dir,args.finger,args.starts,args.iterations,args.resume)

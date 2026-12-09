@@ -42,13 +42,16 @@ def draw_mount_reference(axis,document,points,angles):
 
 def draw_finger(axis,document,points,angles,interface=None,frame=0):
     if interface:
+        if interface.get('palm_polygon_mm'):axis.add_patch(Polygon(interface['palm_polygon_mm'],fc='#cbd5e1',ec='none',alpha=.6,zorder=.5))
         ca=np.asarray(interface['capsule_starts'][frame]);cb=np.asarray(interface['capsule_ends'][frame])
         for a,b,r in zip(ca,cb,interface['capsule_radii_mm']):
             delta=b-a;normal=np.array([-delta[1],delta[0]])/np.linalg.norm(delta)*r
             axis.add_patch(Polygon([a+normal,b+normal,b-normal,a-normal],fc='#cbd5e1',ec='none',alpha=.6,zorder=.5))
             for center in (a,b):axis.add_patch(Circle(center,r,fc='#cbd5e1',ec='none',alpha=.6,zorder=.5))
-        i=np.asarray(interface['I'][frame]);axis.plot(*np.array([points[7],i]).T,color='#7c3aed',lw=2,zorder=5)
-        axis.scatter(*i,s=18,fc='white',ec='#7c3aed',zorder=7);axis.annotate('I',i,xytext=(5,6),textcoords='offset points',fontsize=8,color='#7c3aed')
+        if interface.get('kind')!='direct_pin':
+            i=np.asarray(interface['I'][frame]);axis.plot(*np.array([points[7],i]).T,color='#7c3aed',lw=2,zorder=5)
+            axis.scatter(*i,s=18,fc='white',ec='#7c3aed',zorder=7);axis.annotate('I',i,xytext=(5,6),textcoords='offset points',fontsize=8,color='#7c3aed')
+        else:axis.scatter(*points[7],s=20,fc='white',ec='#7c3aed',zorder=7)
     elif document.get('mounting'):draw_mount_reference(axis,document,points,angles)
     for body in document['bodies']:
         poly=np.array([points[NAMES.index(n)] for n in body['nodes']]);color=body['color']
@@ -79,7 +82,8 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
         points,margin=propagate(initial_positions(doc),q);angles=flexion(points);progress=q/q[-1]
         interface=document_interface(doc,q,points)
         if interface:progress=np.array(interface['progress']);interfaces[id(doc)]=interface
-        target=progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
+        direct=bool(interface and interface.get('kind')=='direct_pin')
+        target=np.array(interface['hand_angles']) if direct else progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
         summary={'finger':name,'maximum_tracking_error_deg':float(abs(angles-target).max()),
                  'rms_tracking_error_deg':float(np.sqrt(np.mean((angles-target)**2))),
                  'minimum_joint_increment_deg':float(np.diff(angles,axis=0).min()),
@@ -88,7 +92,10 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
         if interface:
             summary['maximum_mechanical_vs_hand_angle_difference_deg']=summary.pop('maximum_tracking_error_deg')
             summary['rms_mechanical_vs_hand_angle_difference_deg']=summary.pop('rms_tracking_error_deg')
-            summary.update(minimum_hand_clearance_mm=float(min(interface['clearance_mm'])),maximum_HI_closure_error_mm=float(max(interface['closure_error_mm'])),maximum_normal_deviation_deg=float(max(interface['normal_deviation_deg'])))
+            if direct:
+                summary.update(maximum_H_pin_error_mm=float(max(interface['closure_error_mm'])),minimum_passive_hand_increment_deg=float(min(interface['minimum_joint_increment_deg'])),minimum_passive_hand_flexion_deg=float(min(interface['minimum_joint_flexion_deg'])),maximum_hand_limit_overshoot_deg=float(max(interface['joint_limit_overshoot_deg'])))
+            if direct and interface.get('palm_clearance_mm') is not None:summary['minimum_palm_clearance_mm']=float(min(interface['palm_clearance_mm']))
+            if not direct:summary.update(minimum_hand_clearance_mm=float(min(interface['clearance_mm'])),maximum_HI_closure_error_mm=float(max(interface['closure_error_mm'])),maximum_normal_deviation_deg=float(max(interface['normal_deviation_deg'])))
         if doc.get('mounting'):
             mount=doc['mounting'];a,b=points[0,:2]
             summary.update(AB_length_mm=float(np.linalg.norm(b-a)),A_hover_mm=float(a[1]),AB_tangential_component_mm=float(b[0]-a[0]))
@@ -100,9 +107,13 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
         lengths.extend({'finger':name,'dimension':d['id'],'length_mm':d['value']} for d in doc['dimensions'])
         for i in range(len(q)):
             row={'finger':name,'progress':float(progress[i]),'input_q_deg' if interface else 'motor_deg':float(q[i])}
-            if interface:row.update(I_x_mm=float(interface['I'][i][0]),I_y_mm=float(interface['I'][i][1]),HI_length_mm=float(np.linalg.norm(points[i,7]-interface['I'][i])),HI_closure_error_mm=float(interface['closure_error_mm'][i]),normal_deviation_deg=float(interface['normal_deviation_deg'][i]),hand_clearance_mm=float(interface['clearance_mm'][i]))
-            row.update({joint+'_deg':float(angles[i,j]) for j,joint in enumerate(('MCP','PIP','DIP'))})
-            row.update({joint+'_target_deg':float(target[i,j]) for j,joint in enumerate(('MCP','PIP','DIP'))})
+            if direct:
+                if interface.get('palm_clearance_mm') is not None:row['palm_clearance_mm']=float(interface['palm_clearance_mm'][i])
+                row.update(H_pin_error_mm=float(interface['closure_error_mm'][i]),hand_limit_overshoot_deg=float(interface['joint_limit_overshoot_deg'][i]))
+                row.update({joint+'_'+axis+'_mm':float(interface['hand'][i][j][k]) for j,joint in enumerate(('Hand_MCP','Hand_PIP','Hand_DIP','Hand_tip')) for k,axis in enumerate(('x','y'))})
+            elif interface:row.update(I_x_mm=float(interface['I'][i][0]),I_y_mm=float(interface['I'][i][1]),HI_length_mm=float(np.linalg.norm(points[i,7]-interface['I'][i])),HI_closure_error_mm=float(interface['closure_error_mm'][i]),normal_deviation_deg=float(interface['normal_deviation_deg'][i]),hand_clearance_mm=float(interface['clearance_mm'][i]))
+            row.update({joint+'_deg':float(angles[i,j]) for j,joint in enumerate(('mechanism_A','mechanism_D','mechanism_G') if direct else ('MCP','PIP','DIP'))})
+            row.update({joint+('_deg' if direct else '_target_deg'):float(target[i,j]) for j,joint in enumerate(('hand_MCP','hand_PIP','hand_DIP') if direct else ('MCP','PIP','DIP'))})
             row.update({node.upper()+'_'+axis+'_mm':float(points[i,j,k]) for j,node in enumerate(NAMES) for k,axis in enumerate(('x','y'))})
             rows.append(row)
     if not series:
@@ -112,12 +123,12 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
     (output/'status.yaml').unlink(missing_ok=True)
     _csv(output/'span_comparison.csv',span_rows);_csv(output/'mounting.csv',mount_rows)
     _csv(output/'summary.csv',summaries);_csv(output/'workspace.csv',rows);_csv(output/'link_lengths.csv',lengths)
-    write_yaml(output/'summary.yaml',{'objective':'minimize_maximum_HI_tangent_component' if interfaces else 'human_joint_flexion_tracking','fingers':summaries,
-        'scope':'Fixed 10 mm dorsal HI, revolute H/I, full hand travel and finite-size sampled sagittal hand/link clearance. Mechanical angles are free; input power, layered hardware and full 3D packing are not evaluated.' if interfaces else 'Sampled planar mechanical joint motion. Dashed human reference is independent; hover and span offsets do not enforce anatomical joint coincidence, cuff mechanics or full hand clearance.'})
+    write_yaml(output/'summary.yaml',{'objective':documents[0][1]['finger_motion']['objective'],'fingers':summaries,
+        'scope':'Direct H side pin with passive anatomical joint limits and monotonic flexion. Finger projection overlaps are permitted; configured palm clearances are checked. One passive hand freedom remains; unique equilibrium, lateral assembly spacing and input power are not evaluated.' if any(d.get('side_mount_attachment') for _,d in documents) else 'Fixed 10 mm dorsal HI, revolute H/I, full hand travel and finite-size sampled sagittal hand/link clearance. Mechanical angles are free; input power, layered hardware and full 3D packing are not evaluated.' if interfaces else 'Sampled planar mechanical joint motion. Dashed human reference is independent; hover and span offsets do not enforce anatomical joint coincidence, cuff mechanics or full hand clearance.'})
     cols=min(2,len(series));nrows=(len(series)+cols-1)//cols
     figure,axes=plt.subplots(nrows,cols,figsize=(6*cols,3.8*nrows),squeeze=False,layout='constrained')
     for axis,(doc,points,angles) in zip(axes.flat,series):
-        progress=np.array(interfaces[id(doc)]['progress']) if id(doc) in interfaces else np.linspace(0,1,len(angles));target=progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
+        progress=np.array(interfaces[id(doc)]['progress']) if id(doc) in interfaces else np.linspace(0,1,len(angles));target=np.array(interfaces[id(doc)]['hand_angles']) if doc.get('side_mount_attachment') else progress[:,None]*np.array(doc['finger_motion']['target_end_flexion_deg'])
         for j,(label,color) in enumerate(zip(('MCP / A','PIP / D','DIP / G'),('#64748b','#059669','#dc2626'))):
             axis.plot(progress,angles[:,j],color=color,label=label,lw=2);axis.plot(progress,target[:,j],color=color,ls='--',lw=1)
         axis.set(title=doc['finger_motion']['finger'].title(),xlabel='Curl progress',ylabel='Downward flexion (degrees)');axis.grid(alpha=.15);axis.legend(frameon=False,fontsize=8)
@@ -125,17 +136,23 @@ def run_finger_analysis(documents,output,title='Mecha1 human-like finger motion'
     figure.suptitle(title+(' · mechanical articulation is free; dashed: hand reference' if interfaces else ' · solid: linkage · dashed: human reference'),fontsize=13)
     figure.savefig(output/'joint_flexion.png',dpi=150);plt.close(figure)
     if interfaces:
-        fig,ax=plt.subplots(3,1,figsize=(10,9),layout='constrained')
+        side=any(d.get('side_mount_attachment') for _,d in documents)
+        keys=('closure_error_mm','minimum_joint_flexion_deg','joint_limit_overshoot_deg','minimum_joint_increment_deg') if side else ('closure_error_mm','normal_deviation_deg','clearance_mm')
+        labels=('H pin error (mm)','Minimum hand flexion (°)','Hand limit overshoot (°)','Minimum hand increment (°)') if side else ('HI closure error (mm)','HI normal deviation (°)','Hand clearance (mm)')
+        if side and all(interfaces[id(d)].get('palm_clearance_mm') is not None for d,_,_ in series):
+            keys+=('palm_clearance_mm',);labels+=('Palm clearance (mm)',)
+        fig,ax=plt.subplots(len(keys),1,figsize=(10,3*len(keys)),layout='constrained')
         for doc,_,_ in series:
             detail=interfaces[id(doc)];progress=detail['progress'];label=doc['finger_motion']['finger']
-            for axis,key in zip(ax,('closure_error_mm','normal_deviation_deg','clearance_mm')):axis.plot(progress,detail[key],label=label)
-        for axis,label in zip(ax,('HI closure error (mm)','HI normal deviation (°)','Hand clearance (mm)')):axis.set(xlabel='Hand travel progress',ylabel=label);axis.grid(alpha=.15);axis.legend(frameon=False)
-        ax[-1].axhline(.25,color='#dc2626',ls='--',label='Acceptance clearance')
-        fig.suptitle(title+' · fixed HI and interference checks');fig.savefig(output/'interface_checks.png',dpi=150);plt.close(fig)
+            for axis,key in zip(ax,keys):
+                values=detail[key];axis.plot(progress if len(values)==len(progress) else progress[1:],values,label=label)
+        for axis,label in zip(ax,labels):axis.set(xlabel='Input travel progress' if side else 'Hand travel progress',ylabel=label);axis.grid(alpha=.15);axis.legend(frameon=False)
+        if not side or keys[-1]=='palm_clearance_mm':ax[-1].axhline(.25,color='#dc2626',ls='--',label='Acceptance clearance')
+        fig.suptitle(title+(' · passive hand anatomical constraints' if side else ' · fixed HI and interference checks'));fig.savefig(output/'interface_checks.png',dpi=150);plt.close(fig)
     limits=[]
     for doc,points,angles in series:
         allpoints=np.r_[points.reshape(-1,2),np.array(doc['display']['ground_vertices_mm'])]
-        if doc.get('mounting'):allpoints=np.r_[allpoints,human_reference(doc,np.linspace(0,1,len(points))).reshape(-1,2),[[-25,0]]]
+        if doc.get('mounting') and id(doc) not in interfaces:allpoints=np.r_[allpoints,human_reference(doc,np.linspace(0,1,len(points))).reshape(-1,2),[[-25,0]]]
         if id(doc) in interfaces:
             detail=interfaces[id(doc)];ca=np.array(detail['capsule_starts']);cb=np.array(detail['capsule_ends']);r=np.array(detail['capsule_radii_mm'])
             allpoints=np.r_[allpoints,(ca-r[None,:,None]).reshape(-1,2),(ca+r[None,:,None]).reshape(-1,2),(cb-r[None,:,None]).reshape(-1,2),(cb+r[None,:,None]).reshape(-1,2)]

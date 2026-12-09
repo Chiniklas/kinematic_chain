@@ -1,5 +1,9 @@
-maximum_dimension_error_mm: 1.2789769243681803e-13
-maximum_rigid_length_change_mm: 1.6342482922482304e-13
+maximum_dimension_error_mm: 2.2737367544323206e-13
+maximum_rigid_length_change_mm: 2.7000623958883807e-13
 minimum_input_deg: 0.0
-maximum_input_deg: 51.134526407505994
+maximum_input_deg: 46.14784738695849
 fixed_body_motion_mm: 0.0
+direct_pin:
+  maximum_H_pin_error_mm: 2.7951189280805504e-10
+  minimum_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 0.0

@@ -1,41 +1,43 @@
 schema_version: 1
 design: mechanism1
 definition: designs/mechanism_1/mechanism.yaml
-hand_definition: designs/hand.yaml
+hand_definition: designs/measurements/hand.yaml
 fixed_parameters:
   ground_body: AB
   input_body: ADE
   input_joint: A
   serial_spans: anatomical_lengths_with_offsets
-  HI_mm: 10.0
 initial_condition:
   hand_flexion_deg:
   - 0.0
   - 0.0
   - 0.0
-  HI_alignment: surface_normal
-  mechanism_articulation: free
+  AD_heading_deg: 0.0
+  other_mechanical_articulation: free
 curl_limits:
   index: 0.845
   middle: 1.0
   ring: 1.0
   little: 0.705
 objective:
-  primary: minimize_maximum_HI_tangent_component
-  rod_length_is_variable: false
-  hand_motion: complete_straight_to_curl_limit
+  primary: minimize_side_mount_size
+  compactness_weight: 1.0
+  passive_path_preference_weight: 0.05
+  passive_path_smoothing_weight: 0.02
+  span_offset_penalty: 0.001
   mechanical_angle_matching: false
 solver:
-  starts: 2
+  starts: 4
   collocation_samples: 31
   validation_samples: 1001
-  fit_evaluations: 150
-  refinement_iterations: 450
+  fit_evaluations: 200
+  refinement_iterations: 500
   maximum_input_deg: 110.0
-  collocation_clearance_mm: 0.5
 acceptance:
-  minimum_nonadjacent_bone_clearance_mm: 2.0
-  minimum_hand_clearance_mm: 0.25
+  maximum_H_pin_error_mm: 1.0e-05
+  maximum_validation_joint_step_deg: 2.0
+  require_full_anatomical_travel: true
+  minimum_circle_height_mm: 1.0
 analysis:
   gif_frames: 32
   gif_fps: 8
@@ -53,12 +55,23 @@ design_geometry:
   AB_length_mm:
   - 5.0
   - 60.0
-  E_side_of_AD: either
+  E_side_of_AD: upper
   minimum_triangle_altitude_mm: 6.0
   minimum_triangle_angle_deg: 15.0
   span_offset_bounds_mm:
   - -5.0
   - 5.0
+  maximum_auxiliary_offset_mm: 20.0
+  absolute_heading_bounds_deg:
+    AD:
+    - 0.0
+    - 110.0
+    DG:
+    - -100.0
+    - 250.0
+    GH:
+    - -100.0
+    - 280.0
 mounting:
   mode: shared_palm_normal
   A_hover_mm: 10.0
@@ -71,13 +84,33 @@ mounting:
   - 0.0
   - 1.0
   reference: per-finger MCP at [0,0]; sagittal plane
-  status: user-approved trial settings; not measured mounting dimensions
-collision_model:
+  status: original AB position is tested first; add only a minimal shared shift if
+    clearance requires it
+  A_forward_mm: 0.0
+attachment:
+  type: direct_revolute
+  mechanism_node: h
+  hand_segment: distal
+  frame: joint_centerline_side_view
+  distance_from_tip_mm: 10.0
+passive_hand:
+  forbid_hyperextension: true
+  monotonic_flexion: true
+  fixed_DIP_PIP_ratio: false
+  remaining_passive_freedom: 1
+  equilibrium_model: not_specified
+side_mount:
+  projected_overlap_allowed: true
+  lateral_spacing_mm: not_specified
+  HI_present: false
+  input_power_model: excluded
+palm_collision:
   link_radius_mm: 2.0
   plate_edge_radius_mm: 2.0
-  HI_radius_mm: 1.5
-  I_contact_exclusion_mm: 4.0
-  contact_exemption_applies_to: final 4 mm of HI at I against all hand capsules, matching
-    Mecha2
-  self_collision_scope: Nonadjacent mechanical spans checked; projected link/plate
-    crossings require separated assembly layers; bearings and 3D packing pending.
+  fitting_clearance_mm: 0.5
+  acceptance_clearance_mm: 0.25
+  frame: 'existing human hand model: dorsal palm surface y=0, flesh below; measured
+    per-finger root X offsets'
+  include_ground_AB: true
+  finger_projection_overlap_allowed: true
+  shape: hand_model_sagittal_box

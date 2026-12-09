@@ -21,7 +21,7 @@ def _cross(a,b):
 
 
 def rear_drive_for(document,q,points,settings=None):
-    if document.get('distal_interface') or not document.get('mounting') or not document.get('finger_motion'):return None
+    if document.get('side_mount_attachment') or document.get('distal_interface') or not document.get('mounting') or not document.get('finger_motion'):return None
     settings=load_settings() if settings is None else settings
     if not settings.get('enabled',False):return None
     finger=document['finger_motion']['finger'];group=settings['finger_groups'][finger]

@@ -115,7 +115,7 @@ def run_version_analysis(version_dir, output=None, fingers=None, gif_frames=32, 
     """Analyze all selected fingers together; a four-panel GIF is enabled by default."""
     version_dir=Path(version_dir).resolve();output=Path(output).resolve() if output else version_dir/'analysis'
     manifest=yaml.safe_load((version_dir/'manifest.yaml').read_text())
-    if manifest.get('objective') in ('human_joint_flexion_tracking','minimize_maximum_HI_tangent_component'):
+    if manifest.get('objective') in ('human_joint_flexion_tracking','minimize_maximum_HI_tangent_component','minimize_side_mount_size'):
         from finger_analysis import run_finger_version_analysis
         return run_finger_version_analysis(version_dir,output,gif_frames,fingers)
     selected=list(fingers) if fingers else [n for n in FINGERS if n in manifest['candidates']]

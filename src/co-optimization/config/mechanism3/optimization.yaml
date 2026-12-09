@@ -1,7 +1,7 @@
 schema_version: 1
 design: mechanism3
 seed_directory: designs/mechanism_2/per_finger
-hand_definition: designs/hand.yaml
+hand_definition: designs/measurements/hand.yaml
 fixed_parameters:
   rod_length_source: design_definition
 initial_condition:

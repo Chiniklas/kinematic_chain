@@ -6,7 +6,7 @@ it does not establish a calibrated fingertip force or impedance model.
 
 ## Definitions and retained designs
 
-- `designs/hand.yaml`: shared anatomical dimensions for Mechanism 3.
+- `designs/measurements/hand.yaml`: shared anatomical dimensions for Mechanism 3.
 - `designs/mechanism_2/nominal/mechanism.yaml`: legacy long-mount baseline.
 - `designs/mechanism_2/per_finger/<finger>/mechanism.yaml`: V7 starting geometries.
 - `designs/mechanism_2/candidates/V8/<finger>/`: current fixed-10-mm optimized candidates; V7 remains the historical reference.
@@ -140,13 +140,16 @@ Mecha1 is also selectable through `--design mechanism1` or `--design mecha1`.
 Its original design and draggable test viewer are documented in
 [`designs/mechanism_1/README.md`](designs/mechanism_1/README.md).
 Mecha1 holds one common palm-normal AB stationary, elevates A above the MCP,
-and rotates ADE with a fixed 10 mm dorsal HI attachment. It optimizes full hand
-travel and finite-size hand clearance; mechanical articulation is free. See `designs/mechanism_1/requirements.md`.
+and rotates ADE with H pinned directly 10 mm from the fingertip in the side-mounted
+trial. It optimizes compact geometry and a passive hand path inside anatomical
+limits. E stays above AD; AB is tested at its original position. Finger projection overlap is
+permitted while finite-size palm clearance is enforced. See `designs/mechanism_1/requirements.md`.
 
 Configurations are grouped by design:
 
 - `src/co-optimization/config/mechanism1/optimization.yaml`: fixed AB, driven
-  ADE, mechanical AD/DG/GH spans within ±5 mm of anatomy, fixed dorsal HI and hand-clearance synthesis.
+  ADE, mechanical AD/DG/GH spans within ±5 mm of anatomy, direct H side pin
+  and bounded passive hand motion.
 - `src/co-optimization/config/mechanism2/optimization.yaml`: fixed 10 mm HR4,
   dorsal distal-midpoint R4, revolute H and R4, and straight/normal initialization.
 - `src/co-optimization/config/mechanism3/optimization.yaml`: palmar R4 and fixed
@@ -161,11 +164,14 @@ the straight, normal starting attachment eliminates two free parameters.
 The grounded member stays fixed: AB for Mecha1, AD within ADE for Mecha2/3.
 For Mecha2/3, mount tilt, installed input phase and mount clearance also stay fixed.
 The index curl cap is 0.845; little is 0.705; middle/ring are 1.0.
-Mecha1 shares AB=20 mm normal to the palm and A=10 mm above each MCP. It
+Mecha1 shares AB=20 mm normal to the palm and A=10 mm above each MCP, with no added forward shift in this trial. It
 optimizes C/E/F, three mechanical span offsets (±5 mm from full anatomical
-lengths), initial articulation and ADE input schedule for fixed HI=10 mm at the
-upper distal midpoint. Mechanical angles need not match the human finger. Its
-current engine uses 31 fitting poses and 1,001-pose exact-HI/clearance acceptance.
+lengths), initial articulation and ADE input schedule for a direct revolute H
+pin 10 mm from the fingertip. Hand joints remain passive, nonnegative, monotonic
+and below anatomical limits. No fixed DIP/PIP ratio is assumed; one passive
+freedom remains. The current engine uses 31 fitting poses and 1,001-pose exact
+mechanism replay with bounded passive IK. See Mecha1 V6; V5 preserves the midpoint trial and V4 preserves the
+previous upper-surface HI experiment.
 
 For Mecha2/3, three deterministic starts are compared using 41 collocation poses and an
 independent 1,001-pose exact-closure replay. Acceptance requires the complete

@@ -1,0 +1,92 @@
+design: mechanism1
+finger: ring
+version: V5
+objective: minimize_side_mount_size
+status: accepted_sampled_side_pin
+validation: &id001
+  samples: 1001
+  maximum_H_pin_error_mm: 9.240588472945513e-11
+  minimum_hand_joint_increment_deg: 0.013189995211997374
+  maximum_hand_joint_increment_deg: 0.09888353272333339
+  minimum_hand_flexion_deg: 0.0
+  maximum_hand_limit_overshoot_deg: 0.0
+  input_range_deg:
+  - 0.0
+  - 42.03704474326473
+  monotonic_input: true
+  minimum_circle_height_squared_mm2: 26.771222102294814
+  maximum_rigid_dimension_error_mm: 2.6290081223123707e-13
+  initial_hand_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  final_hand_deg:
+  - 39.0
+  - 52.0
+  - 50.0
+  target_hand_end_deg:
+  - 39.0
+  - 52.0
+  - 50.0
+  minimum_shape_constraint: -2.879474436667806e-12
+  compactness_objective: 0.4011671662852335
+  accepted: true
+trials:
+- start: 0
+  validation: *id001
+  solver_history:
+  - stage: least_squares
+    nfev: 22
+    success: true
+  - stage: hard_constraint_feasibility
+    iterations: 2
+    success: true
+    message: Optimization terminated successfully
+  - stage: compactness_SLSQP
+    iterations: 500
+    success: false
+    message: Iteration limit reached
+- start: 1
+  validation:
+    samples: 1001
+    maximum_H_pin_error_mm: 92.99811492581146
+    minimum_hand_joint_increment_deg: 0.0
+    maximum_hand_joint_increment_deg: 51.99995153244826
+    minimum_hand_flexion_deg: 0.0
+    maximum_hand_limit_overshoot_deg: 0.0
+    input_range_deg:
+    - 0.0
+    - 13.038060694264022
+    monotonic_input: false
+    minimum_circle_height_squared_mm2: 23.611781264707574
+    maximum_rigid_dimension_error_mm: 3.588240815588506e-13
+    initial_hand_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    final_hand_deg:
+    - 39.0
+    - 52.0
+    - 50.0
+    target_hand_end_deg:
+    - 39.0
+    - 52.0
+    - 50.0
+    minimum_shape_constraint: -0.13687967271968837
+    compactness_objective: 0.3819748622435311
+    accepted: false
+  solver_history:
+  - stage: least_squares
+    nfev: 200
+    success: false
+  - stage: hard_constraint_feasibility
+    iterations: 54
+    success: false
+    message: Positive directional derivative for linesearch
+  - stage: compactness_SLSQP
+    iterations: 500
+    success: false
+    message: Iteration limit reached
+global_optimum_certified: false
+scope: Direct H side pin; bounded passive-compatible hand path, not unique passive equilibrium or layer/force
+  validation.

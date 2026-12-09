@@ -1,0 +1,681 @@
+- search: side_runs
+  input:
+    availability: frozen_input_snapshot
+    configuration:
+      schema_version: 1
+      design: mechanism1
+      definition: designs/mechanism_1/mechanism.yaml
+      hand_definition: designs/hand.yaml
+      fixed_parameters:
+        ground_body: AB
+        input_body: ADE
+        input_joint: A
+        serial_spans: anatomical_lengths_with_offsets
+      initial_condition:
+        hand_flexion_deg:
+        - 0.0
+        - 0.0
+        - 0.0
+        AD_heading_deg: 0.0
+        other_mechanical_articulation: free
+      curl_limits:
+        index: 0.845
+        middle: 1.0
+        ring: 1.0
+        little: 0.705
+      objective:
+        primary: minimize_side_mount_size
+        compactness_weight: 1.0
+        passive_path_preference_weight: 0.05
+        passive_path_smoothing_weight: 0.02
+        span_offset_penalty: 0.001
+        mechanical_angle_matching: false
+      solver:
+        starts: 4
+        collocation_samples: 31
+        validation_samples: 1001
+        fit_evaluations: 200
+        refinement_iterations: 500
+        maximum_input_deg: 110.0
+      acceptance:
+        maximum_H_pin_error_mm: 1.0e-05
+        maximum_validation_joint_step_deg: 2.0
+        require_full_anatomical_travel: true
+      analysis:
+        gif_frames: 32
+        gif_fps: 8
+      design_geometry:
+        variables:
+        - C_local_x
+        - C_local_y
+        - E_local_x
+        - E_local_y
+        - F_local_x
+        - F_local_y
+        - AD_offset
+        - DG_offset
+        - GH_offset
+        AB_length_mm:
+        - 5.0
+        - 60.0
+        E_side_of_AD: either
+        minimum_triangle_altitude_mm: 6.0
+        minimum_triangle_angle_deg: 15.0
+        span_offset_bounds_mm:
+        - -5.0
+        - 5.0
+        maximum_auxiliary_offset_mm: 20.0
+        absolute_heading_bounds_deg:
+          AD:
+          - 0.0
+          - 110.0
+          DG:
+          - -100.0
+          - 250.0
+          GH:
+          - -100.0
+          - 280.0
+      mounting:
+        mode: shared_palm_normal
+        A_hover_mm: 10.0
+        AB_length_mm: 20.0
+        B_direction: dorsal
+        palm_tangent:
+        - 1.0
+        - 0.0
+        palm_normal:
+        - 0.0
+        - 1.0
+        reference: per-finger MCP at [0,0]; sagittal plane
+        status: user-approved trial settings; not measured mounting dimensions
+      attachment:
+        type: direct_revolute
+        mechanism_node: h
+        hand_segment: distal
+        longitudinal_fraction: 0.5
+        frame: joint_centerline_side_view
+      passive_hand:
+        forbid_hyperextension: true
+        monotonic_flexion: true
+        fixed_DIP_PIP_ratio: false
+        remaining_passive_freedom: 1
+        equilibrium_model: not_specified
+      side_mount:
+        projected_overlap_allowed: true
+        lateral_spacing_mm: not_specified
+        HI_present: false
+        input_power_model: excluded
+    anatomy:
+      path: /home/chi/projects/kinematic_chain/designs/hand.yaml
+      sha256: 242c88dea8ed141818dcc0da2e48039951b314cee4c3005d98526fdf7702eeaf
+    reference_definition:
+      path: /home/chi/projects/kinematic_chain/designs/mechanism_1/mechanism.yaml
+      sha256: 469f8f4e9fa236e162f3154d00309432270f2c1f146aec2b1cdf4cb9cd70a857
+    optimizer_source:
+      path: /home/chi/projects/kinematic_chain/src/co-optimization/side_mount_optimizer.py
+      sha256: be0705b98fb83b1dd48bd912a5acef649d93955f39ec4cbf4370f481964f47e4
+    core_geometry_source:
+      path: /home/chi/projects/kinematic_chain/src/co-optimization/human_finger_optimizer.py
+      sha256: de9b7a8bc97a57063b836680753e6d09952c6f1b9c0c4d489cd6ed115bb60179
+    kinematics_source:
+      path: /home/chi/projects/kinematic_chain/src/analysis/mechanism1.py
+      sha256: 723bbfe9025062b2fcd87b17ff4510a61caeb5407db92ec0755ca898769ac0bc
+    passive_hand_source:
+      path: /home/chi/projects/kinematic_chain/src/analysis/side_mount.py
+      sha256: 3cb42346faa18dae5eeff2fc7d90689af0fe9753cf1470cd11dba9ab71ef0651
+    geometry_coordinate_order:
+    - C_local_x
+    - C_local_y
+    - E_local_x
+    - E_local_y
+    - F_local_x
+    - F_local_y
+    - AD_offset
+    - DG_offset
+    - GH_offset
+    pose_coordinate_order:
+    - AD_clockwise
+    - DG_clockwise
+    - GH_clockwise
+    - passive_hand_MCP
+    - passive_hand_PIP
+    - passive_hand_DIP
+    initial_parameters:
+    - -5.0
+    - 10.0
+    - 24.5
+    - 12.0
+    - 5.0
+    - 10.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0e-08
+    - 53.28858741541655
+    - -25.54921453840649
+    - 1.0483333333333333
+    - 56.13010262479653
+    - -20.187431420674198
+    - 2.0966666666666667
+    - 58.8689234182898
+    - -14.864429416518528
+    - 3.145
+    - 61.511747292110556
+    - -9.579688935394552
+    - 4.193333333333333
+    - 64.06519601392037
+    - -4.3325654002875265
+    - 5.241666666666666
+    - 66.53579033262803
+    - 0.8776387962606512
+    - 6.29
+    - 68.92994228608869
+    - 6.0516075791788655
+    - 7.338333333333333
+    - 71.25396437147367
+    - 11.189946889869335
+    - 8.386666666666667
+    - 73.5140957152296
+    - 16.293119367852515
+    - 9.434999999999999
+    - 75.71654654639424
+    - 21.361373771576073
+    - 10.483333333333333
+    - 77.86756384696724
+    - 26.39466370659531
+    - 11.531666666666666
+    - 79.97352321169947
+    - 31.392548448390006
+    - 12.58
+    - 82.04105499028894
+    - 36.354065960350425
+    - 13.628333333333334
+    - 84.07721714861466
+    - 41.27756416317061
+    - 14.676666666666666
+    - 86.08973360062079
+    - 46.16047047730797
+    - 15.725
+    - 88.08732583682837
+    - 50.998970826921365
+    - 16.773333333333333
+    - 90.08017829416326
+    - 55.78755687896954
+    - 17.821666666666665
+    - 92.08059401030309
+    - 60.51838436293394
+    - 18.869999999999997
+    - 94.10391318318455
+    - 65.18036937985835
+    - 19.918333333333333
+    - 96.16976931301748
+    - 69.75794766786431
+    - 20.966666666666665
+    - 98.30370435344241
+    - 74.22947513564338
+    - 22.014999999999997
+    - 100.53895601672335
+    - 78.56545633286929
+    - 23.063333333333333
+    - 102.91768580139185
+    - 82.72733216390887
+    - 24.111666666666665
+    - 105.48990028271137
+    - 86.66857422824891
+    - 25.16
+    - 108.30737334577542
+    - 90.34077807100047
+    - 26.208333333333336
+    - 111.41120901709917
+    - 93.7061156825795
+    - 27.256666666666668
+    - 114.8175048075152
+    - 96.75168735555852
+    - 28.305000000000003
+    - 118.51121969395157
+    - 99.49566881322264
+    - 29.35333333333333
+    - 122.45359973938487
+    - 101.97990067056864
+    - 30.401666666666664
+    - 126.59671114278409
+    - 104.25537051146304
+    - 31.45
+    - 130.8952569108408
+    - 106.37041147957333
+    - 1.2333333333333334
+    - 2.6333333333333333
+    - 0.9
+    - 2.466666666666667
+    - 5.266666666666667
+    - 1.8
+    - 3.7
+    - 7.9
+    - 2.7
+    - 4.933333333333334
+    - 10.533333333333333
+    - 3.6
+    - 6.166666666666666
+    - 13.166666666666666
+    - 4.5
+    - 7.4
+    - 15.8
+    - 5.4
+    - 8.633333333333333
+    - 18.433333333333334
+    - 6.3
+    - 9.866666666666667
+    - 21.066666666666666
+    - 7.2
+    - 11.1
+    - 23.7
+    - 8.1
+    - 12.333333333333332
+    - 26.333333333333332
+    - 9.0
+    - 13.566666666666666
+    - 28.966666666666665
+    - 9.899999999999999
+    - 14.8
+    - 31.6
+    - 10.8
+    - 16.033333333333335
+    - 34.233333333333334
+    - 11.700000000000001
+    - 17.266666666666666
+    - 36.86666666666667
+    - 12.6
+    - 18.5
+    - 39.5
+    - 13.5
+    - 19.733333333333334
+    - 42.13333333333333
+    - 14.4
+    - 20.966666666666665
+    - 44.766666666666666
+    - 15.299999999999999
+    - 22.2
+    - 47.4
+    - 16.2
+    - 23.433333333333334
+    - 50.03333333333333
+    - 17.099999999999998
+    - 24.666666666666664
+    - 52.666666666666664
+    - 18.0
+    - 25.9
+    - 55.3
+    - 18.9
+    - 27.133333333333333
+    - 57.93333333333333
+    - 19.799999999999997
+    - 28.366666666666664
+    - 60.56666666666666
+    - 20.7
+    - 29.6
+    - 63.2
+    - 21.6
+    - 30.833333333333336
+    - 65.83333333333334
+    - 22.5
+    - 32.06666666666667
+    - 68.46666666666667
+    - 23.400000000000002
+    - 33.300000000000004
+    - 71.10000000000001
+    - 24.3
+    - 34.53333333333333
+    - 73.73333333333333
+    - 25.2
+    - 35.766666666666666
+    - 76.36666666666667
+    - 26.1
+    optimized_parameters:
+    - 16.39786248837903
+    - 5.999999859221486
+    - 14.81089091448995
+    - 9.672689222608495
+    - 6.5615638929389295
+    - 6.589632345642266
+    - 1.9098590085154639
+    - 0.46270680870412084
+    - 4.1544146271367595
+    - 0.0007665681321968056
+    - 65.70022551915783
+    - -28.84527963657274
+    - 3.7952442311163614
+    - 79.36063982182137
+    - -5.58840639689608
+    - 3.7976533340072542
+    - 79.36824481768791
+    - -5.575130929145169
+    - 4.090754893072892
+    - 80.28618737029814
+    - -3.96990065233402
+    - 4.35852394913219
+    - 81.11268484168198
+    - -2.5191950213871883
+    - 4.362972199644329
+    - 81.12632093016623
+    - -2.4952159380325813
+    - 4.4289199089265
+    - 81.32812335812243
+    - -2.140188589337246
+    - 4.551131204469873
+    - 81.70036120128552
+    - -1.4844859791153304
+    - 4.791032700000738
+    - 82.42467857500345
+    - -0.20545185493844167
+    - 5.062661469506558
+    - 83.23493384552714
+    - 1.2303639635026995
+    - 5.4333303140215845
+    - 84.32454188102022
+    - 3.1698539792451763
+    - 6.266760340878662
+    - 86.71173189668434
+    - 7.455614537939162
+    - 7.233650058438873
+    - 89.38330413131858
+    - 12.316470297026727
+    - 8.375674431468537
+    - 92.42008369804904
+    - 17.934168598336807
+    - 9.431768817847223
+    - 95.12775655108278
+    - 23.03648190246309
+    - 10.67954146273065
+    - 98.21705744623549
+    - 28.980959886659182
+    - 11.768066375711971
+    - 100.82529979735162
+    - 34.116892164614775
+    - 12.734690935495113
+    - 103.08015666799041
+    - 38.65634250445456
+    - 13.369493667579139
+    - 104.53189922148547
+    - 41.633912495589556
+    - 14.062451750982072
+    - 106.09188357103078
+    - 44.88685833923538
+    - 14.799885911828614
+    - 107.72504663273217
+    - 48.35792887989648
+    - 15.541359388452493
+    - 109.3405633506348
+    - 51.865220940747506
+    - 16.199077061107097
+    - 110.75234152594517
+    - 54.9975974728944
+    - 16.862669021957025
+    - 112.15737383975171
+    - 58.185272254063584
+    - 17.532966116684175
+    - 113.55767291638203
+    - 61.44099697772425
+    - 18.190752272951638
+    - 114.91406630932502
+    - 64.68008205609054
+    - 18.841571123016525
+    - 116.23941984086103
+    - 67.9384167016363
+    - 19.406092900863587
+    - 117.37606407559919
+    - 70.81759814834416
+    - 19.968908299924596
+    - 118.4976548370685
+    - 73.74752901464338
+    - 20.317998891112143
+    - 119.18764956089312
+    - 75.60003646125183
+    - 25.400417729813103
+    - 128.7849554557226
+    - 113.19465340602787
+    - 3.851690384832881
+    - 15.821860158902647
+    - 1.8144570111957141
+    - 3.854534010772452
+    - 15.826578683364527
+    - 1.826103812492597
+    - 4.263925626690383
+    - 15.831947957160082
+    - 4.522034063612762
+    - 4.677451135551097
+    - 15.838527987202596
+    - 6.700228313526276
+    - 4.683899006284973
+    - 15.843147955143042
+    - 6.725416607582222
+    - 4.789266419186797
+    - 15.848420839522289
+    - 7.22491998445429
+    - 4.988349736831171
+    - 15.854495951041828
+    - 8.133980662037287
+    - 5.387069675333449
+    - 15.880464876226656
+    - 9.814484313860488
+    - 5.853864799286784
+    - 15.896355920986354
+    - 11.643576714234056
+    - 6.454475485604473
+    - 16.173825168563095
+    - 13.580091782458807
+    - 7.441381056979157
+    - 18.620309526499234
+    - 14.670126925636307
+    - 8.570309779206795
+    - 21.583165444345184
+    - 15.488831466723557
+    - 9.876890316856331
+    - 25.31931475713176
+    - 15.725309478382488
+    - 11.12673926186249
+    - 28.67481534142281
+    - 15.86033937374802
+    - 12.645490452455716
+    - 32.57739947107371
+    - 15.862249592948418
+    - 14.017148927180175
+    - 35.8819034393424
+    - 15.864231131542422
+    - 15.288121615350041
+    - 38.64129971890556
+    - 16.11270391723098
+    - 16.18701008894254
+    - 40.13203070470105
+    - 16.918831275920173
+    - 17.17456437326959
+    - 41.80271742162954
+    - 17.683005248440285
+    - 18.23942551568129
+    - 43.59513367781344
+    - 18.44828582760081
+    - 19.330136581331505
+    - 45.38793133964696
+    - 19.2318345667415
+    - 20.33036269434864
+    - 46.88595684570076
+    - 20.130408209613748
+    - 21.352735039894775
+    - 48.4273864313192
+    - 20.98910731740758
+    - 22.402356821750292
+    - 50.00524174947804
+    - 21.8407108622048
+    - 23.45003165538206
+    - 51.58002441778898
+    - 22.66180591447974
+    - 24.501010739041675
+    - 53.19326720501361
+    - 23.412187287457442
+    - 25.417336646303124
+    - 54.686489111168164
+    - 23.91993619260981
+    - 26.31485530982837
+    - 56.38403053988064
+    - 24.040672553866944
+    - 26.87534846951703
+    - 57.48481617134804
+    - 24.051193120458954
+  result:
+    design: mechanism1
+    finger: middle
+    version: V5
+    objective: minimize_side_mount_size
+    status: rejected_side_pin
+    validation: &id001
+      samples: 1001
+      maximum_H_pin_error_mm: 5.697963995934501e-05
+      minimum_hand_joint_increment_deg: 2.035260848742837e-12
+      maximum_hand_joint_increment_deg: 1.995313384230002
+      minimum_hand_flexion_deg: 0.0
+      maximum_hand_limit_overshoot_deg: 0.0
+      input_range_deg:
+      - 0.0
+      - 25.39965116168091
+      monotonic_input: true
+      minimum_circle_height_squared_mm2: 1.7035731110418055
+      maximum_rigid_dimension_error_mm: 2.6645352591003757e-13
+      initial_hand_deg:
+      - 0.0
+      - 0.0
+      - 0.0
+      final_hand_deg:
+      - 37.0
+      - 79.0
+      - 27.0
+      target_hand_end_deg:
+      - 37.0
+      - 79.0
+      - 27.0
+      minimum_shape_constraint: -4.669485115016414e-06
+      compactness_objective: 0.6750523767116916
+      accepted: false
+    trials:
+    - start: 0
+      validation:
+        samples: 1001
+        maximum_H_pin_error_mm: 0.015410613748455369
+        minimum_hand_joint_increment_deg: 1.6543832970228323e-10
+        maximum_hand_joint_increment_deg: 2.1124755511648203
+        minimum_hand_flexion_deg: 0.0
+        maximum_hand_limit_overshoot_deg: 0.0
+        input_range_deg:
+        - 0.0
+        - 42.28291472988155
+        monotonic_input: true
+        minimum_circle_height_squared_mm2: 0.0003087981677580842
+        maximum_rigid_dimension_error_mm: 2.842170943040401e-14
+        initial_hand_deg:
+        - 0.0
+        - 0.0
+        - 0.0
+        final_hand_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        target_hand_end_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        minimum_shape_constraint: -1.2284267736362153e-06
+        compactness_objective: 2.427872473036724
+        accepted: false
+      solver_history:
+      - stage: least_squares
+        nfev: 200
+        success: false
+      - stage: compactness_SLSQP
+        iterations: 500
+        success: false
+        message: Iteration limit reached
+    - start: 1
+      validation: *id001
+      solver_history:
+      - stage: least_squares
+        nfev: 200
+        success: false
+      - stage: compactness_SLSQP
+        iterations: 500
+        success: false
+        message: Iteration limit reached
+    - start: 2
+      validation:
+        samples: 1001
+        maximum_H_pin_error_mm: 0.00031075028943545525
+        minimum_hand_joint_increment_deg: 6.203891888616602e-12
+        maximum_hand_joint_increment_deg: 0.2397846488421207
+        minimum_hand_flexion_deg: 0.0
+        maximum_hand_limit_overshoot_deg: 0.0
+        input_range_deg:
+        - 0.0
+        - 50.678839473948614
+        monotonic_input: true
+        minimum_circle_height_squared_mm2: 0.7700305552298232
+        maximum_rigid_dimension_error_mm: 2.4868995751603507e-13
+        initial_hand_deg:
+        - 0.0
+        - 0.0
+        - 0.0
+        final_hand_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        target_hand_end_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        minimum_shape_constraint: -4.922860750156133e-06
+        compactness_objective: 0.7739380499913524
+        accepted: false
+      solver_history:
+      - stage: least_squares
+        nfev: 200
+        success: false
+      - stage: compactness_SLSQP
+        iterations: 500
+        success: false
+        message: Iteration limit reached
+    - start: 3
+      validation:
+        samples: 1001
+        maximum_H_pin_error_mm: 143.7585267105844
+        minimum_hand_joint_increment_deg: 0.0
+        maximum_hand_joint_increment_deg: 70.12445071864917
+        minimum_hand_flexion_deg: 0.0
+        maximum_hand_limit_overshoot_deg: 0.0
+        input_range_deg:
+        - 0.0
+        - 30.064055539563945
+        monotonic_input: false
+        minimum_circle_height_squared_mm2: -533.2665334810085
+        maximum_rigid_dimension_error_mm: 51.37286848447559
+        initial_hand_deg:
+        - 0.0
+        - 0.0
+        - 0.0
+        final_hand_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        target_hand_end_deg:
+        - 37.0
+        - 79.0
+        - 27.0
+        minimum_shape_constraint: -0.8028954549248795
+        compactness_objective: 0.7904292782379945
+        accepted: false
+      solver_history:
+      - stage: least_squares
+        nfev: 90
+        success: true
+      - stage: compactness_SLSQP
+        iterations: 383
+        success: false
+        message: More than 3*n iterations in LSQ subproblem
+    global_optimum_certified: false
+    scope: Direct H side pin; bounded passive-compatible hand path, not unique passive
+      equilibrium or layer/force validation.

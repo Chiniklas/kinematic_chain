@@ -1,0 +1,32 @@
+version: V5
+design: mechanism1
+objective: minimize_side_mount_size
+updated_at_utc: '2026-12-09T15:52:38.907368+00:00'
+status: accepted_sampled_side_pin
+analysis: analysis
+motion: analysis/motion.gif
+candidates:
+  index:
+    definition: index/mechanism.yaml
+    input: index/input
+    output: index/output
+    analysis: analysis
+    accepted: true
+  middle:
+    definition: middle/mechanism.yaml
+    input: middle/input
+    output: middle/output
+    analysis: analysis
+    accepted: true
+  ring:
+    definition: ring/mechanism.yaml
+    input: ring/input
+    output: ring/output
+    analysis: analysis
+    accepted: true
+  little:
+    definition: little/mechanism.yaml
+    input: little/input
+    output: little/output
+    analysis: analysis
+    accepted: true
