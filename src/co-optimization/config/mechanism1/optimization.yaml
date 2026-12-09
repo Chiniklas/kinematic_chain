@@ -27,7 +27,7 @@ objective:
   - D_PIP
   - G_DIP
 solver:
-  starts: 3
+  starts: 8
   collocation_samples: 61
   validation_samples: 1001
   fit_evaluations: 350
@@ -38,3 +38,19 @@ acceptance:
 analysis:
   gif_frames: 32
   gif_fps: 8
+design_geometry:
+  variables:
+  - B_x
+  - B_y
+  - C_local_x
+  - C_local_y
+  - E_x
+  - E_y
+  - F_local_x
+  - F_local_y
+  AB_length_mm:
+  - 5.0
+  - 60.0
+  E_side_of_AD: either
+  minimum_triangle_altitude_mm: 6.0
+  minimum_triangle_angle_deg: 15.0

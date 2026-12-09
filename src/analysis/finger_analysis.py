@@ -23,14 +23,14 @@ def draw_finger(axis,document,points,angles):
     for body in document['bodies']:
         poly=np.array([points[NAMES.index(n)] for n in body['nodes']]);color=body['color']
         if body['kind']=='ground':poly=np.array(document['display']['ground_vertices_mm'])
-        if len(poly)>2:axis.add_patch(Polygon(poly,closed=True,facecolor=color+'18',edgecolor=color,lw=1.2,hatch='///' if body['kind']=='ground' else None,zorder=2))
+        if len(poly)>2:axis.add_patch(Polygon(poly,closed=True,facecolor=color+'30',edgecolor=color,lw=1.2,hatch='///' if body['kind']=='ground' else None,zorder=2))
         else:axis.plot(*poly.T,color=color,lw=1.8,zorder=3)
     for (a,b),label,color in zip(((0,3),(3,6),(6,7)),('ADE','DCG','GFH'),('#64748b','#059669','#dc2626')):
         segment=points[[a,b]];axis.plot(*segment.T,color=color,lw=4,zorder=4,solid_capstyle='round')
         direction=segment[1]-segment[0];normal=np.array([-direction[1],direction[0]])/np.linalg.norm(direction)
         axis.text(*segment.mean(axis=0)+normal*6,label,ha='center',va='center',fontsize=8,color=color,bbox=dict(fc='white',ec='none',alpha=.8,pad=.5),zorder=8)
     axis.scatter(points[:7,0],points[:7,1],s=13,c=['#0f172a']*2+['white']*5,edgecolors='#0f172a',lw=.8,zorder=6)
-    for j in (0,1,3,6,7):axis.annotate(NAMES[j].upper(),points[j],xytext=(-5,-11),textcoords='offset points',fontsize=8)
+    for j in range(8):axis.annotate(NAMES[j].upper(),points[j],xytext=(-5,-11),textcoords='offset points',fontsize=8)
     axis.set_aspect('equal');axis.grid(alpha=.12);axis.set(xlabel='x (mm)',ylabel='y (mm)')
     axis.set_title(f"{document['finger_motion']['finger'].title()} · A/D/G flexion {angles[0]:.1f}° / {angles[1]:.1f}° / {angles[2]:.1f}°",fontsize=10)
 

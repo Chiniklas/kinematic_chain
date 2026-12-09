@@ -1,0 +1,409 @@
+design: mechanism1
+finger: middle
+version: V2
+objective: human_joint_flexion_tracking
+status: accepted_sampled_finger_motion
+validation: &id001
+  AB_length_mm: 18.64607489091413
+  B_position_mm:
+  - 18.33421993800253
+  - 3.3959517226440217
+  E_side_of_AD: above
+  triangle_altitudes_mm:
+    ADE: 14.69200735805883
+    DCG: 6.0
+    GFH: 10.980990934894464
+  minimum_triangle_angle_deg: 14.999999999981561
+  samples: 1001
+  maximum_tracking_error_deg: 4.118289018150776
+  rms_tracking_error_deg: 1.18298533978473
+  end_flexion_deg:
+  - 37.0
+  - 79.00100000092154
+  - 22.881710981849224
+  target_end_flexion_deg:
+  - 37.0
+  - 79.0
+  - 27.0
+  minimum_joint_increment_deg: 0.0051949098682513295
+  minimum_flexion_deg: -0.0
+  maximum_curl_cap_overshoot_deg: 0.0010000009215360706
+  minimum_circle_height_squared_mm2: 28.049757485597397
+  maximum_dimension_error_mm: 4.263256414560601e-14
+  minimum_nonadjacent_bone_clearance_mm: 26.999999999999986
+  fixed_AB_motion_mm: 0.0
+  straight_start_error_deg: 1.3067047523064236e-13
+  accepted: true
+trials:
+- start: 0
+  initial_parameters:
+  - -13.0
+  - -14.0
+  - -6.3918325332948545
+  - 1.8580657533091673
+  - 29.4
+  - 10.0
+  - 10.8
+  - -10.0
+  validation:
+    AB_length_mm: 16.89386949152951
+    B_position_mm:
+    - 12.126471173276489
+    - -11.762292433047476
+    E_side_of_AD: above
+    triangle_altitudes_mm:
+      ADE: 14.687591855867755
+      DCG: 8.293045140853453
+      GFH: 10.97854820053806
+    minimum_triangle_angle_deg: 14.999999999997781
+    samples: 1001
+    maximum_tracking_error_deg: 4.122881938561363
+    rms_tracking_error_deg: 1.1813002271727788
+    end_flexion_deg:
+    - 37.0
+    - 79.00100000057967
+    - 22.877118061438637
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: 0.004583675189948622
+    minimum_flexion_deg: -0.0
+    maximum_curl_cap_overshoot_deg: 0.0010000005796655387
+    minimum_circle_height_squared_mm2: 8.044713946144924
+    maximum_dimension_error_mm: 4.973799150320701e-14
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999975
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 1.0675471282149938e-14
+    accepted: true
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 132
+    cost: 1.2967651546485113
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 58
+    success: true
+    message: Optimization terminated successfully
+- start: 1
+  initial_parameters:
+  - 5.0
+  - 12.0
+  - 0.8850646813769829
+  - -6.174381381000806
+  - 29.4
+  - -10.0
+  - 10.8
+  - 10.0
+  validation:
+    AB_length_mm: 33.41423422313863
+    B_position_mm:
+    - 33.32140433941167
+    - -2.4889880610814057
+    E_side_of_AD: below
+    triangle_altitudes_mm:
+      ADE: 11.875491643930863
+      DCG: 45.13017642385481
+      GFH: 11.935272704443271
+    minimum_triangle_angle_deg: 14.999999999971411
+    samples: 1001
+    maximum_tracking_error_deg: 7.421802530473926
+    rms_tracking_error_deg: 2.0824739828360888
+    end_flexion_deg:
+    - 37.0
+    - 71.57819746952607
+    - 27.000999999894773
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: 0.005869224525033558
+    minimum_flexion_deg: -0.0
+    maximum_curl_cap_overshoot_deg: 0.0009999998947733957
+    minimum_circle_height_squared_mm2: 300.4531177751107
+    maximum_dimension_error_mm: 3.552713678800501e-14
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999986
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 1.6590812215552602e-14
+    accepted: false
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 86
+    cost: 109.1717901629195
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 294
+    success: true
+    message: Optimization terminated successfully
+- start: 2
+  initial_parameters:
+  - -15.0
+  - 15.0
+  - -0.8894698483037548
+  - -3.9546419798527728
+  - 29.4
+  - 10.0
+  - 10.8
+  - -10.0
+  validation: *id001
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 86
+    cost: 1.3001331519865749
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 12
+    success: true
+    message: Optimization terminated successfully
+- start: 3
+  initial_parameters:
+  - -20.0
+  - -20.0
+  - -8.208933712239435
+  - 1.4637368123702978
+  - 29.4
+  - -10.0
+  - 10.8
+  - 10.0
+  validation:
+    AB_length_mm: 15.478691182372103
+    B_position_mm:
+    - 12.662254234896666
+    - -8.902651201191995
+    E_side_of_AD: below
+    triangle_altitudes_mm:
+      ADE: 11.892148733451373
+      DCG: 7.011741554001461
+      GFH: 11.881696822283631
+    minimum_triangle_angle_deg: 14.999999999849164
+    samples: 1001
+    maximum_tracking_error_deg: 8.386124901072478
+    rms_tracking_error_deg: 1.8779229893692975
+    end_flexion_deg:
+    - 37.0
+    - 70.61387509892752
+    - 27.001000000403693
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: -0.002936030772005438
+    minimum_flexion_deg: -0.0
+    maximum_curl_cap_overshoot_deg: 0.01139273135228791
+    minimum_circle_height_squared_mm2: 2.5103462924862683
+    maximum_dimension_error_mm: 3.552713678800501e-14
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999975
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 5.831580882519365e-14
+    accepted: false
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 85
+    cost: 3.3457508555025877
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 11
+    success: true
+    message: Optimization terminated successfully
+- start: 4
+  initial_parameters:
+  - 12.0
+  - -20.0
+  - -10.896139393515053
+  - 3.201554431158415
+  - 29.4
+  - 10.0
+  - 10.8
+  - -10.0
+  validation:
+    AB_length_mm: 19.480446760855365
+    B_position_mm:
+    - 9.943116594281861
+    - -16.75178314075958
+    E_side_of_AD: above
+    triangle_altitudes_mm:
+      ADE: 8.234810766437924
+      DCG: 4.933731708857609
+      GFH: 3.397602938450036
+    minimum_triangle_angle_deg: 6.9791913948023
+    samples: 1001
+    maximum_tracking_error_deg: 48.32591980532699
+    rms_tracking_error_deg: 13.472285877991524
+    end_flexion_deg:
+    - 37.0
+    - 51.01473002142464
+    - -21.32591980532699
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: -1.1102426454971663
+    minimum_flexion_deg: -21.32591980532699
+    maximum_curl_cap_overshoot_deg: 0.0
+    minimum_circle_height_squared_mm2: -4.899534495889384
+    maximum_dimension_error_mm: 0.18762074234395243
+    minimum_nonadjacent_bone_clearance_mm: 26.99999999999998
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 2.5375288638896034e-08
+    accepted: false
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 43
+    cost: 9030.286465734855
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 1
+    success: false
+    message: Inequality constraints incompatible
+- start: 5
+  initial_parameters:
+  - -5.0
+  - 25.0
+  - -1.0887910070329625
+  - -7.8448179597023655
+  - 29.4
+  - -10.0
+  - 10.8
+  - 10.0
+  validation:
+    AB_length_mm: 38.20214374295098
+    B_position_mm:
+    - -26.011503092853573
+    - 27.97866139413317
+    E_side_of_AD: below
+    triangle_altitudes_mm:
+      ADE: 8.780794575830809
+      DCG: 5.9535632410791255
+      GFH: 44.67851604494818
+    minimum_triangle_angle_deg: 14.939620928008774
+    samples: 1001
+    maximum_tracking_error_deg: 35.336486115718415
+    rms_tracking_error_deg: 8.657531693737988
+    end_flexion_deg:
+    - 37.0
+    - 43.663513884281585
+    - 27.028954585472192
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: -0.10188843925654112
+    minimum_flexion_deg: -0.6284668751958247
+    maximum_curl_cap_overshoot_deg: 0.13163011800217816
+    minimum_circle_height_squared_mm2: -3.91256419176716
+    maximum_dimension_error_mm: 0.03599623943804886
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999975
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 1.0413319762210564e-13
+    accepted: false
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 350
+    cost: 78.97340798505743
+    success: false
+  - stage: constrained_joint_tracking
+    iterations: 165
+    success: false
+    message: Positive directional derivative for linesearch
+- start: 6
+  initial_parameters:
+  - 20.0
+  - 15.0
+  - -2.7429855890559813
+  - -11.952214497748193
+  - 29.4
+  - 10.0
+  - 10.8
+  - -10.0
+  validation:
+    AB_length_mm: 18.646027200036634
+    B_position_mm:
+    - 18.334165532881766
+    - 3.3959835920387396
+    E_side_of_AD: above
+    triangle_altitudes_mm:
+      ADE: 14.692001992839069
+      DCG: 6.0
+      GFH: 10.980987666011785
+    minimum_triangle_angle_deg: 14.999999999966594
+    samples: 1001
+    maximum_tracking_error_deg: 4.1182896913836515
+    rms_tracking_error_deg: 1.1829853331884121
+    end_flexion_deg:
+    - 37.0
+    - 79.00100000094754
+    - 22.88171030861635
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: 0.005194895311944947
+    minimum_flexion_deg: -0.0
+    maximum_curl_cap_overshoot_deg: 0.0010000009475419347
+    minimum_circle_height_squared_mm2: 28.04975166823324
+    maximum_dimension_error_mm: 4.263256414560601e-14
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999982
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 8.543839435890599e-14
+    accepted: true
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 178
+    cost: 1.3001331519007215
+    success: true
+  - stage: constrained_joint_tracking
+    iterations: 13
+    success: true
+    message: Optimization terminated successfully
+- start: 7
+  initial_parameters:
+  - -20.0
+  - 25.0
+  - -1.2027027403149508
+  - -5.674017018948698
+  - 29.4
+  - -10.0
+  - 10.8
+  - 10.0
+  validation:
+    AB_length_mm: 38.13090464150608
+    B_position_mm:
+    - -26.420098518601712
+    - 27.49444094807183
+    E_side_of_AD: below
+    triangle_altitudes_mm:
+      ADE: 7.888166940472646
+      DCG: 6.182880587238462
+      GFH: 28.549985876711588
+    minimum_triangle_angle_deg: 14.934324715347232
+    samples: 1001
+    maximum_tracking_error_deg: 38.56116985255274
+    rms_tracking_error_deg: 9.543009474879597
+    end_flexion_deg:
+    - 37.0
+    - 40.43883014744726
+    - 27.0491592986276
+    target_end_flexion_deg:
+    - 37.0
+    - 79.0
+    - 27.0
+    minimum_joint_increment_deg: -0.08462781118193163
+    minimum_flexion_deg: -0.7358293260147217
+    maximum_curl_cap_overshoot_deg: 0.13414078160599274
+    minimum_circle_height_squared_mm2: -5.907288883792717
+    maximum_dimension_error_mm: 0.08363687058262315
+    minimum_nonadjacent_bone_clearance_mm: 26.999999999999982
+    fixed_AB_motion_mm: 0.0
+    straight_start_error_deg: 7.407940084950872e-13
+    accepted: false
+  solver_history:
+  - stage: joint_tracking_fit
+    evaluations: 350
+    cost: 97.51071402112659
+    success: false
+  - stage: constrained_joint_tracking
+    iterations: 67
+    success: false
+    message: Inequality constraints incompatible
+global_optimum_certified: false
+scope: Sampled planar finger joint motion; no force/load claim.

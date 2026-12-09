@@ -11,8 +11,16 @@ sys.path.insert(0,str(ROOT/'src/analysis'))
 
 def definition_for(mechanism,finger,profile='finger'):
     if mechanism=='mechanism1':
-        candidate=ROOT/'designs/mechanism_1/candidates/V1'/finger/'mechanism.yaml'
-        return candidate if profile=='finger' and candidate.exists() else ROOT/'designs/mechanism_1/mechanism.yaml'
+        import yaml
+        candidates=ROOT/'designs/mechanism_1/candidates'
+        versions=sorted((p for p in candidates.glob('V*') if p.name[1:].isdigit()),key=lambda p:int(p.name[1:]),reverse=True)
+        if profile=='finger':
+            for version in versions:
+                candidate=version/finger/'mechanism.yaml'
+                manifest=version/'manifest.yaml'
+                if candidate.exists() and manifest.exists() and yaml.safe_load(manifest.read_text()).get('candidates',{}).get(finger,{}).get('accepted'):
+                    return candidate
+        return ROOT/'designs/mechanism_1/mechanism.yaml'
     if mechanism=='mechanism2':return ROOT/'designs/mechanism_2/candidates/V8'/finger/'mechanism.yaml'
     return ROOT/'designs/mechanism_3/mechanism.yaml'
 

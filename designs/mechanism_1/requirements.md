@@ -4,7 +4,9 @@ Updated from the designer's instructions on 2026-12-09.
 
 ## Mechanism and finger chain
 
-- AB is the fixed base. A and B remain stationary throughout every motion.
+- AB is the ground body. A and B remain stationary throughout each motion,
+  but AB length and orientation are design variables: B can move during synthesis.
+  The historical AB geometry is a reference, not a required mounting layout.
 - ADE is one rigid input body, driven by the motor about A.
 - ADE, DCG and GFH are the proximal, middle and distal finger bodies.
 - The anatomical chain is A → D → G → H: A is MCP, D is PIP, G is DIP,
@@ -45,15 +47,23 @@ reference model, editable when measured motion trajectories become available.
 | Ring | 1 | 39° | 52° | 50° |
 | Little | 0.705 | 45.825° | 31.02° | 23.97° |
 
-Each finger has independent auxiliary-pivot coordinates C, E and F. The current
-optimizer retains the original AB coordinates and optimizes these six pivot
-coordinates. It derives passive-rod lengths from the straight pose, then holds
-them constant over the motion. It must not alter anatomical segment lengths to
-improve the score.
+Each finger has eight independent design variables: Bx/By, local Cx/Cy relative
+to D, Ex/Ey relative to A, and local Fx/Fy relative to G. AB length and orientation
+may change between designs; the default AB length search range is 5–60 mm.
+E may lie above or below AD. The original E-above-AD placement is not required.
+C and F are also free to change sides. The search starts with both E placements.
+
+Require three visibly distinct, shaded rigid triangles ADE, DCG and GFH,
+connected by exactly the two passive rods BC and EF. Default shape constraints
+are at least 6 mm altitude from each anatomical span and at least 15° at every
+triangle corner. These configurable synthesis limits prevent thin or collapsed
+triangles; they are not anatomical measurements. Rod lengths are derived from
+the straight pose and held constant over motion. Anatomical spans must not be
+altered to improve the score.
 
 ## Acceptance and reporting
 
-- Start straight; hold AB fixed; keep all rigid-body distances constant.
+- Start straight; hold the optimized AB stationary; keep all rigid-body distances constant.
 - Validate all three joint angles over at least 1,001 poses.
 - Require no hyperextension or reopening, no assembly-branch changes, and
   positive circle-intersection margins throughout the commanded range.
@@ -68,7 +78,8 @@ improve the score.
 ## Visualization
 
 Use A–H labels consistently. Make the three finger bodies ADE / DCG / GFH and
-their anatomical spans AD / DG / GH clearly distinguishable. Show actual MCP,
+their anatomical spans AD / DG / GH clearly distinguishable. Draw AB as a ground
+bar/support, so it cannot be confused with a fourth finger triangle. Show actual MCP,
 PIP and DIP flexion values. The default demonstration must move from horizontal
 to downward curl and allow dragging, a curl slider, play/pause and reset.
 

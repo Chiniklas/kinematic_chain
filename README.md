@@ -139,7 +139,7 @@ A different linkage topology needs its own kinematic adapter.
 Mecha1 is also selectable through `--design mechanism1` or `--design mecha1`.
 Its original design and draggable test viewer are documented in
 [`designs/mechanism_1/README.md`](designs/mechanism_1/README.md).
-Mecha1 fixes AB, drives ADE, and optimizes human-like flexion of the
+Mecha1 holds AB stationary during motion, optimizes its length/orientation, drives ADE, and optimizes human-like flexion of the
 AD/DG/GH finger chain. See `designs/mechanism_1/requirements.md`.
 
 Configurations are grouped by design:
@@ -160,10 +160,12 @@ the straight, normal starting attachment eliminates two free parameters.
 The grounded member stays fixed: AB for Mecha1, AD within ADE for Mecha2/3.
 Mount tilt, installed input phase and mount clearance also stay fixed.
 The index curl cap is 0.845; little is 0.705; middle/ring are 1.0.
-Mecha1 instead fixes the anatomical AD/DG/GH spans and adjusts six C/E/F pivot
-coordinates to track MCP/PIP/DIP flexion, with its own acceptance checks.
+Mecha1 fixes anatomical AD/DG/GH spans and adjusts eight B/C/E/F coordinates
+to track MCP/PIP/DIP flexion. E can lie above or below AD. Triangle shape checks
+require 6 mm altitude and 15° minimum interior angles. Its default search uses
+eight starts, 61 collocation poses and 1,001 validation poses.
 
-Three deterministic starts are compared using 41 collocation poses and an
+For Mecha2/3, three deterministic starts are compared using 41 collocation poses and an
 independent 1,001-pose exact-closure replay. Acceptance requires the complete
 motion and clearances to pass. Samples do not certify every continuous pose,
 real cuff mechanics, actuator torque limits or cross-finger 3D clearance.

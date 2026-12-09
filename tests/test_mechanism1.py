@@ -19,7 +19,7 @@ from workspace_sweep import sweep_workspace
 
 class Mechanism1Tests(unittest.TestCase):
     def original(self):return yaml.safe_load((ROOT/'designs/mechanism_1/mechanism.yaml').read_text())
-    def candidate(self,name='index'):return yaml.safe_load((ROOT/'designs/mechanism_1/candidates/V1'/name/'mechanism.yaml').read_text())
+    def candidate(self,name='index'):return yaml.safe_load((ROOT/'designs/mechanism_1/candidates/V2'/name/'mechanism.yaml').read_text())
     def config(self):return yaml.safe_load((ROOT/'src/co-optimization/config/mechanism1/optimization.yaml').read_text())
 
     def test_original_and_finger_motion_match_independent_distance_solver(self):
@@ -42,19 +42,38 @@ class Mechanism1Tests(unittest.TestCase):
             self.assertLess(float(abs(angles-np.linspace(0,1,len(q))[:,None]*doc['finger_motion']['target_end_flexion_deg']).max()),5.)
             np.testing.assert_allclose(points[:,:2],np.broadcast_to(points[0,:2],points[:,:2].shape),atol=1e-12)
 
-    def test_synthesis_keeps_anatomical_spans_and_ground_coordinates_fixed(self):
+    def test_synthesis_adjusts_ground_but_keeps_anatomical_spans_fixed(self):
         adapter=adapter_from_config(ROOT,self.config())
         self.assertFalse(adapter.supports_axial_force)
         with self.assertRaises(ValueError):adapter.contact_geometry(None,None,None)
         fit=HumanFingerOptimizer('index',self.config())
-        for x in (fit.seed,fit.seed+np.array([1.,2.,3.,1.,-2.,1.])):
+        for x in (fit.seed,fit.seed+np.array([1.,2.,3.,1.,-2.,1.,2.,-1.])):
             p=fit.initial(x)
             self.assertEqual(fit.config['objective']['primary'],'human_joint_flexion_tracking')
             self.assertNotIn('HR4_mm',fit.config['fixed_parameters'])
             for i,(a,b) in enumerate((('a','d'),('d','g'),('g','h'))):self.assertAlmostEqual(np.linalg.norm(p[b]-p[a]),fit.lengths[i])
-            np.testing.assert_allclose(p['b'],initial_positions(self.original())['b'])
+            np.testing.assert_allclose(p['b'],x[:2])
+            poses,_,_=fit.motion(x)
+            np.testing.assert_allclose(poses[:,1],np.broadcast_to(x[:2],poses[:,1].shape))
         straight=np.array([[p[n] for n in NAMES]])
         self.assertAlmostEqual(bone_clearance(straight)[0],fit.lengths[1])
+
+    def test_clear_triangles_and_adjusted_ground_pass_dense_validation(self):
+        for name in self.config()['curl_limits']:
+            fit=HumanFingerOptimizer(name,self.config());doc=self.candidate(name)
+            p=initial_positions(doc)
+            x=np.r_[p['b'],p['c']-p['d'],p['e'],p['f']-p['g']]
+            self.assertTrue(fit.validate(x)[0]['accepted'])
+            self.assertFalse(np.allclose(p['b'],initial_positions(self.original())['b']))
+            height,angle=fit.triangle_shape(x)
+            self.assertGreaterEqual(height.min(),6.-1e-5)
+            self.assertGreaterEqual(angle.min(),15.-1e-5)
+            self.assertEqual(len(doc['display']['ground_vertices_mm']),4)
+            self.assertTrue(next(d for d in doc['dimensions'] if d['id']=='L_ab')['optimizable'])
+        above=fit.initial(fit.initial_guess(side=1))
+        below=fit.initial(fit.initial_guess(side=-1))
+        self.assertGreater(above['e'][1],0)
+        self.assertLess(below['e'][1],0)
 
     def test_drag_slider_keys_and_playback_use_the_closed_human_curl(self):
         viewer=MechanismViewer(self.candidate())

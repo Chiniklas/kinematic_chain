@@ -1,5 +1,5 @@
-maximum_dimension_error_mm: 2.1316282072803006e-14
-maximum_rigid_length_change_mm: 3.552713678800501e-14
+maximum_dimension_error_mm: 4.263256414560601e-14
+maximum_rigid_length_change_mm: 4.973799150320701e-14
 minimum_input_deg: 0.0
 maximum_input_deg: 38.87
 fixed_body_motion_mm: 0.0

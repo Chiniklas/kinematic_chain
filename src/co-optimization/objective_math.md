@@ -7,8 +7,7 @@ attachment geometry and a common A–H linkage core.
 
 For Mecha2/3, all three anatomical flexion angles and finger spread start at zero. The initial
 H–R4 rod is surface-normal. AD, installed phase, mount tilt and mount clearance
-are fixed for Mecha2/3. Mecha1 instead fixes AB and drives ADE about A,
-retaining its initial input phase and mount clearance. Nine initial geometry parameters determine the eleven adjustable
+are fixed for Mecha2/3. Nine initial geometry parameters determine the eleven adjustable
 core dimensions. The motor angles at the remaining collocation poses are also
 optimized. Rod length is fixed, not a design variable.
 
@@ -18,7 +17,14 @@ midpoint. Mechanism 3 uses its own palmar interface and fixed rod length from
 
 Mecha1 instead tracks human MCP/PIP/DIP flexion in its AD/DG/GH finger chain.
 Its complete contract is `designs/mechanism_1/requirements.md`; no HR4 objective
-is applied to Mecha1.
+is applied to Mecha1. It starts with AD/DG/GH horizontal and drives ADE clockwise
+at A, holding AB stationary during motion. Eight B/C/E/F coordinates are design
+variables; AB length/orientation may change, and E may be above or below AD.
+BC and EF remain constant-length rods. It minimizes mean squared joint-reference
+error, subject to monotonic flexion, curl caps, loop closure, anatomical-span
+clearance and three distinct triangles (default altitude ≥6 mm and every interior
+angle ≥15°). Defaults compare eight starts on 61 poses and accept on 1,001 poses.
+The rod-interface objective and force interpretation below apply to Mecha2/3.
 
 ## Anatomical path
 
