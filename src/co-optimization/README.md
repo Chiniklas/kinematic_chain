@@ -5,7 +5,7 @@ the selected design adapter from `design_adapters.py`:
 
 ```bash
 ./run_optimization.sh --design mechanism1 --version V4
-./run_optimization.sh --design mechanism2 --version V9
+./run_optimization.sh --design mechanism2 --version V9 --resume
 ./run_optimization.sh --design mechanism3 --finger index --version V1
 ```
 

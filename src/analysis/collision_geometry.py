@@ -7,16 +7,33 @@ Point = tuple[float, float]
 Problem = Any
 Objective = Any
 
+def joint_flexion_rad(target: dict, progress):
+    """Nominal flexion, with optional per-joint quadratic phase corrections."""
+    schedule = target.get("joint_flexion_schedule_deg")
+    if schedule:
+        # Uniform phase knots, with independent angles for MCP, PIP and DIP.
+        size = len(schedule["mcp"])
+        position = np.clip(progress, 0., 1.) * (size - 1)
+        if np.ndim(progress) == 0:
+            left = min(int(position), size - 2)
+            blend = position - left
+            return tuple(math.radians(values[left] + blend * (values[left+1] - values[left]))
+                         for values in (schedule[k] for k in ("mcp", "pip", "dip")))
+        knots = np.arange(size)
+        return tuple(np.deg2rad(np.interp(position, knots, schedule[k])) for k in ("mcp", "pip", "dip"))
+    limits = target["joint_flexion_ranges_deg"]
+    shape = target.get("joint_phase_curvature", (0.0, 0.0, 0.0))
+    return tuple(math.radians(limits[key]["max"]) * (progress + c * progress * (1 - progress))
+                 for key, c in zip(("mcp", "pip", "dip"), shape, strict=True))
+
+
 def _hand_joint_geometry(
     problem: Problem, objective: Objective, progress: float,
 ) -> tuple[tuple[Point, Point, Point, Point], tuple[float, float, float]]:
     if not 0.0 <= progress <= 1.0:
         raise ValueError("finger trajectory progress must be within [0, 1]")
     lengths = objective.data["phalanx_lengths_mm"]
-    ranges = objective.data["joint_flexion_ranges_deg"]
-    mcp = math.radians(progress * float(ranges["mcp"]["max"]))
-    pip = math.radians(progress * float(ranges["pip"]["max"]))
-    dip = math.radians(progress * float(ranges["dip"]["max"]))
+    mcp, pip, dip = joint_flexion_rad(objective.data, progress)
     headings = (-mcp, -(mcp + pip), -(mcp + pip + dip))
     segment_lengths = (
         float(lengths["proximal"]),

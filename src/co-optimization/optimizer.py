@@ -130,7 +130,8 @@ class MechanismOptimizer:
         a = np.stack([r[0] for r in seg], axis=1)
         b = np.stack([r[1] for r in seg], axis=1)
         radii = np.array([r[2] for r in seg])
-        heading = -self.s[:, None] * np.cumsum(self.angles)
+        segments = np.diff(self.hand, axis=1)
+        heading = np.arctan2(segments[:, :, 1], segments[:, :, 0])
         normal = np.stack([-np.sin(heading), np.cos(heading)], -1)
         widths = np.array([20.0, 15.0, 10.0])
         off = -normal * widths[None, :, None] / 2
@@ -276,7 +277,7 @@ def refine_minimax(fit, x):
 def validate_dense(fit, x):
     """Replay the selected branch and exact rod closure on a denser independent grid."""
     n = int(fit.config['solver']['validation_samples'])
-    dense = MechanismOptimizer(fit.finger, n, fit.config)
+    dense = type(fit)(fit.finger, n, fit.config)
     progress = dense.s
     q = PchipInterpolator(fit.s, np.r_[0.0, x[9:]])(progress)
     for _ in range(7):
@@ -306,7 +307,7 @@ def validate_dense(fit, x):
     bounds_violation = max([0.0] + [max(lo - lens[LKEYS.index(key)], lens[LKEYS.index(key)] - hi, 0) for key, (lo, hi) in fit.bounds_len.items()])
     normal_side = np.sum(delta * dense.normal, axis=1)
     report = {'samples': n, 'minimum_clearance_mm': float(min(clearances)), 'maximum_normal_deviation_deg': float(angle.max()), 'rms_normal_deviation_deg': float(np.sqrt(np.mean(angle ** 2))), 'maximum_rod_closure_error_mm': float(abs(distance - fit.rod_length).max()), 'initial_normal_deviation_deg': float(angle[0]), 'input_range_deg': [float(q[0]), float(q[-1])], 'monotonic_input': bool(np.all(np.diff(q) > 0)), 'minimum_circle_height_squared_mm2': float(valid.min()), 'maximum_link_bound_violation_mm': float(bounds_violation), 'intended_side': bool(np.all(normal_side > 0))}
-    tol = fit.adapter.required_normal_tolerance_deg
+    tol = fit.config.get('normal_tolerance_deg', fit.adapter.required_normal_tolerance_deg)
     report['normal_requirement_passed'] = tol is None or report['maximum_normal_deviation_deg'] <= tol
     report['accepted'] = bool(min(clearances) >= -1e-06 and abs(distance - fit.rod_length).max() < 1e-05 and np.all(np.diff(q) > 0) and (valid.min() > 0.001) and (bounds_violation < 0.0001) and np.all(normal_side > 0) and report['normal_requirement_passed'])
     print(json.dumps({'finger': fit.finger, 'stage': 'dense_validation', **report}), flush=True)
@@ -412,6 +413,17 @@ def main():
     config = yaml.safe_load(config_path.read_text())
     if config['design'] != design:
         parser.error('Selected design and configuration adapter disagree')
+    if design == 'mechanism2' and args.version == 'V9':
+        from anatomical_tip import run
+        if args.starts not in (None, 1):
+            parser.error('Anatomical V9 synthesis has one deterministic start per finger')
+        if args.iterations is not None and args.iterations < 1:
+            parser.error('--iterations must be positive')
+        destination = args.output_dir or ROOT/'designs/mechanism_2/candidates/V9'
+        for finger in args.finger or CAPS:
+            if (destination/finger/'mechanism.yaml').exists() and not args.resume:
+                parser.error(f'{destination/finger} already exists; use --resume to rerun this version')
+        return run(config, destination, args.finger, args.iterations)
     validate_configuration(config)
     if args.starts is not None and args.starts < 1:
         parser.error('--starts must be positive')

@@ -1,6 +1,6 @@
 # Retained candidates
 
-V8 is the current fixed-10-mm optimization for the four long fingers. V7 remains the preceding geometry reference. New versions combine all finger analysis under one version-level `analysis/`,
+[V9](V9/README.md) fits a nominal human fingertip trajectory to the registered InspireHand model. V8 is the fixed-10-mm, minimum-normal-deviation baseline for the four long fingers. V7 remains the preceding geometry reference. New versions combine all finger analysis under one version-level `analysis/`,
 including `motion.gif` by default. Every version contains
 one candidate directory per finger; no wrapper YAML or preview-only candidate is
 used as the supported definition.
@@ -41,7 +41,8 @@ validation instead of being forced into the long-finger evaluator.
 | V5 | 2026-11-16 | ring, little | Length and starting-phase search | historical |
 | V6 | 2026-11-16 | thumb | Straight output, relocated pivots | historical |
 | V7 | 2026-11-17 | index, middle, ring, little | Individual finger-root offsets | previous |
-| V8 | 2026-12-09 | index, middle, ring, little | Fixed 10 mm dorsal rod, straight/normal start, minimax alignment | current |
+| V8 | 2026-12-09 | index, middle, ring, little | Fixed 10 mm dorsal rod, straight/normal start, minimax alignment | baseline |
+| V9 | 2026-12-18 | index, middle, ring, little | Anatomical inverse posture and fixed-mount six-bar synthesis for scaled robot tip curves | current |
 
 V8 fixes H–R4 at 10 mm and preserves both revolute joints. Its input snapshots, selected dimensions, rejected trials and acceptance are under `V8/<finger>/`; the combined dense analysis, force-gain reports and default GIF are under `V8/analysis/`. See `V8/README.md` for results and the main optimizer command.
 

@@ -9,7 +9,7 @@ it does not establish a calibrated fingertip force or impedance model.
 - `designs/measurements/hand.yaml`: shared anatomical dimensions for Mechanism 3.
 - `designs/mechanism_2/nominal/mechanism.yaml`: legacy long-mount baseline.
 - `designs/mechanism_2/per_finger/<finger>/mechanism.yaml`: V7 starting geometries.
-- `designs/mechanism_2/candidates/V8/<finger>/`: current fixed-10-mm optimized candidates; V7 remains the historical reference.
+- [Mecha2 V9](designs/mechanism_2/candidates/V9/README.md) contains the four anatomical, robot-tip-matched six-bar candidates. V8 retains the fixed-rod alignment baseline.
 - `designs/mechanism_3/mechanism.yaml`: inherited core with R4 on the distal palmar
   surface and required normal HI alignment. H is unchanged; the seed is infeasible.
 
@@ -35,7 +35,7 @@ version/
 ```
 
 Historical versions retain their original per-finger analysis for provenance.
-Run `./run_analysis.sh designs/mechanism_2/candidates/V8` to regenerate the
+Run `./run_analysis.sh designs/mechanism_2/candidates/V9` to regenerate the
 combined analysis and default GIF without repeating optimization.
 
 Historical input gaps are recorded explicitly. Native thumb models retain their
@@ -125,7 +125,7 @@ historical source bundle, not the active Inspire visualization asset.
 Activate the `kinematic-chain` environment, then use the shared entry point:
 
 ```bash
-./run_optimization.sh --design mechanism2 --version V8
+./run_optimization.sh --design mechanism2 --version V9 --resume
 ./run_optimization.sh --design mechanism2 --finger index --version V8 --resume
 ./run_optimization.sh --design mechanism3 --finger middle --version V1
 ```

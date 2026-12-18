@@ -17,6 +17,7 @@ from matplotlib.colors import to_rgba
 from matplotlib.patches import Circle, FancyBboxPatch, Polygon
 from matplotlib.transforms import Affine2D
 
+from collision_geometry import joint_flexion_rad
 from mechanism_schema import l_bracket_segments
 from plot_primitives import draw_l_bracket
 from plot_combined_abstraction import finger_analysis_targets, load_finger_objective
@@ -54,6 +55,8 @@ class FingerCombinedResult:
     samples: tuple[CombinedSample, ...]
     best_curled_q_deg: float
     best_curled_error_mm: float
+    joint_phase_curvature: tuple[float, ...] = (0., 0., 0.)
+    joint_schedule: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -114,13 +117,10 @@ def _distal_contact_geometry(
     dorsal_clearance_mm: float, surface: str = "distal_phalanx_upper_dorsal",
 ) -> tuple[Point, Point, Point]:
     lengths = objective["phalanx_lengths_mm"]
-    ranges = objective["joint_flexion_ranges_deg"]
     proximal = float(lengths["proximal"])
     middle = float(lengths["middle"])
     distal = float(lengths["distal"])
-    mcp = math.radians(progress * float(ranges["mcp"]["max"]))
-    pip = math.radians(progress * float(ranges["pip"]["max"]))
-    dip = math.radians(progress * float(ranges["dip"]["max"]))
+    mcp, pip, dip = joint_flexion_rad(objective, progress)
     headings = (-mcp, -(mcp + pip), -(mcp + pip + dip))
     dip_point = (
         proximal * math.cos(headings[0]) + middle * math.cos(headings[1]),
@@ -248,6 +248,8 @@ def analyze_combined(
             tuple(samples),
             best_q,
             best_error,
+            tuple(objective.get("joint_phase_curvature", (0., 0., 0.))),
+            objective.get("joint_flexion_schedule_deg"),
         ))
     return CombinedAnalysisResult(
         data, sweep, rod_length, clearance, ad_tilt, tuple(results),
@@ -330,9 +332,11 @@ def _finger_joint_points(
     finger: FingerCombinedResult,
     progress: float,
 ) -> tuple[Point, Point, Point, Point]:
-    mcp, pip, dip = (
-        math.radians(progress * angle) for angle in finger.joint_flexion_max_deg
-    )
+    target = {"joint_flexion_ranges_deg": {joint: {"max": angle} for joint, angle in
+              zip(("mcp", "pip", "dip"), finger.joint_flexion_max_deg)},
+              "joint_phase_curvature": finger.joint_phase_curvature,
+              "joint_flexion_schedule_deg": finger.joint_schedule}
+    mcp, pip, dip = joint_flexion_rad(target, progress)
     headings = (-mcp, -(mcp + pip), -(mcp + pip + dip))
     points: list[Point] = [(0.0, -result.dorsal_clearance_mm)]
     for length, heading in zip(finger.phalanx_lengths_mm, headings):

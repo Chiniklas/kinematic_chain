@@ -40,7 +40,7 @@ class DesignAdapter:
     def source_definition(self, root, config, finger):
         if self.name == 'mechanism1':
             return yaml.safe_load((root/config['definition']).read_text())
-        template = yaml.safe_load((root / config['seed_directory'] / finger / 'mechanism.yaml').read_text())
+        template = yaml.safe_load((root / config['seed_directory'] / finger / config.get('seed_filename', 'mechanism.yaml')).read_text())
         if self.name == 'mechanism2':
             return template
         definition = yaml.safe_load((root / config['definition']).read_text())

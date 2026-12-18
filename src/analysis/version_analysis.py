@@ -72,7 +72,7 @@ def _sample_rows(name, document, combined):
             clearances.extend(collision._segment_distance(*rod,c,d)-1.5-radius for _,c,d,radius in capsules)
         gain=1/max(arm[i],1e-12) if can_predict else None
         rows.append({'finger':name,'motor_deg':float(q[i]),'motion_progress':float(progress[i]),
-          'curl_command':float(progress[i]*cap),'H_x_mm':float(h[i,0]),'H_y_mm':float(h[i,1]),
+          'curl_command':None if target.get('joint_flexion_schedule_deg') else float(progress[i]*cap),'H_x_mm':float(h[i,0]),'H_y_mm':float(h[i,1]),
           'R4_x_mm':float(r4[i,0]),'R4_y_mm':float(r4[i,1]),'rod_length_mm':float(attachment['assumed_length_mm']),
           'rod_error_mm':float(sample.rod_error_mm),'normal_error_deg':float(_perpendicular_deviation_deg(sample)),
           'clearance_mm':float(min(clearances)),'effective_arm_mm':float(arm[i]*1000),
@@ -107,8 +107,60 @@ def _draw_panel(axis, name, combined, index, limits, show_initial=False):
         _draw_combined_pose(axis,combined,finger,0,.18,1.)
     _draw_combined_pose(axis,combined,finger,index,1.,1.6)
     sample=finger.samples[index];cap=combined.mechanism_data.get('optimization_provenance',{}).get('curl_limit',1.)
-    axis.set(title=f'{name.title()} · curl {sample.progress*cap:.3f} · motor {sample.q_deg:.1f}°',xlabel='x (mm)',ylabel='y (mm)')
+    reference = combined.mechanism_data.get('robot_tip_reference')
+    if reference:
+        xy = np.asarray(reference['xy_mm'])
+        reference_phase = reference['progress']
+        marker = [np.interp(sample.progress,reference_phase,col) for col in xy.T]
+        axis.plot(*xy.T,'k--',lw=1,alpha=.7)
+        axis.plot(*marker,'kx',ms=6,label='Robot tip target')
+        axis.plot(*sample.distal_end,'o',mfc='none',mec='C0',ms=8,label='Human tip')
+        axis.legend(loc='lower left',fontsize=6)
+    phase_label = (f'matched stroke {sample.progress:.0%}' if finger.joint_schedule
+                   else f'curl {sample.progress*cap:.3f}')
+    axis.set(title=f'{name.title()} · {phase_label} · motor {sample.q_deg:.1f}°',xlabel='x (mm)',ylabel='y (mm)')
     lo,hi=limits;axis.set_xlim(lo[0],hi[0]);axis.set_ylim(lo[1],hi[1]);axis.set_aspect('equal');axis.grid(alpha=.12)
+
+
+def _tracking_report(version_dir, output, collections):
+    """Compare the independently replayed fingertip with the registered robot target."""
+    figure, axes = plt.subplots(2, len(collections), squeeze=False, figsize=(3.9*len(collections),6.2),
+                                height_ratios=(2,1), layout='constrained')
+    tracking = []
+    for column, (name, (combined, rows)) in enumerate(collections.items()):
+        source = version_dir/name/'output'
+        trajectory = np.loadtxt(source/'trajectory.csv',delimiter=',',skiprows=1)
+        reference = np.asarray(combined.mechanism_data['robot_tip_reference']['xy_mm'])
+        actual = np.array([[r['Tip_x_mm'],r['Tip_y_mm']] for r in rows])
+        if (len(reference) != len(rows) or not np.allclose(reference,trajectory[:,1:3],rtol=0,atol=1e-8)
+                or not np.allclose(actual,trajectory[:,5:7],rtol=0,atol=1e-7)
+                or max(r['rod_error_mm'] for r in rows)>1e-5):
+            raise ValueError(f'{name}: independent hand or rod replay differs from saved synthesis')
+        dense = np.loadtxt(source/'dense_validation.csv',delimiter=',',skiprows=1)
+        if not np.allclose([r['normal_error_deg'] for r in rows],np.interp(trajectory[:,0],dense[:,0],dense[:,3]),
+                           atol=1e-5,rtol=0):
+            raise ValueError(f'{name}: independent linkage/hand alignment differs from dense validation')
+        stroke = combined.mechanism_data['optimization_provenance']['robot_input_fraction_at_closure']
+        tracking.append(dict(finger=name,robot_input_fraction=stroke,dense_poses=len(dense),
+            mean_tip_error_mm=float(dense[:,2].mean()),rms_tip_error_mm=float(np.mean(dense[:,2]**2)**.5),
+            max_tip_error_mm=float(dense[:,2].max()),max_normal_error_deg=float(dense[:,3].max()),
+            min_clearance_mm=float(dense[:,4].min()),motor_end_deg=rows[-1]['motor_deg']))
+        upper, lower = axes[:,column]
+        upper.plot(*trajectory[:,7:9].T,':',color='0.5',label='Scaled robot · full')
+        upper.plot(*trajectory[:,3:5].T,color='C1',label='V8 nominal human')
+        upper.plot(*actual.T,color='C0',lw=2.8,label='V9 nominal human')
+        upper.plot(*reference.T,'k--',lw=1,label='Scaled robot · matched')
+        upper.set(aspect='equal',title=f'{name.title()} · robot 0–{stroke:.1%}',xlabel='x (mm)')
+        lower.plot(dense[:,0]*100,dense[:,2],color='C0')
+        lower.set(xlim=(0,2),xlabel='First 2% of matched stroke (%)')
+        upper.grid(alpha=.2)
+        lower.grid(alpha=.2)
+    axes[0,0].set_ylabel('y (mm)')
+    axes[1,0].set_ylabel('Nominal V9 tip error (mm)')
+    axes[0,-1].legend(fontsize=7)
+    figure.savefig(output/'fingertip_tracking.png',dpi=180)
+    plt.close(figure)
+    _write_csv(output/'fingertip_tracking.csv',tracking)
 
 
 def run_version_analysis(version_dir, output=None, fingers=None, gif_frames=32, gif_fps=8):
@@ -133,7 +185,7 @@ def run_version_analysis(version_dir, output=None, fingers=None, gif_frames=32, 
         rows=_sample_rows(name,document,combined);workspace.extend(rows)
         collections[name]=(combined,rows)
         cap=document.get('optimization_provenance',{}).get('curl_limit',1.)
-        summaries.append({'finger':name,'status':'accepted_sampled_planar','curl_limit':float(cap),'fixed_HR4_mm':float(combined.rod_length_mm),
+        summaries.append({'finger':name,'status':'accepted_sampled_planar','curl_limit':document.get('optimization_provenance',{}).get('curl_limit',None) if combined.fingers[0].joint_schedule else float(cap),'fixed_HR4_mm':float(combined.rod_length_mm),
           'motor_end_deg':rows[-1]['motor_deg'],'max_normal_error_deg':max(r['normal_error_deg'] for r in rows),
           'minimum_clearance_mm':min(r['clearance_mm'] for r in rows),'max_rod_error_mm':max(r['rod_error_mm'] for r in rows),
           'validation_poses':len(rows)})
@@ -152,12 +204,15 @@ def run_version_analysis(version_dir, output=None, fingers=None, gif_frames=32, 
     _write_csv(output/'summary.csv',accepted);_write_csv(output/'workspace.csv',workspace);_write_csv(output/'link_lengths.csv',lengths)
     force_fields=('finger','motor_deg','motion_progress','curl_command','normal_error_deg','effective_arm_mm','rod_N_per_Nm','normal_N_per_Nm','tangent_N_per_Nm','force_model')
     _write_csv(output/'force_transmission.csv',[{key:r[key] for key in force_fields} for r in workspace if r['normal_N_per_Nm'] is not None])
+    anatomical = manifest.get('objective')=='anatomical_robot_tip_tracking'
+    if anatomical:
+        _tracking_report(version_dir,output,collections)
     names=list(collections)
     with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
         figure,axes=plt.subplots(1,2,figsize=(11.5,4.6),layout='constrained')
         for name,(combined,rows) in collections.items():
             x=[r['motion_progress'] for r in rows];color=COLORS[name];cap=combined.mechanism_data.get('optimization_provenance',{}).get('curl_limit',1.)
-            axes[0].plot(x,[r['normal_error_deg'] for r in rows],label=f'{name.title()} · curl ≤ {cap:g}',color=color,lw=2)
+            axes[0].plot(x,[r['normal_error_deg'] for r in rows],label=name.title() if anatomical else f'{name.title()} · curl ≤ {cap:g}',color=color,lw=2)
             axes[1].plot(x,[r['clearance_mm'] for r in rows],color=color,lw=2)
         axes[0].set(title='Rod deviation from distal normal',xlabel='Motion progress (straight → permitted curl)',ylabel='Angle error (degrees)')
         axes[1].set(title='Sampled hand–mechanism clearance',xlabel='Motion progress (straight → permitted curl)',ylabel='Minimum signed clearance (mm)')
@@ -191,7 +246,7 @@ def run_version_analysis(version_dir, output=None, fingers=None, gif_frames=32, 
             for axis,name in zip(axes.flat,names):
                 combined=collections[name][0];index=round(fraction*(len(combined.fingers[0].samples)-1))
                 _draw_panel(axis,name,combined,index,limits[name])
-            figure.suptitle(f"{manifest['version']} · all-finger motion · {fraction*100:.0f}% of permitted curl",fontsize=14)
+            figure.suptitle(f"{manifest['version']} · all-finger motion · {fraction*100:.0f}% of {'matched stroke' if anatomical else 'permitted curl'}",fontsize=14)
         animation=FuncAnimation(figure,draw,frames=len(timeline),interval=1000/gif_fps,blit=False)
         animation.save(output/'motion.gif',writer=PillowWriter(fps=gif_fps),dpi=75);plt.close(figure)
     # Only versions explicitly migrated to the overall layout lose superseded views.

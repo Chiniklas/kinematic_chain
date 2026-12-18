@@ -1,0 +1,52 @@
+status: accepted_sampled_planar
+finger: ring
+version: V9
+design: mechanism2
+validation:
+  samples: 10001
+  minimum_clearance_mm: 0.5011760495261157
+  maximum_normal_deviation_deg: 2.9402654136545316
+  rms_normal_deviation_deg: 1.9426883803206472
+  maximum_rod_closure_error_mm: 9.947598300641403e-14
+  initial_normal_deviation_deg: 7.750767100674157e-14
+  input_range_deg:
+  - 0.0
+  - 44.80471519932364
+  monotonic_input: true
+  minimum_circle_height_squared_mm2: 202.27208527775394
+  maximum_link_bound_violation_mm: 0.0
+  intended_side: true
+  normal_requirement_passed: true
+  accepted: true
+  anatomical_bounds_and_band_passed: true
+  minimum_motor_step_deg: 0.002425135992787375
+  max_tip_error_mm: 0.0067490749486322195
+  mean_tip_error_mm: 3.827456233190164e-05
+  rms_tip_error_mm: 0.00044027587796537126
+posture_sharing_controls:
+- 0.1500000000000002
+- 0.35419051909749205
+- 0.4684895360001775
+inverse_solver: Optimization terminated successfully
+synthesis_solver: Optimization terminated successfully
+synthesis_iterations: 22
+coordinate_order:
+- AB
+- Cx
+- Cy
+- Ex
+- Ey
+- Fx
+- Fy
+- Gx
+- Gy
+coordinates_mm:
+- 21.197267025965512
+- 6.314762233012053
+- 15.478506800563284
+- 12.47441870728385
+- 4.064642978079906
+- 35.58707420343496
+- 59.43435632315696
+- -21.30204978179488
+- 68.30059477501702

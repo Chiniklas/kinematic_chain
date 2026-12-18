@@ -1,0 +1,46 @@
+version: V9
+design: mechanism2
+fingers:
+- finger: index
+  status: accepted_sampled_planar
+  curl_limit: null
+  fixed_HR4_mm: 10.0
+  motor_end_deg: 38.634918261381294
+  max_normal_error_deg: 2.9403898649256592
+  minimum_clearance_mm: 0.39213423491458066
+  max_rod_error_mm: 3.789082825278456e-09
+  validation_poses: 1001
+- finger: middle
+  status: accepted_sampled_planar
+  curl_limit: null
+  fixed_HR4_mm: 10.0
+  motor_end_deg: 60.84612848851202
+  max_normal_error_deg: 2.94018934239552
+  minimum_clearance_mm: 2.1907168861676958
+  max_rod_error_mm: 3.6852831897249416e-09
+  validation_poses: 1001
+- finger: ring
+  status: accepted_sampled_planar
+  curl_limit: null
+  fixed_HR4_mm: 10.0
+  motor_end_deg: 44.80471519932364
+  max_normal_error_deg: 2.9402651551856853
+  minimum_clearance_mm: 0.501176049527297
+  max_rod_error_mm: 4.0731565675855563e-08
+  validation_poses: 1001
+- finger: little
+  status: accepted_sampled_planar
+  curl_limit: null
+  fixed_HR4_mm: 10.0
+  motor_end_deg: 41.45286072158517
+  max_normal_error_deg: 2.941443193210965
+  minimum_clearance_mm: 2.494730004128561
+  max_rod_error_mm: 7.643441435334353e-09
+  validation_poses: 1001
+scope: Sampled planar hand–mechanism geometry; normalized ideal pin-ended force gain where hardware joints
+  are specified.
+gif:
+  path: motion.gif
+  default: true
+  forward_frames: 32
+  fps: 8

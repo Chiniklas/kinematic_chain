@@ -1,0 +1,52 @@
+status: accepted_sampled_planar
+finger: index
+version: V9
+design: mechanism2
+validation:
+  samples: 10001
+  minimum_clearance_mm: 0.39213423491458244
+  maximum_normal_deviation_deg: 2.940394945966992
+  rms_normal_deviation_deg: 1.9370505377612293
+  maximum_rod_closure_error_mm: 1.2079226507921703e-13
+  initial_normal_deviation_deg: 8.142219984546625e-14
+  input_range_deg:
+  - 0.0
+  - 38.634918261381294
+  monotonic_input: true
+  minimum_circle_height_squared_mm2: 22.678813100345025
+  maximum_link_bound_violation_mm: 0.0
+  intended_side: true
+  normal_requirement_passed: true
+  accepted: true
+  anatomical_bounds_and_band_passed: true
+  minimum_motor_step_deg: 0.0016975195308981707
+  max_tip_error_mm: 0.006079253664971121
+  mean_tip_error_mm: 3.444937414880639e-05
+  rms_tip_error_mm: 0.00039657521107054513
+posture_sharing_controls:
+- 0.15
+- 0.35145676895048833
+- 0.47957803205242383
+inverse_solver: Optimization terminated successfully
+synthesis_solver: Optimization terminated successfully
+synthesis_iterations: 47
+coordinate_order:
+- AB
+- Cx
+- Cy
+- Ex
+- Ey
+- Fx
+- Fy
+- Gx
+- Gy
+coordinates_mm:
+- 22.392436673582342
+- -4.705254728985618
+- 11.932671036086035
+- 12.899948708641553
+- 4.348481591552044
+- 33.21991738390994
+- 60.802877992860864
+- -22.334387431846043
+- 41.06073838867993

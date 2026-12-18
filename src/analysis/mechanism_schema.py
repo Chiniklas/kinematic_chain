@@ -311,15 +311,28 @@ def validate_abstraction(data: dict[str, Any]) -> ValidationSummary:
                     raise AbstractionError(
                         f"finger target {finger} has invalid {segment_id} length"
                     )
+            schedule = target.get("joint_flexion_schedule_deg")
+            if schedule is not None:
+                if not isinstance(schedule, dict) or set(schedule) != {"mcp", "pip", "dip"}:
+                    raise AbstractionError(f"finger target {finger} needs three joint angle series")
+                series = list(schedule.values())
+                if (any(not isinstance(v, list) or len(v) < 2 for v in series)
+                        or len({len(v) for v in series}) != 1):
+                    raise AbstractionError(f"finger target {finger} needs equal-length joint schedules")
             for joint_id in ("mcp", "pip", "dip"):
                 limits = ranges.get(joint_id)
                 if (not isinstance(limits, dict)
                         or not isinstance(limits.get("min"), (int, float))
                         or not isinstance(limits.get("max"), (int, float))
-                        or limits["min"] < 0 or limits["min"] >= limits["max"]):
+                        or not all(math.isfinite(limits[k]) for k in ("min","max"))
+                        or (schedule is None and limits["min"] < 0)
+                        or limits["min"] >= limits["max"]):
                     raise AbstractionError(
                         f"finger target {finger} has invalid {joint_id} flexion range"
                     )
+                if schedule is not None and any(not isinstance(v, (int, float))
+                        or not limits["min"]-1e-7 <= v <= limits["max"]+1e-7 for v in schedule[joint_id]):
+                    raise AbstractionError(f"finger target {finger} has out-of-range {joint_id} angles")
         reference_finger = hand_model.get("reference_finger")
         reference_target = next(
             (row for row in target_rows

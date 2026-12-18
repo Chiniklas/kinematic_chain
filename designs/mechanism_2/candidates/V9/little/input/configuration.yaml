@@ -1,0 +1,27 @@
+parent: input/mechanism.yaml
+seed_H: input/seed_motion.csv
+sources:
+  robot:
+    path: assets/forgeultra/fr3_inspirehand/urdf/inspirehand_right.urdf
+    sha256: fc951d700ccef1a54e87b39c86dc920ca5fb9630bf6028cb11df8277f1c2ff86
+  anatomy:
+    path: designs/measurements/hand.yaml
+    sha256: 242c88dea8ed141818dcc0da2e48039951b314cee4c3005d98526fdf7702eeaf
+  optimizer:
+    path: src/co-optimization/anatomical_tip.py
+    sha256: 8a0b29f72d06916dc7d2b4aefa1b89f89a2e7846e431c08f28f62a13c39808ee
+  synthesis:
+    path: src/co-optimization/inspire_tip.py
+    sha256: a35d14aee6bba1f4692c91e2dcd06b6ca4bb3735ecbfd8c160e2375efc37e441
+bounds_deg:
+  flexion:
+  - 85.0
+  - 91.8
+  - 84.6
+  mcp_extension: 26.3
+coupling_slope_reference: 0.57
+coupling_band_deg: 15.0
+robot_input_fraction: 0.5750000000000001
+validation_samples: 10001
+collocation_samples: 41
+synthesis_iterations_limit: 160
